@@ -15,7 +15,7 @@ PHP UI provides reusable UI components using standard HTML, CSS, and vanilla Jav
 * Reusable components
 * CSS design tokens
 * No JavaScript framework required
-* Laravel support planned
+* Works in Laravel Blade and Livewire using ordinary HTML
 
 ## Installation
 
@@ -58,6 +58,8 @@ Example:
 The library does not require a PHP rendering API.
 
 You write normal HTML and apply PHP UI classes.
+
+In Laravel and Livewire projects, use the same HTML markup and `ui-*` classes. PHP UI does not provide Blade component tags or framework-specific rendering wrappers. See [Laravel and Livewire usage](docs/laravel.md).
 
 ---
 
