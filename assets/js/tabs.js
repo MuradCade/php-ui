@@ -1,3 +1,5 @@
+let generatedTabId = 0;
+
 function activateTab(tab, moveFocus = false) {
     const tabs = tab.closest(".ui-tabs");
     if (!tabs) return;
@@ -22,8 +24,9 @@ function activateTab(tab, moveFocus = false) {
         item.setAttribute("role", "tabpanel");
     });
 
+    if (!tab.id) tab.id = `ui-tab-trigger-${++generatedTabId}`;
     tab.setAttribute("aria-controls", targetId);
-    panel.setAttribute("aria-labelledby", tab.id || "");
+    panel.setAttribute("aria-labelledby", tab.id);
     if (moveFocus) tab.focus();
 }
 

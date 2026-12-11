@@ -25,6 +25,8 @@
 @import url("sidebar.css");
 @import url("breadcrumb.css");
 
+@import url("utilities.css");
+
 :root {
     --ui-color-primary: #2563eb;
     --ui-color-primary-hover: #1d4ed8;
@@ -113,4 +115,3 @@ body {
     }
 }
 
-@import url("utilities.css");

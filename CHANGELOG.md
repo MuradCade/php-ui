@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 ### Added
+- Additional Blade wrappers for forms, navigation, data display, loading, progress, and feedback components.
 - Optional Laravel service provider with Composer package auto-discovery.
 - Namespaced anonymous Blade components for common UI elements.
 - Layout, spacing, typography, sizing, and screen-reader utility classes.
