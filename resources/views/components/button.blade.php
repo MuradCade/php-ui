@@ -1,3 +1,5 @@
-<button {{ $attributes->class(['ui-button', 'ui-button-primary' => ! $attributes->has('variant')]) }}>
+@props(['variant' => 'primary'])
+
+<button {{ $attributes->class(['ui-button', 'ui-button-' . $variant]) }}>
     {{ $slot }}
 </button>

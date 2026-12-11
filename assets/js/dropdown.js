@@ -1,49 +1,75 @@
-document.addEventListener("click", function (event) {
+const dropdownItems = (menu) => Array.from(
+    menu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+);
+
+function closeDropdown(dropdown, returnFocus = false) {
+    const menu = dropdown.querySelector(".ui-dropdown-menu");
+    const toggle = dropdown.querySelector("[data-ui-dropdown-toggle]");
+    if (!menu || !toggle) return;
+
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    if (returnFocus) toggle.focus();
+}
+
+function closeAllDropdowns(except = null) {
+    document.querySelectorAll(".ui-dropdown").forEach((dropdown) => {
+        if (dropdown !== except) closeDropdown(dropdown);
+    });
+}
+
+document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
     const toggle = event.target.closest("[data-ui-dropdown-toggle]");
-
-    // Close menus when clicking outside
     if (!toggle) {
-        document.querySelectorAll(".ui-dropdown-menu").forEach(menu => {
-            menu.hidden = true;
-        });
-
-        document.querySelectorAll("[data-ui-dropdown-toggle]").forEach(button => {
-            button.setAttribute("aria-expanded", "false");
-        });
-
+        closeAllDropdowns();
         return;
     }
 
     const dropdown = toggle.closest(".ui-dropdown");
     const menu = dropdown?.querySelector(".ui-dropdown-menu");
-
-    if (!menu) return;
+    if (!dropdown || !menu) return;
 
     const shouldOpen = menu.hidden;
-
-    // Close other menus
-    document.querySelectorAll(".ui-dropdown-menu").forEach(item => {
-        item.hidden = true;
-    });
-
-    document.querySelectorAll("[data-ui-dropdown-toggle]").forEach(button => {
-        button.setAttribute("aria-expanded", "false");
-    });
-
-    // Toggle the selected menu
+    closeAllDropdowns(dropdown);
     menu.hidden = !shouldOpen;
     toggle.setAttribute("aria-expanded", String(shouldOpen));
+
+    if (shouldOpen) {
+        const firstItem = dropdownItems(menu)[0];
+        firstItem?.focus();
+    }
 });
 
-// Close menus with Escape
-document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape") return;
+document.addEventListener("keydown", (event) => {
+    if (!(event.target instanceof Element)) return;
 
-    document.querySelectorAll(".ui-dropdown-menu").forEach(menu => {
-        menu.hidden = true;
-    });
+    const dropdown = event.target.closest(".ui-dropdown");
+    if (!dropdown) return;
 
-    document.querySelectorAll("[data-ui-dropdown-toggle]").forEach(button => {
-        button.setAttribute("aria-expanded", "false");
-    });
+    const menu = dropdown.querySelector(".ui-dropdown-menu");
+    const toggle = dropdown.querySelector("[data-ui-dropdown-toggle]");
+    if (!menu || !toggle || menu.hidden) return;
+
+    if (event.key === "Escape") {
+        event.preventDefault();
+        closeDropdown(dropdown, true);
+        return;
+    }
+
+    const items = dropdownItems(menu);
+    const index = items.indexOf(document.activeElement);
+
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const direction = event.key === "ArrowDown" ? 1 : -1;
+        const next = index < 0 ? 0 : (index + direction + items.length) % items.length;
+        items[next]?.focus();
+    } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        (event.key === "Home" ? items[0] : items[items.length - 1])?.focus();
+    } else if (event.key === "Tab") {
+        closeDropdown(dropdown);
+    }
 });

@@ -1,37 +1,58 @@
-document.addEventListener("click", function (event) {
-    const tab = event.target.closest("[data-ui-tab]");
-
-    if (!tab) {
-        return;
-    }
-
+function activateTab(tab, moveFocus = false) {
     const tabs = tab.closest(".ui-tabs");
-
-    if (!tabs) {
-        return;
-    }
+    if (!tabs) return;
 
     const targetId = tab.dataset.uiTab;
-    const targetPanel = tabs.querySelector(`#${targetId}`);
+    const panel = targetId ? document.getElementById(targetId) : null;
+    if (!panel || !tabs.contains(panel)) return;
 
-    if (!targetPanel) {
-        return;
-    }
+    const allTabs = Array.from(tabs.querySelectorAll("[data-ui-tab]"));
+    const allPanels = Array.from(tabs.querySelectorAll(".ui-tab-panel"));
 
-    const allTabs = tabs.querySelectorAll("[data-ui-tab]");
-    const allPanels = tabs.querySelectorAll(".ui-tab-panel");
-
-    allTabs.forEach(function (item) {
-        item.classList.remove("ui-tab-active");
-        item.setAttribute("aria-selected", "false");
+    allTabs.forEach((item) => {
+        const selected = item === tab;
+        item.classList.toggle("ui-tab-active", selected);
+        item.setAttribute("aria-selected", String(selected));
+        item.setAttribute("tabindex", selected ? "0" : "-1");
+        item.setAttribute("role", "tab");
     });
 
-    allPanels.forEach(function (panel) {
-        panel.hidden = true;
+    allPanels.forEach((item) => {
+        item.hidden = item !== panel;
+        item.setAttribute("role", "tabpanel");
     });
 
-    tab.classList.add("ui-tab-active");
-    tab.setAttribute("aria-selected", "true");
+    tab.setAttribute("aria-controls", targetId);
+    panel.setAttribute("aria-labelledby", tab.id || "");
+    if (moveFocus) tab.focus();
+}
 
-    targetPanel.hidden = false;
+document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const tab = event.target.closest("[data-ui-tab]");
+    if (tab) activateTab(tab);
+});
+
+document.addEventListener("keydown", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const current = event.target.closest("[data-ui-tab]");
+    const tabs = current?.closest(".ui-tabs");
+    if (!current || !tabs) return;
+
+    const list = current.closest('[role="tablist"]');
+    const vertical = list?.getAttribute("aria-orientation") === "vertical";
+    const previousKey = vertical ? "ArrowUp" : "ArrowLeft";
+    const nextKey = vertical ? "ArrowDown" : "ArrowRight";
+    const items = Array.from(tabs.querySelectorAll("[data-ui-tab]"));
+    const index = items.indexOf(current);
+    let nextIndex = index;
+
+    if (event.key === nextKey) nextIndex = (index + 1) % items.length;
+    else if (event.key === previousKey) nextIndex = (index - 1 + items.length) % items.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = items.length - 1;
+    else return;
+
+    event.preventDefault();
+    activateTab(items[nextIndex], true);
 });

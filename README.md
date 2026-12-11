@@ -1536,3 +1536,23 @@ Please open an issue or submit a pull request.
 PHP UI is open-source software licensed under the MIT License.
 
 See the [LICENSE](LICENSE) file for details.
+
+## Laravel and Livewire integration
+
+PHP UI includes an optional Laravel integration. Install it with Composer and publish its assets:
+
+```bash
+composer require muradcade/php-ui
+php artisan vendor:publish --tag=php-ui-assets
+```
+
+Use the namespaced anonymous Blade components in Laravel and Livewire views:
+
+```blade
+<x-php-ui::button type="submit">Save changes</x-php-ui::button>
+<x-php-ui::badge class="ui-badge-success">Active</x-php-ui::badge>
+<x-php-ui::alert class="ui-alert-success">Saved successfully.</x-php-ui::alert>
+<x-php-ui::input wire:model="title" name="title" />
+```
+
+The integration guide is available in [docs/laravel.md](docs/laravel.md). Plain PHP projects continue to use standard HTML and the same CSS/JavaScript assets; Blade and Laravel are optional.
