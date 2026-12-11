@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MuradCade\\PhpUI\\Laravel;
+namespace MuradCade\PhpUI\Laravel;
 
-use Illuminate\\Support\\ServiceProvider;
+use Illuminate\Support\ServiceProvider;
 
 final class PhpUiServiceProvider extends ServiceProvider
 {
