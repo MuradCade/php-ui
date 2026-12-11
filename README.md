@@ -1555,4 +1555,4 @@ Use the namespaced anonymous Blade components in Laravel and Livewire views:
 <x-php-ui::input wire:model="title" name="title" />
 ```
 
-The integration guide is available in [docs/laravel.md](docs/laravel.md). Plain PHP projects continue to use standard HTML and the same CSS/JavaScript assets; Blade and Laravel are optional.
+The integration guide is available in [docs/laravel.md](docs/laravel.md), with the complete Blade component reference included there. Plain PHP projects continue to use standard HTML and the same CSS/JavaScript assets; Blade and Laravel are optional.

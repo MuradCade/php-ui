@@ -63,3 +63,56 @@ The Blade components can be used inside Livewire 4 component views. PHP UI does 
 ## Vanilla PHP
 
 For a plain PHP project, do not use Blade components. Write ordinary HTML and include the published or package assets directly. The CSS and JavaScript core has no Laravel dependency.
+
+## Blade component reference
+
+The package exposes wrappers for the existing CSS component classes. The wrapper adds the base class and forwards standard HTML attributes; it does not replace the underlying HTML semantics.
+
+| Blade component | Base class / element |
+| --- | --- |
+| `x-php-ui::button` | `button.ui-button` |
+| `x-php-ui::badge` | `span.ui-badge` |
+| `x-php-ui::alert` | `div.ui-alert` |
+| `x-php-ui::card` | `section.ui-card` |
+| `x-php-ui::form` | `form.ui-form` |
+| `x-php-ui::input`, `textarea`, `select` | Native form controls |
+| `x-php-ui::checkbox`, `radio`, `switch` | Native checkbox/radio controls |
+| `x-php-ui::modal`, `dropdown`, `tabs` | Interactive component wrappers |
+| `x-php-ui::accordion`, `tooltip` | Content wrappers |
+| `x-php-ui::table`, `pagination` | Data/navigation wrappers |
+| `x-php-ui::spinner`, `skeleton`, `progress` | Loading/progress indicators |
+| `x-php-ui::empty-state` | Empty-state section |
+| `x-php-ui::navbar`, `sidebar`, `breadcrumb` | Navigation wrappers |
+| `x-php-ui::toast-container` | Accessible toast live region |
+
+The button, badge, and alert components accept a `variant` prop that maps to the matching existing modifier class:
+
+```blade
+<x-php-ui::button variant="danger">Delete</x-php-ui::button>
+<x-php-ui::badge variant="success">Published</x-php-ui::badge>
+<x-php-ui::alert variant="warning">Review the details.</x-php-ui::alert>
+```
+
+For complex components, keep the documented inner HTML structure and data attributes. For example, a modal still uses a native `<dialog>` with a trigger that references its ID:
+
+```blade
+<button type="button" data-ui-modal-open="confirm-dialog">Open</button>
+
+<x-php-ui::modal id="confirm-dialog">
+    <h2>Confirm action</h2>
+    <button type="button" data-ui-modal-close>Close</button>
+</x-php-ui::modal>
+```
+
+To trigger a toast from any JavaScript context:
+
+```js
+document.dispatchEvent(new CustomEvent('php-ui:toast', {
+    detail: {
+        message: 'Saved successfully.',
+        type: 'success',
+        title: 'Complete',
+        duration: 4000
+    }
+}));
+```
