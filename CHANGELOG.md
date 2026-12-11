@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 ### Added
+- GitHub Actions checks for Composer metadata, PHP syntax across supported PHP versions, and JavaScript syntax.
 - Additional Blade wrappers for forms, navigation, data display, loading, progress, and feedback components.
 - Optional Laravel service provider with Composer package auto-discovery.
 - Namespaced anonymous Blade components for common UI elements.
