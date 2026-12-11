@@ -1,6 +1,6 @@
 {
     "name": "muradcade/php-ui",
-    "description": "An HTML-first UI library with optional Laravel Blade integration.",
+    "description": "An HTML-first UI library for vanilla PHP, Laravel, and Livewire projects.",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -12,7 +12,7 @@
         "php": "^8.1"
     },
     "suggest": {
-        "illuminate/support": "Required only for the optional Laravel service provider (Laravel 10+)."
+        "illuminate/support": "Required only for the optional Laravel asset-publishing service provider."
     },
     "autoload": {
         "psr-4": {

@@ -1,12 +1,8 @@
-# Laravel integration
+# Laravel and Livewire usage
 
-PHP UI keeps its core framework independent. Laravel integration is optional and does not change the HTML-first API.
+PHP UI is HTML-first and framework-independent. Laravel and Livewire projects use the **same ordinary HTML markup, CSS classes, data attributes, and JavaScript** as vanilla PHP projects.
 
-## Requirements
-
-- PHP 8.1 or newer
-- Laravel 10 or newer
-- Composer
+PHP UI does not provide or require Blade components. There are no `<x-php-ui::...>` tags, custom PHP rendering methods, or framework-specific component wrappers.
 
 ## Install
 
@@ -15,104 +11,83 @@ composer require muradcade/php-ui
 php artisan vendor:publish --tag=php-ui-assets
 ```
 
-Laravel package auto-discovery registers the service provider. If package discovery is disabled, add `MuradCade\\PhpUI\\Laravel\\PhpUiServiceProvider::class` to the providers list in your application bootstrap configuration.
+Laravel package auto-discovery registers a small service provider only to publish the static assets. It does not register Blade components or change Blade rendering.
 
-The published assets are available under `public/vendor/php-ui`:
+The assets are published to:
+
+- `public/vendor/php-ui/css`
+- `public/vendor/php-ui/js`
+
+## Include the assets in your layout
+
+Add these tags to your main Blade layout, such as `resources/views/layouts/app.blade.php`:
 
 ```blade
 <link rel="stylesheet" href="{{ asset('vendor/php-ui/css/ui.css') }}">
 <script type="module" src="{{ asset('vendor/php-ui/js/ui.js') }}"></script>
 ```
 
-## Blade components
+Include them once in the layout, not in every page.
 
-Anonymous components are registered with the `php-ui` namespace:
+## Use ordinary HTML in Blade
 
-```blade
-<x-php-ui::button type="submit">Save changes</x-php-ui::button>
-
-<x-php-ui::badge class="ui-badge-success">Active</x-php-ui::badge>
-
-<x-php-ui::alert class="ui-alert-success">
-    Your changes have been saved.
-</x-php-ui::alert>
-
-<x-php-ui::card>
-    <h2>Exam details</h2>
-    <p>Card content goes here.</p>
-</x-php-ui::card>
-
-<x-php-ui::input name="title" id="title" type="text" />
-
-<x-php-ui::textarea name="description" rows="4" />
-```
-
-All standard HTML attributes are forwarded to the underlying element. Use the existing `ui-*` classes to select visual variants. The components do not perform validation, authorization, persistence, or form submission; those remain application responsibilities.
-
-## Livewire
-
-The Blade components can be used inside Livewire 4 component views. PHP UI does not require Livewire, Alpine.js, or a custom PHP rendering API. For Livewire forms, continue to use Livewire directives on the component:
+Use standard HTML elements and PHP UI classes. This works in regular Laravel Blade views and Livewire 4 component views:
 
 ```blade
-<x-php-ui::input wire:model="title" id="title" name="title" />
-<x-php-ui::button type="submit" wire:loading.attr="disabled">
-    Save
-</x-php-ui::button>
+<div class="ui-card">
+    <h2 class="ui-card-title">Create exam</h2>
+
+    <form wire:submit="save" class="ui-form">
+        <div class="ui-form-group">
+            <label for="title" class="ui-label">Exam title</label>
+
+            <input
+                id="title"
+                type="text"
+                wire:model="title"
+                class="ui-input"
+                placeholder="Enter exam title"
+            >
+        </div>
+
+        <button
+            type="submit"
+            class="ui-button ui-button-primary"
+            wire:loading.attr="disabled"
+        >
+            Save exam
+        </button>
+    </form>
+</div>
 ```
+
+Livewire directives such as `wire:model`, `wire:submit`, and `wire:loading` remain standard Livewire features. PHP UI only provides the presentation layer through HTML, CSS, and vanilla JavaScript.
 
 ## Vanilla PHP
 
-For a plain PHP project, do not use Blade components. Write ordinary HTML and include the published or package assets directly. The CSS and JavaScript core has no Laravel dependency.
+The markup is identical in a vanilla PHP application:
 
-## Blade component reference
+```php
+<form method="POST" action="/exams">
+    <label for="title" class="ui-label">Exam title</label>
+    <input id="title" name="title" class="ui-input" type="text">
 
-The package exposes wrappers for the existing CSS component classes. The wrapper adds the base class and forwards standard HTML attributes; it does not replace the underlying HTML semantics.
-
-| Blade component | Base class / element |
-| --- | --- |
-| `x-php-ui::button` | `button.ui-button` |
-| `x-php-ui::badge` | `span.ui-badge` |
-| `x-php-ui::alert` | `div.ui-alert` |
-| `x-php-ui::card` | `section.ui-card` |
-| `x-php-ui::form` | `form.ui-form` |
-| `x-php-ui::input`, `textarea`, `select` | Native form controls |
-| `x-php-ui::checkbox`, `radio`, `switch` | Native checkbox/radio controls |
-| `x-php-ui::modal`, `dropdown`, `tabs` | Interactive component wrappers |
-| `x-php-ui::accordion`, `tooltip` | Content wrappers |
-| `x-php-ui::table`, `pagination` | Data/navigation wrappers |
-| `x-php-ui::spinner`, `skeleton`, `progress` | Loading/progress indicators |
-| `x-php-ui::empty-state` | Empty-state section |
-| `x-php-ui::navbar`, `sidebar`, `breadcrumb` | Navigation wrappers |
-| `x-php-ui::toast-container` | Accessible toast live region |
-
-The button, badge, and alert components accept a `variant` prop that maps to the matching existing modifier class:
-
-```blade
-<x-php-ui::button variant="danger">Delete</x-php-ui::button>
-<x-php-ui::badge variant="success">Published</x-php-ui::badge>
-<x-php-ui::alert variant="warning">Review the details.</x-php-ui::alert>
+    <button class="ui-button ui-button-primary" type="submit">
+        Save exam
+    </button>
+</form>
 ```
 
-For complex components, keep the documented inner HTML structure and data attributes. For example, a modal still uses a native `<dialog>` with a trigger that references its ID:
+The only framework-specific difference is how your application handles routing, form submission, validation, and data. The UI markup and assets stay the same.
 
-```blade
-<button type="button" data-ui-modal-open="confirm-dialog">Open</button>
+## Re-publishing updated assets
 
-<x-php-ui::modal id="confirm-dialog">
-    <h2>Confirm action</h2>
-    <button type="button" data-ui-modal-close>Close</button>
-</x-php-ui::modal>
+After updating the Composer package, publish the latest assets again:
+
+```bash
+php artisan vendor:publish --tag=php-ui-assets --force
 ```
 
-To trigger a toast from any JavaScript context:
+## Important
 
-```js
-document.dispatchEvent(new CustomEvent('php-ui:toast', {
-    detail: {
-        message: 'Saved successfully.',
-        type: 'success',
-        title: 'Complete',
-        duration: 4000
-    }
-}));
-```
+PHP UI does not replace Laravel or Livewire functionality. Continue using Laravel for routing, validation, authorization, and persistence, and Livewire for reactive server interactions. PHP UI remains the shared HTML/CSS/JavaScript design system.
