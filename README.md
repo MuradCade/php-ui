@@ -65,6 +65,65 @@ In Laravel and Livewire projects, use the same HTML markup and `ui-*` classes. P
 
 ---
 
+# Themes
+
+PHP UI includes light and dark theme styling for its components. The default theme is light. To activate dark mode, set either the data-ui-theme="dark" attribute or the ui-theme-dark class on a parent element (commonly the html element).
+
+### Enable dark mode
+
+~~~html
+<html lang="en" data-ui-theme="dark">
+    <head>
+        <link rel="stylesheet" href="vendor/muradcade/php-ui/assets/css/ui.css">
+    </head>
+    <body>
+        <div class="ui-card">
+            <div class="ui-card-body">
+                <h2 class="ui-card-title">Dashboard</h2>
+                <p class="ui-card-description">Your content adapts to the active theme.</p>
+            </div>
+        </div>
+    </body>
+</html>
+~~~
+
+You can also use a class instead of the data attribute:
+
+~~~html
+<html lang="en" class="ui-theme-dark">
+~~~
+
+### Switch themes with JavaScript
+
+PHP UI provides the theme styles, but does not include a built-in theme toggle or automatically detect the operating-system preference. Add a control in your application and change the attribute when the user switches themes:
+
+~~~html
+<button type="button" id="theme-toggle" class="ui-button ui-button-secondary">
+    Toggle theme
+</button>
+
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+
+    themeToggle.addEventListener('click', () => {
+        const root = document.documentElement;
+        const isDark = root.getAttribute('data-ui-theme') === 'dark';
+
+        if (isDark) {
+            root.removeAttribute('data-ui-theme');
+        } else {
+            root.setAttribute('data-ui-theme', 'dark');
+        }
+    });
+</script>
+~~~
+
+The same approach works with the ui-theme-dark class by adding or removing that class instead. If you want the user's choice to survive page reloads, store the preference in your application or browser storage and apply it before the page is displayed.
+
+Dark mode styling covers the shared theme tokens and supported components, including cards, form controls, buttons, alerts, navigation, tables, page headers, and accordions. Components or custom application elements with hard-coded colors may need their own dark-theme styles.
+
+---
+
 # Components
 
 Click a component below to jump directly to its usage example.
