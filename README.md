@@ -67,60 +67,59 @@ In Laravel and Livewire projects, use the same HTML markup and `ui-*` classes. P
 
 # Themes
 
-PHP UI includes light and dark theme styling for its components. The default theme is light. To activate dark mode, set either the data-ui-theme="dark" attribute or the ui-theme-dark class on a parent element (commonly the html element).
+PHP UI includes light and dark theme styling and a built-in theme toggle. The default theme is light. Use the `data-ui-theme="dark"` attribute or the `.ui-theme-dark` class to activate dark mode manually.
 
-### Enable dark mode
+### Built-in theme toggle
 
-~~~html
-<html lang="en" data-ui-theme="dark">
-    <head>
-        <link rel="stylesheet" href="vendor/muradcade/php-ui/assets/css/ui.css">
-    </head>
-    <body>
-        <div class="ui-card">
-            <div class="ui-card-body">
-                <h2 class="ui-card-title">Dashboard</h2>
-                <p class="ui-card-description">Your content adapts to the active theme.</p>
-            </div>
-        </div>
-    </body>
-</html>
-~~~
-
-You can also use a class instead of the data attribute:
+Add `data-ui-theme-toggle` to any button. The JavaScript entry point handles the click, updates the theme, sets `aria-pressed`, and remembers the choice in browser storage.
 
 ~~~html
-<html lang="en" class="ui-theme-dark">
-~~~
-
-### Switch themes with JavaScript
-
-PHP UI provides the theme styles, but does not include a built-in theme toggle or automatically detect the operating-system preference. Add a control in your application and change the attribute when the user switches themes:
-
-~~~html
-<button type="button" id="theme-toggle" class="ui-button ui-button-secondary">
+<button type="button" class="ui-button ui-button-secondary" data-ui-theme-toggle>
     Toggle theme
 </button>
 
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
-
-    themeToggle.addEventListener('click', () => {
-        const root = document.documentElement;
-        const isDark = root.getAttribute('data-ui-theme') === 'dark';
-
-        if (isDark) {
-            root.removeAttribute('data-ui-theme');
-        } else {
-            root.setAttribute('data-ui-theme', 'dark');
-        }
-    });
-</script>
+<script type="module" src="vendor/muradcade/php-ui/assets/js/ui.js"></script>
 ~~~
 
-The same approach works with the ui-theme-dark class by adding or removing that class instead. If you want the user's choice to survive page reloads, store the preference in your application or browser storage and apply it before the page is displayed.
+The toggle targets the document by default. To switch only a section of the page, provide a CSS selector with `data-ui-theme-target`:
 
-Dark mode styling covers the shared theme tokens and supported components, including cards, form controls, buttons, alerts, navigation, tables, page headers, and accordions. Components or custom application elements with hard-coded colors may need their own dark-theme styles.
+~~~html
+<button type="button" class="ui-button ui-button-secondary"
+        data-ui-theme-toggle
+        data-ui-theme-target="#preview">
+    Toggle preview theme
+</button>
+
+<div id="preview" class="ui-card">
+    <div class="ui-card-body">
+        <h2 class="ui-card-title">Preview</h2>
+        <p class="ui-card-description">Only this area changes theme.</p>
+    </div>
+</div>
+~~~
+
+### JavaScript API
+
+The theme controller is also available through `PHPUI.theme`:
+
+~~~js
+PHPUI.theme.get();          // "light" or "dark"
+PHPUI.theme.set("dark");    // Set the page to dark mode
+PHPUI.theme.set("light");   // Set the page to light mode
+PHPUI.theme.toggle();       // Toggle the page theme
+~~~
+
+You can pass an element as the second argument to `set()` or the first argument to `get()` and `toggle()` to control a specific container. Page-level changes are saved to localStorage and synchronized across browser tabs. Container-level changes are temporary and do not affect the saved page preference.
+
+Listen for `php-ui:theme-change` on the themed element to react to changes:
+
+~~~js
+document.documentElement.addEventListener("php-ui:theme-change", (event) => {
+    console.log("Theme:", event.detail.theme);
+});
+~~~
+
+PHP UI does not automatically follow the operating-system color preference. Your application can choose to set the initial theme using its own preference logic. Dark styling covers the shared theme tokens and supported components; custom elements with hard-coded colors may need their own dark-theme styles.
 
 ---
 
@@ -1515,6 +1514,7 @@ The following components use JavaScript:
 | [Tabs](#tabs)         | `tabs.js`       |
 | [Navbar](#navbar)     | `navbar.js`     |
 | [Sidebar](#sidebar)   | `sidebar.js`    |
+| Theme toggle | `theme.js` |
 
 All JavaScript components are loaded automatically through:
 
