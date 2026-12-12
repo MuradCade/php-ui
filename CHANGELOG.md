@@ -19,6 +19,53 @@ All notable changes to this project will be documented in this file.
 - Tabs support arrow-key, Home, and End navigation with roving tab focus.
 - Modal interactions emit `php-ui:modal-open` and `php-ui:modal-close` events.
 
+## [1.2.0] - 2026-12-12
+
+### Added
+- Added reusable Page Header styling with title, description, and action sections.
+
+### Improved
+- Redesigned Accordion with a cleaner, more polished appearance.
+- Refined component styling for greater visual consistency.
+- Improved the utility showcase with visual examples and copy-to-clipboard functionality.
+- Improved showcase navigation and stylesheet caching.
+
+### Documentation
+- Updated README documentation and usage examples.
+
+### Compatibility
+- Preserves the HTML-first architecture.
+- No Tailwind CSS or Flux UI dependency.
+- No intentional breaking API changes.
+
+## [1.1.0] - 2026-12-12
+
+### Improved
+- Refined existing components with a cleaner, Flux-inspired design.
+- Improved dark mode and component consistency.
+- Expanded utility classes for layout, spacing, colors, borders, typography, and responsive design.
+- Added a visual utility showcase.
+- Updated documentation and usage examples.
+
+### Compatibility
+- Backward-compatible update.
+- No intentional breaking API changes.
+- No Tailwind CSS or Flux UI dependency.
+
+## [1.0.1] - 2026-09-26
+
+### Improved
+- Improved navbar responsive behavior on small screens.
+- Added start, center, and end navbar navigation alignment options.
+- Improved mobile navbar link spacing and alignment.
+- Improved mobile navbar action spacing.
+- Improved navbar toggle behavior and layout stability.
+- Enforced full-width button behavior.
+
+### Compatibility
+- Backward-compatible update.
+- No breaking API changes.
+
 ## [1.3.0] - 2026-12-12
 
 ### Added
