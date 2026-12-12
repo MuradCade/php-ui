@@ -23,9 +23,11 @@ function updateToggleStates() {
     document.querySelectorAll("[data-ui-theme-toggle]").forEach((toggle) => {
         const target = resolveTarget(toggle);
         const isDark = getTheme(target) === "dark";
-        toggle.setAttribute("aria-pressed", String(isDark));
         if (toggle.getAttribute("role") === "switch") {
             toggle.setAttribute("aria-checked", String(isDark));
+            toggle.removeAttribute("aria-pressed");
+        } else {
+            toggle.setAttribute("aria-pressed", String(isDark));
         }
     });
 }
