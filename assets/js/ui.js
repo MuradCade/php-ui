@@ -4,4 +4,4 @@ import "./navbar.js";
 import "./sidebar.js";
 import "./tabs.js";
 import "./toast.js";
-
+import "./theme.js";
