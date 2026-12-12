@@ -37,6 +37,8 @@
             .ui-sidebar-example { grid-template-columns:1fr; }
             .ui-sidebar-example-preview { border-right:0; border-bottom:1px solid var(--ui-color-border); }
         }
+        .showcase-skeleton-card { display:flex; align-items:center; gap:14px; max-width:520px; padding:16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); }
+        .showcase-skeleton-lines { display:flex; flex:1; flex-direction:column; gap:9px; }
     </style>
 </head>
 
@@ -64,6 +66,9 @@
             </div>
         </section>
 <!-- Navbar -->
+        <section class="ui-example-section" id="navbar">
+            <h2 class="ui-example-section-title">Navbar</h2>
+
        <section class="ui-example-section">
             <nav class="ui-navbar">
                 <a href="#" class="ui-navbar-brand">
@@ -1009,7 +1014,7 @@
 
                 <span class="ui-skeleton ui-skeleton-text"></span>
 
-                <span class="ui-skeleton ui-skeleton-text-md"></span>
+                <span class="ui-skeleton ui-skeleton-text-lg"></span>
 
                 <span class="ui-skeleton ui-skeleton-text-sm"></span>
 
@@ -1017,9 +1022,15 @@
 
                 <span class="ui-skeleton ui-skeleton-button"></span>
 
-                <span class="ui-skeleton ui-skeleton-input"></span>
-
-                <span class="ui-skeleton ui-skeleton-image"></span>
+                <div class="showcase-skeleton-card" aria-label="Example loading card">
+                    <span class="ui-skeleton ui-skeleton-avatar"></span>
+                    <div class="showcase-skeleton-lines">
+                        <span class="ui-skeleton ui-skeleton-text-lg"></span>
+                        <span class="ui-skeleton ui-skeleton-text"></span>
+                        <span class="ui-skeleton ui-skeleton-text-sm"></span>
+                    </div>
+                    <span class="ui-skeleton ui-skeleton-button"></span>
+                </div>
 
             </div>
         </section>
