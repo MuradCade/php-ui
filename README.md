@@ -83,6 +83,12 @@ Use PHP UI's existing **Switch** component for the control. Add `data-ui-theme-t
         aria-label="Dark mode">
     <span class="ui-switch-label">Dark mode</span>
 </label>
+```
+
+The controller synchronizes the checkbox state with the active theme and remembers page-level choices in browser storage.
+
+### Page header example
+
 ```html
 <header class="ui-page-header">
     <div class="ui-page-header-content">
