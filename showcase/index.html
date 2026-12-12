@@ -42,6 +42,9 @@
 
 
         .theme-demo-surface { padding:18px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); color:var(--ui-color-text); background:var(--ui-color-background); transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease; }
+        .theme-demo-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+        .theme-demo-toolbar .ui-card-description { max-width:34rem; }
+        .theme-demo-toolbar .ui-theme-toggle { flex:0 0 auto; }
         .theme-demo-surface[data-ui-theme="dark"] { color:var(--ui-color-text); background:var(--ui-color-background); border-color:var(--ui-color-border); }
 
         .utility-code-source[hidden] { display:none !important; }
@@ -93,12 +96,23 @@
             <h2 class="ui-example-section-title">Dark theme</h2>
             <p class="showcase-note">PHP UI includes dark theme styles. Use the built-in theme toggle to switch this preview between light and dark mode. The optional target attribute limits the change to this preview.</p>
             <div class="theme-demo-surface" id="theme-demo-surface">
-                <div class="ui-flex ui-items-center ui-justify-between ui-flex-wrap ui-gap-3">
+                <div class="theme-demo-toolbar">
                     <div>
                         <h3 class="ui-card-title">Workspace overview</h3>
                         <p class="ui-card-description">A live preview of PHP UI components in the selected theme.</p>
                     </div>
-                    <button class="ui-button ui-button-secondary ui-button-sm" type="button" data-ui-theme-toggle data-ui-theme-target="#theme-demo-surface" aria-pressed="false">Toggle theme</button>
+                    <button class="ui-theme-toggle" type="button" role="switch" data-ui-theme-toggle data-ui-theme-target="#theme-demo-surface" aria-label="Dark mode" aria-checked="false">
+                        <span class="ui-theme-toggle-track" aria-hidden="true">
+                            <span class="ui-theme-toggle-icon ui-theme-toggle-icon-sun">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+                            </span>
+                            <span class="ui-theme-toggle-icon ui-theme-toggle-icon-moon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
+                            </span>
+                            <span class="ui-theme-toggle-thumb"></span>
+                        </span>
+                        <span class="ui-theme-toggle-label">Dark mode</span>
+                    </button>
                 </div>
                 <div class="ui-grid ui-grid-cols-1 ui-sm-grid-cols-2 ui-gap-3 ui-mt-4">
                     <div class="ui-card">
