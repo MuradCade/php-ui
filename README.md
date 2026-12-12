@@ -85,7 +85,20 @@ Use PHP UI's existing **Switch** component for the control. Add `data-ui-theme-t
 </label>
 ```
 
-The controller synchronizes the checkbox state, remembers the selected appearance (`light`, `dark`, or `system`) in browser storage, and follows operating-system theme changes while `system` is selected. Existing `light` and `dark` preferences remain valid.
+The controller synchronizes the checkbox state and any `data-ui-theme-appearance` select control. It remembers the selected appearance (`light`, `dark`, or `system`) in browser storage, and follows operating-system theme changes while `system` is selected. Existing `light` and `dark` preferences remain valid.
+
+Use a select control to let users choose all three modes:
+
+```html
+<label class="ui-form-group">
+    <span class="ui-label">Appearance</span>
+    <select class="ui-select" data-ui-theme-appearance>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+    </select>
+</label>
+```
 
 The theme controller also exposes a small JavaScript API:
 
