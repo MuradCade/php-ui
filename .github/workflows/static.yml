@@ -4,7 +4,7 @@ name: Deploy PHP UI showcase
 on:
   push:
     branches:
-      - feature/ui-library-expansion
+      - main
     paths:
       - "showcase/**"
       - "assets/**"
