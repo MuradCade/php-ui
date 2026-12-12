@@ -91,14 +91,14 @@
         </p> 
         <section class="ui-example-section" id="dark-theme">
             <h2 class="ui-example-section-title">Dark theme</h2>
-            <p class="showcase-note">PHP UI includes dark theme styles. Use the control below to switch this preview between light and dark mode. The theme is applied to the preview container, so the rest of the showcase stays unchanged.</p>
+            <p class="showcase-note">PHP UI includes dark theme styles. Use the built-in theme toggle to switch this preview between light and dark mode. The optional target attribute limits the change to this preview.</p>
             <div class="theme-demo-surface" id="theme-demo-surface">
                 <div class="ui-flex ui-items-center ui-justify-between ui-flex-wrap ui-gap-3">
                     <div>
                         <h3 class="ui-card-title">Workspace overview</h3>
                         <p class="ui-card-description">A live preview of PHP UI components in the selected theme.</p>
                     </div>
-                    <button class="ui-button ui-button-secondary ui-button-sm" type="button" data-theme-toggle aria-pressed="false">Switch to dark</button>
+                    <button class="ui-button ui-button-secondary ui-button-sm" type="button" data-ui-theme-toggle data-ui-theme-target="#theme-demo-surface" aria-pressed="false">Toggle theme</button>
                 </div>
                 <div class="ui-grid ui-grid-cols-1 ui-sm-grid-cols-2 ui-gap-3 ui-mt-4">
                     <div class="ui-card">
@@ -123,7 +123,7 @@
                     </details>
                 </div>
             </div>
-            <p class="showcase-note ui-mt-3">For your application, set <code>data-ui-theme="dark"</code> on the <code>html</code> element, or add <code>ui-theme-dark</code> to a parent element. PHP UI supplies the styling; your application controls the toggle and preference.</p>
+            <p class="showcase-note ui-mt-3">For your application, set <code>data-ui-theme="dark"</code> on the <code>html</code> element, or add <code>ui-theme-dark</code> to a parent element. PHP UI supplies the styling and toggle behavior. Page-level choices are saved automatically; targeted preview changes are temporary.</p>
             <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;html lang="en" data-ui-theme="dark"&gt;
   ...
 &lt;/html&gt;
@@ -1434,7 +1434,7 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
 
     <script>
         document.addEventListener('click', function (event) {
-            const toggle = event.target.closest('[data-theme-toggle]');
+            const toggle = event.target.closest('[data-ui-theme-toggle]');
             if (!toggle) return;
             const preview = document.getElementById('theme-demo-surface');
             if (!preview) return;
