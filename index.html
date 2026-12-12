@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive visual component showcase for PHP UI, an HTML-first UI library for PHP, Laravel and Livewire.">
+  <title>PHP UI — Component Showcase</title>
+  <link rel="stylesheet" href="assets/css/ui.css">
+  <link rel="stylesheet" href="showcase/showcase.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark">P</span><span>php<span style="color:#635bff">ui</span></span></a>
+  <div class="top-actions">
+    <a class="top-link" href="https://github.com/MuradCade/php-ui" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <button class="ui-button ui-button-ghost ui-button-sm mobile-menu" id="menu-toggle" aria-label="Open component navigation">☰</button>
+    <button class="ui-button ui-button-outline ui-button-sm" id="theme-toggle" type="button">◐ <span>Theme</span></button>
+    <a class="ui-button ui-button-primary ui-button-sm" href="https://github.com/MuradCade/php-ui/tree/feature/ui-library-expansion" target="_blank" rel="noreferrer">View branch ↗</a>
+  </div>
+</header>
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">Getting started</div>
+    <a class="side-link active" href="#overview"><span class="side-icon">⌂</span> Overview</a>
+    <div class="side-label">Components</div>
+    <a class="side-link" href="#buttons"><span class="side-icon">▣</span> Buttons</a>
+    <a class="side-link" href="#feedback"><span class="side-icon">◉</span> Feedback</a>
+    <a class="side-link" href="#forms"><span class="side-icon">▤</span> Form controls</a>
+    <a class="side-link" href="#cards"><span class="side-icon">▱</span> Cards & layout</a>
+    <a class="side-link" href="#navigation"><span class="side-icon">⌘</span> Navigation</a>
+    <a class="side-link" href="#data"><span class="side-icon">▦</span> Data display</a>
+    <a class="side-link" href="#overlays"><span class="side-icon">▣</span> Overlays</a>
+    <a class="side-link" href="#utilities"><span class="side-icon">✳</span> Loaders & utilities</a>
+    <div class="side-label">Resources</div>
+    <a class="side-link" href="https://github.com/MuradCade/php-ui/blob/feature/ui-library-expansion/README.md" target="_blank" rel="noreferrer"><span class="side-icon">↗</span> Documentation</a>
+    <a class="side-link" href="https://github.com/MuradCade/php-ui/blob/feature/ui-library-expansion/docs/laravel.md" target="_blank" rel="noreferrer"><span class="side-icon">⌁</span> Laravel / Livewire</a>
+  </aside>
+  <main class="main">
+    <section class="hero" id="overview">
+      <div><span class="eyebrow">Design system · vNext preview</span><h1>Build interfaces.<br>Keep your freedom.</h1><p>PHP UI is a lightweight, HTML-first component library. Use the same markup in vanilla PHP, Laravel Blade, and Livewire—without framework-specific component wrappers.</p></div>
+      <div class="hero-meta"><span class="pill live">● Live component preview</span><span class="pill">HTML-first</span><span class="pill">Vanilla JS</span><span class="pill">Responsive</span></div>
+    </section>
+    <section class="stats">
+      <div class="stat"><strong>26</strong><span>Component families</span></div>
+      <div class="stat"><strong>0</strong><span>Required JS frameworks</span></div>
+      <div class="stat"><strong>3</strong><span>PHP environments</span></div>
+      <div class="stat"><strong>100%</strong><span>HTML-first approach</span></div>
+    </section>
+
+    <section class="section" id="buttons">
+      <div class="section-head"><div><h2>Buttons</h2><p>Clear hierarchy, multiple intents, and practical sizes.</p></div><span class="section-index">01 / ACTIONS</span></div>
+      <div class="panel">
+        <p class="panel-title">Variants</p><p class="panel-sub">Use intent classes to communicate the action.</p>
+        <div class="demo-row">
+          <button class="ui-button ui-button-primary">Primary action <span>→</span></button>
+          <button class="ui-button ui-button-secondary">Secondary</button>
+          <button class="ui-button ui-button-outline">Outline</button>
+          <button class="ui-button ui-button-ghost">Ghost</button>
+          <button class="ui-button ui-button-success">Success</button>
+          <button class="ui-button ui-button-danger">Danger</button>
+          <button class="ui-button ui-button-primary" disabled>Disabled</button>
+        </div>
+        <div class="code-label"><span>HTML</span><button data-copy="button-code">Copy snippet</button></div>
+        <pre id="button-code">&lt;button class="ui-button ui-button-primary"&gt;Save changes&lt;/button&gt;
+&lt;button class="ui-button ui-button-outline"&gt;Cancel&lt;/button&gt;</pre>
+      </div>
+      <div class="panel"><p class="panel-title">Sizes</p><div class="demo-row"><button class="ui-button ui-button-primary ui-button-sm">Small</button><button class="ui-button ui-button-primary ui-button-md">Medium</button><button class="ui-button ui-button-primary ui-button-lg">Large</button></div></div>
+    </section>
+
+    <section class="section" id="feedback">
+      <div class="section-head"><div><h2>Feedback</h2><p>Status, alerts, badges, and notifications.</p></div><span class="section-index">02 / FEEDBACK</span></div>
+      <div class="panel">
+        <p class="panel-title">Badges</p><p class="panel-sub">Compact status indicators.</p>
+        <div class="demo-row"><span class="ui-badge ui-badge-success">● Active</span><span class="ui-badge ui-badge-warning">Pending</span><span class="ui-badge ui-badge-danger">Failed</span><span class="ui-badge ui-badge-info">Information</span><span class="ui-badge ui-badge-neutral">Draft</span></div>
+      </div>
+      <div class="demo-grid" style="margin-top:14px">
+        <div class="ui-alert ui-alert-success"><strong>All set.</strong> Your changes have been saved.</div>
+        <div class="ui-alert ui-alert-info"><strong>Heads up.</strong> A new version is available.</div>
+        <div class="ui-alert ui-alert-warning"><strong>Review needed.</strong> Some fields need attention.</div>
+        <div class="ui-alert ui-alert-danger"><strong>Something went wrong.</strong> Please try again.</div>
+      </div>
+      <div class="panel" style="margin-top:14px"><p class="panel-title">Toast notifications</p><p class="panel-sub">Try each notification. Messages are rendered as text, not HTML.</p><div class="demo-row"><button class="ui-button ui-button-outline" data-toast="success">Success toast</button><button class="ui-button ui-button-outline" data-toast="info">Info toast</button><button class="ui-button ui-button-outline" data-toast="warning">Warning toast</button><button class="ui-button ui-button-outline" data-toast="danger">Error toast</button></div></div>
+    </section>
+
+    <section class="section" id="forms">
+      <div class="section-head"><div><h2>Form controls</h2><p>Native form elements with consistent, accessible styling.</p></div><span class="section-index">03 / FORMS</span></div>
+      <div class="panel">
+        <div class="demo-grid">
+          <div class="field-demo"><label for="demo-name">Full name</label><input id="demo-name" class="ui-input" placeholder="e.g. Alex Morgan"><small>Enter your first and last name.</small></div>
+          <div class="field-demo"><label for="demo-email">Email address</label><input id="demo-email" type="email" class="ui-input" value="alex@example.com"></div>
+          <div class="field-demo"><label for="demo-role">Account role</label><select id="demo-role" class="ui-select"><option>Select a role</option><option>Administrator</option><option>Teacher</option><option>Student</option></select></div>
+          <div class="field-demo"><label for="demo-error">Validation state</label><input id="demo-error" class="ui-input ui-input-error" value="not-an-email"><small style="color:#d14343">Please enter a valid email address.</small></div>
+          <div class="field-demo"><label for="demo-message">Message</label><textarea id="demo-message" class="ui-textarea" placeholder="Write a short message..."></textarea></div>
+          <div class="field-demo"><label>Preferences</label><label class="ui-checkbox-wrapper"><input class="ui-checkbox" type="checkbox" checked><span class="ui-checkbox-label">Send me product updates</span></label><label class="ui-radio-wrapper"><input class="ui-radio" type="radio" name="plan" checked><span class="ui-radio-label">Standard plan</span></label><label class="ui-switch-wrapper"><input class="ui-switch" type="checkbox" checked><span class="ui-switch-label">Enable notifications</span></label></div>
+        </div>
+        <div class="code-label"><span>HTML + Livewire example</span><button data-copy="form-code">Copy snippet</button></div>
+        <pre id="form-code">&lt;input type="text" class="ui-input" wire:model="title"&gt;
+&lt;button class="ui-button ui-button-primary" wire:loading.attr="disabled"&gt;
+  Save
+&lt;/button&gt;</pre>
+      </div>
+    </section>
+
+    <section class="section" id="cards">
+      <div class="section-head"><div><h2>Cards & layout</h2><p>Surfaces and layout primitives for application screens.</p></div><span class="section-index">04 / LAYOUT</span></div>
+      <div class="demo-grid">
+        <div class="ui-card card-demo"><div class="ui-card-header"><div class="metric"><div><small>Total revenue</small><strong>$24,680</strong><small style="color:#16845b">↗ 12.8% this month</small></div><span class="metric-icon">↗</span></div></div><div class="ui-card-body"><div class="ui-flex ui-justify-between ui-text-sm"><span class="ui-text-muted">Monthly target</span><strong>78%</strong></div><div style="height:7px;background:#edf0f5;border-radius:99px;margin-top:10px;overflow:hidden"><div style="height:100%;width:78%;background:#635bff;border-radius:99px"></div></div></div><div class="ui-card-footer ui-text-sm ui-text-muted">Updated just now</div></div>
+        <div class="ui-card card-demo"><div class="ui-card-header"><h3 class="ui-card-title">Project overview</h3><p class="ui-card-description">A card with header, content, and footer.</p></div><div class="ui-card-body ui-text-sm">Keep content flexible. Use ordinary HTML inside the card and compose it with your application logic.</div><div class="ui-card-footer ui-flex ui-justify-between ui-items-center"><span class="ui-badge ui-badge-success">On track</span><button class="ui-button ui-button-sm ui-button-outline">View details</button></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="navigation">
+      <div class="section-head"><div><h2>Navigation & interaction</h2><p>Tabs, dropdown menus, accordions, and breadcrumbs.</p></div><span class="section-index">05 / NAVIGATION</span></div>
+      <div class="panel">
+        <p class="panel-title">Tabs</p><div class="ui-tabs tabs-demo" id="demo-tabs"><div class="ui-tabs-list" role="tablist" aria-label="Example tabs"><button class="ui-tab ui-tab-active" role="tab" aria-selected="true" data-ui-tab="tab-profile">Profile</button><button class="ui-tab" role="tab" aria-selected="false" data-ui-tab="tab-security">Security</button><button class="ui-tab" role="tab" aria-selected="false" data-ui-tab="tab-billing">Billing</button></div><div class="ui-tab-panel" id="tab-profile"><strong class="ui-text-sm">Profile settings</strong><p class="ui-text-sm ui-text-muted">Manage your public profile and personal information.</p></div><div class="ui-tab-panel" id="tab-security" hidden><strong class="ui-text-sm">Security settings</strong><p class="ui-text-sm ui-text-muted">Update your password and account protection settings.</p></div><div class="ui-tab-panel" id="tab-billing" hidden><strong class="ui-text-sm">Billing settings</strong><p class="ui-text-sm ui-text-muted">Review payment methods and invoices.</p></div></div>
+      </div>
+      <div class="demo-grid" style="margin-top:14px">
+        <div class="panel"><p class="panel-title">Dropdown menu</p><p class="panel-sub">Keyboard accessible: arrows, Home, End, Escape.</p><div class="ui-dropdown demo-dropdown"><button class="ui-button ui-button-outline" data-ui-dropdown-toggle aria-expanded="false">Open menu ▾</button><div class="ui-dropdown-menu" hidden><a href="#overview" class="ui-dropdown-item">View profile</a><a href="#forms" class="ui-dropdown-item">Edit settings</a><div class="ui-dropdown-divider"></div><button class="ui-dropdown-item ui-dropdown-item-danger" type="button">Sign out</button></div></div></div>
+        <div class="panel"><p class="panel-title">Accordion</p><div class="ui-accordion"><details class="ui-accordion-item" open><summary class="ui-accordion-header">Is PHP UI framework-specific?</summary><div class="ui-accordion-content">No. It uses standard HTML, CSS, and vanilla JavaScript.</div></details><details class="ui-accordion-item"><summary class="ui-accordion-header">Can I use it with Livewire?</summary><div class="ui-accordion-content">Yes. Use ordinary HTML and add Livewire directives where needed.</div></details></div></div>
+      </div>
+      <div class="panel" style="margin-top:14px"><p class="panel-title">Breadcrumbs</p><nav aria-label="Breadcrumb" class="ui-breadcrumb"><ol class="ui-breadcrumb-list"><li class="ui-breadcrumb-item"><a class="ui-breadcrumb-link" href="#overview">Home</a><span class="ui-breadcrumb-separator">/</span></li><li class="ui-breadcrumb-item"><a class="ui-breadcrumb-link" href="#navigation">Components</a><span class="ui-breadcrumb-separator">/</span></li><li class="ui-breadcrumb-item ui-breadcrumb-current" aria-current="page">Navigation</li></ol></nav></div>
+    </section>
+
+    <section class="section" id="data">
+      <div class="section-head"><div><h2>Data display</h2><p>Readable tables, pagination, and compact status information.</p></div><span class="section-index">06 / DATA</span></div>
+      <div class="panel" style="padding:0;overflow:hidden">
+        <div style="padding:20px 20px 8px"><p class="panel-title">Team members</p><p class="panel-sub">A responsive table pattern for admin interfaces.</p></div>
+        <div class="ui-table-wrapper"><table class="ui-table"><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Joined</th><th></th></tr></thead><tbody>
+          <tr><td><div class="table-person"><span class="avatar">AM</span><span><strong>Alex Morgan</strong><small>alex@example.com</small></span></div></td><td>Administrator</td><td><span class="ui-badge ui-badge-success">Active</span></td><td>Mar 12, 2026</td><td><a class="table-actions" href="#data">•••</a></td></tr>
+          <tr><td><div class="table-person"><span class="avatar">JD</span><span><strong>Jordan Davis</strong><small>jordan@example.com</small></span></div></td><td>Editor</td><td><span class="ui-badge ui-badge-success">Active</span></td><td>Mar 08, 2026</td><td><a class="table-actions" href="#data">•••</a></td></tr>
+          <tr><td><div class="table-person"><span class="avatar">SK</span><span><strong>Sam Kim</strong><small>sam@example.com</small></span></div></td><td>Viewer</td><td><span class="ui-badge ui-badge-warning">Invited</span></td><td>Mar 02, 2026</td><td><a class="table-actions" href="#data">•••</a></td></tr>
+        </tbody></table></div>
+        <div style="padding:14px 20px;border-top:1px solid #e8ebf2;display:flex;justify-content:space-between;align-items:center;gap:12px"><small class="ui-text-muted">Showing 1–3 of 12 results</small><div class="demo-row"><button class="ui-button ui-button-outline ui-button-sm" disabled>Previous</button><button class="ui-button ui-button-primary ui-button-sm">1</button><button class="ui-button ui-button-outline ui-button-sm">2</button><button class="ui-button ui-button-outline ui-button-sm">3</button><button class="ui-button ui-button-outline ui-button-sm">Next</button></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="overlays">
+      <div class="section-head"><div><h2>Overlays</h2><p>Native dialog modal with accessible open and close controls.</p></div><span class="section-index">07 / OVERLAYS</span></div>
+      <div class="panel"><p class="panel-title">Modal dialog</p><p class="panel-sub">Built on the native HTML dialog element.</p><button class="ui-button ui-button-primary" data-ui-modal-open="preview-modal">Open preview modal ↗</button></div>
+      <dialog class="ui-modal" id="preview-modal" data-ui-modal-backdrop-close>
+        <div class="ui-modal-header"><h3 class="ui-modal-title">Create a new project</h3><button class="ui-modal-close" data-ui-modal-close aria-label="Close dialog">×</button></div>
+        <div class="ui-modal-body"><p class="ui-text-sm ui-text-muted">Give your project a name to get started. This is a visual interaction preview.</p><label class="ui-label" for="project-name">Project name</label><input class="ui-input" id="project-name" placeholder="e.g. Student portal"></div>
+        <div class="ui-modal-footer"><button class="ui-button ui-button-outline" data-ui-modal-close>Cancel</button><button class="ui-button ui-button-primary" data-ui-modal-close>Create project</button></div>
+      </dialog>
+    </section>
+
+    <section class="section" id="utilities">
+      <div class="section-head"><div><h2>Loaders & utilities</h2><p>Progress, loading states, and reusable layout helpers.</p></div><span class="section-index">08 / UTILITIES</span></div>
+      <div class="demo-grid">
+        <div class="panel"><p class="panel-title">Progress</p><p class="panel-sub">Show task completion at a glance.</p><div class="ui-flex ui-justify-between ui-text-sm"><span>Upload progress</span><strong>68%</strong></div><div class="ui-progress" role="progressbar" aria-label="Upload progress" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" style="margin-top:12px"><div class="ui-progress-bar" style="width:68%"></div></div></div>
+        <div class="panel"><p class="panel-title">Loading states</p><p class="panel-sub">Use spinners and skeleton placeholders while content loads.</p><div class="demo-row"><span class="ui-spinner" aria-label="Loading"></span><span class="ui-text-sm ui-text-muted">Loading data…</span><span class="ui-skeleton" style="width:100px;height:12px"></span></div></div>
+      </div>
+      <div class="panel" style="margin-top:14px"><p class="panel-title">Empty state</p><div class="ui-empty-state"><div class="ui-empty-state-icon">◇</div><h3 class="ui-empty-state-title">No projects yet</h3><p class="ui-empty-state-description">Create your first project to start organizing your work.</p><div class="ui-empty-state-actions"><button class="ui-button ui-button-primary">Create project</button></div></div></div>
+    </section>
+    <footer class="footer"><strong>PHP UI</strong> · HTML-first UI components for vanilla PHP, Laravel, and Livewire. <span style="float:right">Preview branch · feature/ui-library-expansion</span></footer>
+  </main>
+</div>
+<script type="module" src="assets/js/ui.js"></script>
+<script src="showcase/showcase.js" defer></script>
+</body>
+</html>
