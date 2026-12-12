@@ -1113,9 +1113,34 @@ The spacing scale is `0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24`.
 | Margin | `ui-m-4`, `ui-mx-auto`, `ui-mt-6`, `ui-mb-2` |
 | Gap | `ui-gap-2`, `ui-gap-x-4`, `ui-gap-y-6` |
 
+## Display and visibility
+
+Display and visibility are separate utilities:
+
+| Class | Behavior |
+| --- | --- |
+| `ui-hidden` | Removes the element from layout with `display: none`. |
+| `ui-visible` | Makes the element visible with `visibility: visible`. |
+| `ui-invisible` | Hides the element with `visibility: hidden` while preserving its layout space. |
+
+Use `ui-hidden` when an element should take up no space. Use `ui-invisible` when its space should remain reserved. Use `ui-visible` to explicitly restore visibility, for example when overriding a parent or responsive visibility rule.
+
+```html
+<!-- Removed from layout -->
+<div class="ui-hidden">Hidden content</div>
+
+<!-- Space remains reserved -->
+<div class="ui-invisible">Invisible content</div>
+
+<!-- Explicitly visible -->
+<div class="ui-visible">Visible content</div>
+```
+
+These classes only control CSS display/visibility. They do not add interactive behavior or automatically toggle based on application state.
+
 ## Layout
 
-- Display: `ui-block`, `ui-inline-flex`, `ui-hidden`
+- Display: `ui-block`, `ui-inline`, `ui-inline-block`, `ui-flex`, `ui-inline-flex`, `ui-grid`, `ui-hidden`
 - Flex: `ui-flex`, `ui-flex-col`, `ui-flex-wrap`, `ui-flex-1`
 - Alignment: `ui-items-center`, `ui-justify-between`, `ui-self-end`
 - Grid: `ui-grid`, `ui-grid-cols-2`, `ui-grid-cols-3`, `ui-col-span-2`
