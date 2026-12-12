@@ -1,0 +1,50 @@
+name: Deploy PHP UI showcase
+
+on:
+  push:
+    branches:
+      - feature/ui-library-expansion
+    paths:
+      - "showcase/**"
+      - "assets/**"
+      - ".github/workflows/showcase-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: php-ui-showcase-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare showcase site
+        run: |
+          mkdir -p _site
+          cp showcase/index.html _site/index.html
+          cp showcase/showcase.css _site/showcase.css
+          cp showcase/showcase.js _site/showcase.js
+          cp -R assets _site/assets
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
