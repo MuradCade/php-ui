@@ -494,3 +494,51 @@ html, body { font-family: var(--ui-font-family); }
 .ui-theme-dark .ui-accordion-item[open] > .ui-accordion-header::after { color: #e4e4e7; }
 [data-ui-theme="dark"] .ui-accordion-content,
 .ui-theme-dark .ui-accordion-content { color: #a1a1aa; }
+
+
+/* Complete dark-theme text contrast for component headings and supporting copy. */
+[data-ui-theme="dark"] .ui-card-title,
+.ui-theme-dark .ui-card-title,
+[data-ui-theme="dark"] .ui-modal-title,
+.ui-theme-dark .ui-modal-title,
+[data-ui-theme="dark"] .ui-form-section-title,
+.ui-theme-dark .ui-form-section-title,
+[data-ui-theme="dark"] .ui-empty-state-title,
+.ui-theme-dark .ui-empty-state-title,
+[data-ui-theme="dark"] .ui-navbar-brand,
+.ui-theme-dark .ui-navbar-brand,
+[data-ui-theme="dark"] .ui-sidebar-brand,
+.ui-theme-dark .ui-sidebar-brand,
+[data-ui-theme="dark"] .ui-breadcrumb-current,
+.ui-theme-dark .ui-breadcrumb-current {
+    color: #fafafa;
+}
+[data-ui-theme="dark"] .ui-card-description,
+.ui-theme-dark .ui-card-description,
+[data-ui-theme="dark"] .ui-form-section-description,
+.ui-theme-dark .ui-form-section-description,
+[data-ui-theme="dark"] .ui-empty-state-description,
+.ui-theme-dark .ui-empty-state-description,
+[data-ui-theme="dark"] .ui-navbar-link,
+.ui-theme-dark .ui-navbar-link,
+[data-ui-theme="dark"] .ui-breadcrumb-item,
+.ui-theme-dark .ui-breadcrumb-item,
+[data-ui-theme="dark"] .ui-breadcrumb-link,
+.ui-theme-dark .ui-breadcrumb-link {
+    color: #a1a1aa;
+}
+[data-ui-theme="dark"] .ui-navbar-link:hover,
+.ui-theme-dark .ui-navbar-link:hover,
+[data-ui-theme="dark"] .ui-navbar-link-active,
+.ui-theme-dark .ui-navbar-link-active {
+    color: #fafafa;
+    background: #27272a;
+}
+[data-ui-theme="dark"] .ui-navbar-toggle,
+.ui-theme-dark .ui-navbar-toggle,
+[data-ui-theme="dark"] .ui-sidebar-toggle,
+.ui-theme-dark .ui-sidebar-toggle {
+    color: #e4e4e7;
+    background: #27272a;
+    border-color: #52525b;
+}
