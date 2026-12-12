@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Interactive visual component showcase for PHP UI, an HTML-first UI library for PHP, Laravel and Livewire.">
   <title>PHP UI — Component Showcase</title>
-  <link rel="stylesheet" href="../assets/css/ui.css">
+  <link rel="stylesheet" href="assets/css/ui.css">
   <link rel="stylesheet" href="showcase.css">
 </head>
 <body>
@@ -118,7 +118,7 @@
         <div class="panel"><p class="panel-title">Dropdown menu</p><p class="panel-sub">Keyboard accessible: arrows, Home, End, Escape.</p><div class="ui-dropdown demo-dropdown"><button class="ui-button ui-button-outline" data-ui-dropdown-toggle aria-expanded="false">Open menu ▾</button><div class="ui-dropdown-menu" hidden><a href="#overview" class="ui-dropdown-item">View profile</a><a href="#forms" class="ui-dropdown-item">Edit settings</a><div class="ui-dropdown-divider"></div><button class="ui-dropdown-item ui-dropdown-item-danger" type="button">Sign out</button></div></div></div>
         <div class="panel"><p class="panel-title">Accordion</p><div class="ui-accordion"><details class="ui-accordion-item" open><summary class="ui-accordion-header">Is PHP UI framework-specific?</summary><div class="ui-accordion-content">No. It uses standard HTML, CSS, and vanilla JavaScript.</div></details><details class="ui-accordion-item"><summary class="ui-accordion-header">Can I use it with Livewire?</summary><div class="ui-accordion-content">Yes. Use ordinary HTML and add Livewire directives where needed.</div></details></div></div>
       </div>
-      <div class="panel" style="margin-top:14px"><p class="panel-title">Breadcrumbs</p><nav aria-label="Breadcrumb" class="ui-breadcrumb"><ol><li><a href="#overview">Home</a></li><li><a href="#navigation">Components</a></li><li aria-current="page">Navigation</li></ol></nav></div>
+      <div class="panel" style="margin-top:14px"><p class="panel-title">Breadcrumbs</p><nav aria-label="Breadcrumb" class="ui-breadcrumb"><ol class="ui-breadcrumb-list"><li class="ui-breadcrumb-item"><a class="ui-breadcrumb-link" href="#overview">Home</a><span class="ui-breadcrumb-separator">/</span></li><li class="ui-breadcrumb-item"><a class="ui-breadcrumb-link" href="#navigation">Components</a><span class="ui-breadcrumb-separator">/</span></li><li class="ui-breadcrumb-item ui-breadcrumb-current" aria-current="page">Navigation</li></ol></nav></div>
     </section>
 
     <section class="section" id="data">
@@ -147,15 +147,15 @@
     <section class="section" id="utilities">
       <div class="section-head"><div><h2>Loaders & utilities</h2><p>Progress, loading states, and reusable layout helpers.</p></div><span class="section-index">08 / UTILITIES</span></div>
       <div class="demo-grid">
-        <div class="panel"><p class="panel-title">Progress</p><p class="panel-sub">Show task completion at a glance.</p><div class="ui-flex ui-justify-between ui-text-sm"><span>Upload progress</span><strong>68%</strong></div><progress class="ui-progress" value="68" max="100" style="width:100%;height:8px;margin-top:12px">68%</progress></div>
+        <div class="panel"><p class="panel-title">Progress</p><p class="panel-sub">Show task completion at a glance.</p><div class="ui-flex ui-justify-between ui-text-sm"><span>Upload progress</span><strong>68%</strong></div><div class="ui-progress" role="progressbar" aria-label="Upload progress" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" style="margin-top:12px"><div class="ui-progress-bar" style="width:68%"></div></div></div>
         <div class="panel"><p class="panel-title">Loading states</p><p class="panel-sub">Use spinners and skeleton placeholders while content loads.</p><div class="demo-row"><span class="ui-spinner" aria-label="Loading"></span><span class="ui-text-sm ui-text-muted">Loading data…</span><span class="ui-skeleton" style="width:100px;height:12px"></span></div></div>
       </div>
-      <div class="panel" style="margin-top:14px"><p class="panel-title">Empty state</p><div class="ui-empty-state"><div class="ui-empty-state-icon">◇</div><h3>No projects yet</h3><p>Create your first project to start organizing your work.</p><button class="ui-button ui-button-primary">Create project</button></div></div>
+      <div class="panel" style="margin-top:14px"><p class="panel-title">Empty state</p><div class="ui-empty-state"><div class="ui-empty-state-icon">◇</div><h3 class="ui-empty-state-title">No projects yet</h3><p class="ui-empty-state-description">Create your first project to start organizing your work.</p><div class="ui-empty-state-actions"><button class="ui-button ui-button-primary">Create project</button></div></div></div>
     </section>
     <footer class="footer"><strong>PHP UI</strong> · HTML-first UI components for vanilla PHP, Laravel, and Livewire. <span style="float:right">Preview branch · feature/ui-library-expansion</span></footer>
   </main>
 </div>
-<script type="module" src="../assets/js/ui.js"></script>
+<script type="module" src="assets/js/ui.js"></script>
 <script src="showcase.js" defer></script>
 </body>
 </html>
