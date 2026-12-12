@@ -59,6 +59,8 @@ The library does not require a PHP rendering API.
 
 You write normal HTML and apply PHP UI classes.
 
+Explore the [interactive component showcase](https://muradcade.github.io/php-ui/) to preview the design system and try the components.
+
 In Laravel and Livewire projects, use the same HTML markup and `ui-*` classes. PHP UI does not provide Blade component tags or framework-specific rendering wrappers. See [Laravel and Livewire usage](docs/laravel.md).
 
 ---
