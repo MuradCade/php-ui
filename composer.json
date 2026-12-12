@@ -1,6 +1,6 @@
 {
     "name": "muradcade/php-ui",
-    "description": "A clean, HTML-first UI library for PHP applications",
+    "description": "An HTML-first UI library for vanilla PHP, Laravel, and Livewire projects.",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -8,9 +8,23 @@
             "name": "Murad Cade"
         }
     ],
-    "minimum-stability": "stable",
-
     "require": {
-      "php": "^8.1"
-    }
+        "php": "^8.1"
+    },
+    "suggest": {
+        "illuminate/support": "Required only for the optional Laravel asset-publishing service provider."
+    },
+    "autoload": {
+        "psr-4": {
+            "MuradCade\\PhpUI\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "MuradCade\\PhpUI\\Laravel\\PhpUiServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
 }

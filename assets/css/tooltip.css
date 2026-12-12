@@ -1,47 +1,6 @@
-.ui-tooltip {
-    position: relative;
-    display: inline-flex;
-}
-
-.ui-tooltip-content {
-    position: absolute;
-    bottom: calc(100% + 0.5rem);
-    left: 50%;
-
-    z-index: 1200;
-
-    width: max-content;
-    max-width: 240px;
-
-    padding: 0.375rem 0.625rem;
-
-    border-radius: var(--ui-radius-sm);
-
-    background-color: var(--ui-color-text);
-    color: var(--ui-color-white);
-
-    font-size: 0.75rem;
-    line-height: 1.4;
-
-    white-space: normal;
-    text-align: center;
-
-    opacity: 0;
-    visibility: hidden;
-
-    transform: translateX(-50%) translateY(0.25rem);
-
-    pointer-events: none;
-
-    transition:
-        opacity 0.15s ease,
-        visibility 0.15s ease,
-        transform 0.15s ease;
-}
-
-.ui-tooltip:hover .ui-tooltip-content,
-.ui-tooltip:focus-within .ui-tooltip-content {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-}
+/* CSS-only tooltip; the trigger remains usable without JavaScript. */
+.ui-tooltip{position:relative;display:inline-flex;align-items:center}
+.ui-tooltip-content{position:absolute;bottom:calc(100% + .5rem);left:50%;z-index:1200;width:max-content;max-width:min(16rem,calc(100vw - 2rem));padding:.4rem .625rem;border:1px solid rgb(255 255 255 / .08);border-radius:.45rem;background:#252b38;color:#fff;font-size:.75rem;font-weight:500;line-height:1.45;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:var(--ui-shadow-md);opacity:0;visibility:hidden;transform:translate(-50%,.25rem);pointer-events:none;transition:opacity var(--ui-motion),visibility var(--ui-motion),transform var(--ui-motion)}
+.ui-tooltip:hover .ui-tooltip-content,.ui-tooltip:focus-within .ui-tooltip-content{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(hover:none){.ui-tooltip-content{display:none}}
+@media(prefers-reduced-motion:reduce){.ui-tooltip-content{transition:none}}

@@ -1,9 +1,16 @@
-name: Deploy static content to Pages
+name: Deploy PHP UI showcase
+# Each new workflow run uploads one github-pages artifact; avoid rerunning an upload job in-place.
 
 on:
   push:
-    branches: ["main"]
-
+    branches:
+      - feature/ui-library-expansion
+    paths:
+      - "showcase/**"
+      - "assets/**"
+      - "README.md"
+      - "index.html"
+      - ".github/workflows/static.yml"
   workflow_dispatch:
 
 permissions:
@@ -12,35 +19,36 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Prepare site
+      - name: Prepare showcase site
         run: |
-          mkdir _site
-          cp examples/index.html _site/index.html
-          cp -r assets _site/assets
+          mkdir -p _site
+          cp showcase/index.html _site/index.html
+          cp showcase/showcase.css _site/showcase.css
+          cp showcase/showcase.js _site/showcase.js
+          cp -R assets _site/assets
+          touch _site/.nojekyll
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './_site'
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
