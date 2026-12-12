@@ -758,7 +758,7 @@ Place the overlay and toggle button alongside the sidebar and page content. Give
     id="app-sidebar"
     class="ui-sidebar"
     aria-label="Main navigation"
-    tabindex="-1
+    tabindex="-1"
 >
     <a href="/" class="ui-sidebar-brand">
         <span class="ui-sidebar-brand-mark" aria-hidden="true">P</span>
