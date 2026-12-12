@@ -25,7 +25,6 @@
 @import url("sidebar.css");
 @import url("breadcrumb.css");
 @import url("utilities.css");
-@import url("refinements.css");
 
 :root {
     --ui-color-primary: #635bff;
@@ -69,3 +68,5 @@ body { margin: 0; color: var(--ui-color-text); background: var(--ui-color-backgr
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+@import url("refinements.css");
