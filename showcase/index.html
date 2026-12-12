@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-utility-showcase-1">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-utility-showcase-2">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -38,7 +38,7 @@
             .ui-sidebar-example-preview { border-right:0; border-bottom:1px solid var(--ui-color-border); }
         }
         .showcase-skeleton-card { display:flex; align-items:center; gap:14px; max-width:520px; padding:16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); }
-        .showcase-skeleton-lines { display:flex; flex:1; flex-direction:column; gap:9px; }\n.utility-code { display:block; overflow-x:auto; margin:12px 0 0; padding:14px 16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); background:var(--ui-color-background-muted); color:var(--ui-color-text); font-size:.8125rem; line-height:1.6; }\n        .utility-code code { white-space:pre; }
+        .showcase-skeleton-lines { display:flex; flex:1; flex-direction:column; gap:9px; }\n        .utility-code { display:block; overflow-x:auto; margin:12px 0 0; padding:14px 16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); background:var(--ui-color-background-muted); color:var(--ui-color-text); font-size:.8125rem; line-height:1.6; }\n        .utility-code code { white-space:pre; }\n        .utility-index { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:18px 0 28px; }\n        .utility-index a { display:block; padding:11px 13px; border:1px solid var(--ui-color-border); border-radius:8px; color:var(--ui-color-text); background:var(--ui-color-background); text-decoration:none; font-size:.875rem; transition:background 140ms ease,border-color 140ms ease; }\n        .utility-index a:hover { background:var(--ui-color-background-muted); border-color:var(--ui-color-border-strong,var(--ui-color-border)); }\n        .utility-index small { display:block; margin-top:3px; color:var(--ui-color-text-muted); font-size:.75rem; }\n        .utility-intro { display:flex; flex-wrap:wrap; align-items:center; gap:18px; padding:16px; border:1px solid var(--ui-color-border); border-radius:10px; background:var(--ui-color-background); }\n        .utility-intro-preview { flex:1 1 280px; min-width:0; }\n        .utility-intro-copy { flex:1 1 260px; color:var(--ui-color-text-muted); font-size:.875rem; line-height:1.6; }
     
         /* Keep the showcase shell in the same restrained neutral language as the components. */
         :root {
@@ -1188,10 +1188,42 @@
 
         <!-- Utilities -->
         <section class="ui-example-section" id="utilities">
-            <h2 class="ui-example-section-title">Utilities in practice</h2>
-            <p class="showcase-note">These examples combine PHP UI components with utility classes. The component supplies its base design; utilities adjust layout, spacing, color, typography and responsive behavior without writing custom CSS.</p>
+            <h2 class="ui-example-section-title">Utility showcase</h2>
+            <p class="showcase-note">A visual reference for the utility classes included in PHP UI. Select a category to jump to a live example. Each preview shows how utilities are applied to real PHP UI components and where the resulting styles appear.</p>
 
-            <h3>1. Layout and spacing</h3>
+            <div class="utility-intro">
+                <div class="utility-intro-preview">
+                    <div class="ui-card ui-p-4 ui-shadow-sm">
+                        <div class="ui-flex ui-items-center ui-gap-3">
+                            <div class="ui-size-10 ui-rounded-lg ui-bg-zinc-100 ui-flex ui-items-center ui-justify-center ui-font-semibold ui-text-zinc-700">UI</div>
+                            <div class="ui-flex-1">
+                                <p class="ui-font-semibold ui-text-sm ui-m-0">Project dashboard</p>
+                                <p class="ui-text-xs ui-text-muted ui-mt-1 ui-mb-0">Utility classes shape this layout.</p>
+                            </div>
+                            <span class="ui-badge ui-badge-success">Live</span>
+                        </div>
+                        <div class="ui-border-t ui-mt-3 ui-pt-3 ui-grid ui-grid-cols-2 ui-gap-3">
+                            <div class="ui-bg-zinc-50 ui-rounded ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Members</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">24</p></div>
+                            <div class="ui-bg-zinc-50 ui-rounded ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Completion</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">86%</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="utility-intro-copy">
+                    <strong class="ui-text-zinc-900">Component + utility classes</strong><br>
+                    Start with a component such as <code>ui-card</code>, <code>ui-button</code> or <code>ui-input</code>. Add utilities to control spacing, layout, sizing, color, borders, typography and interaction states. The component's base design remains intact.
+                </div>
+            </div>
+
+            <nav class="utility-index" aria-label="Utility example categories">
+                <a href="#utility-layout">Layout &amp; spacing<small>Flex, grid, gaps, padding</small></a>
+                <a href="#utility-colors">Colors &amp; borders<small>Surfaces, zinc, separators</small></a>
+                <a href="#utility-type">Typography<small>Size, weight, line-height</small></a>
+                <a href="#utility-sizing">Sizing &amp; alignment<small>Width, height, positioning</small></a>
+                <a href="#utility-states">Interaction states<small>Focus, hover, disabled</small></a>
+                <a href="#utility-responsive">Responsive utilities<small>Breakpoints and grids</small></a>
+            </nav>
+
+            <h3 id="utility-layout">1. Layout and spacing</h3>
             <div class="ui-card ui-p-4 ui-sm-p-6 ui-max-w-2xl">
                 <div class="ui-flex ui-flex-col ui-sm-flex-row ui-items-start ui-sm-items-center ui-justify-between ui-gap-3">
                     <div class="ui-flex ui-items-center ui-gap-3">
@@ -1217,7 +1249,7 @@
 &lt;/div&gt;</code></pre>
             <p class="showcase-note">The card remains the same component. <code>ui-p-4</code> controls padding, <code>ui-sm-p-6</code> increases it on wider screens, and the responsive flex classes stack the content on smaller screens.</p>
 
-            <h3>2. Colors, borders and surfaces</h3>
+            <h3 id="utility-colors">2. Colors, borders and surfaces</h3>
             <div class="ui-card ui-p-4 ui-max-w-2xl">
                 <div class="ui-flex ui-items-center ui-justify-between ui-gap-3 ui-pb-3 ui-border-b">
                     <div>
@@ -1243,7 +1275,7 @@
 &lt;/div&gt;</code></pre>
             <p class="showcase-note">Use the zinc palette for neutral text and surfaces, and directional border utilities to create quiet separators.</p>
 
-            <h3>3. Typography and hierarchy</h3>
+            <h3 id="utility-type">3. Typography and hierarchy</h3>
             <div class="ui-card ui-p-4 ui-max-w-2xl ui-stack ui-gap-3">
                 <div>
                     <p class="ui-text-2xs ui-font-semibold ui-tracking-wide ui-text-zinc-500 ui-uppercase ui-m-0">Account overview</p>
@@ -1263,7 +1295,7 @@
           ui-text-zinc-600"&gt;...&lt;/p&gt;</code></pre>
             <p class="showcase-note">Typography utilities let you tune hierarchy and readability while retaining the component's structure.</p>
 
-            <h3>4. Component sizing and alignment</h3>
+            <h3 id="utility-sizing">4. Component sizing and alignment</h3>
             <div class="ui-card ui-p-4 ui-max-w-2xl">
                 <div class="ui-flex ui-items-center ui-gap-3">
                     <div class="ui-size-10 ui-rounded-full ui-bg-zinc-100 ui-flex ui-items-center ui-justify-center ui-text-zinc-700 ui-font-semibold">JD</div>
@@ -1279,11 +1311,11 @@
   &lt;div class="ui-size-10 ui-rounded-full"&gt;JD&lt;/div&gt;
   &lt;div class="ui-flex-1"&gt;...&lt;/div&gt;
   &lt;span class="ui-badge"&gt;Owner&lt;/span&gt;
-  &lt;button class="ui-button ui-button-sm ui-size-9"&gt;...&lt;/button&gt;
+  &lt;button class="ui-button ui-button-sm ui-w-8 ui-h-8"&gt;...&lt;/button&gt;
 &lt;/div&gt;</code></pre>
-            <p class="showcase-note">Fixed size helpers such as <code>ui-size-10</code> and <code>ui-size-9</code> keep avatars and icon actions aligned with compact controls.</p>
+            <p class="showcase-note">Size utilities such as <code>ui-size-10</code>, <code>ui-w-8</code> and <code>ui-h-8</code> keep avatars and icon actions aligned with compact controls.</p>
 
-            <h3>5. Focus, hover and disabled states</h3>
+            <h3 id="utility-states">5. Focus, hover and disabled states</h3>
             <div class="ui-card ui-p-4 ui-max-w-2xl ui-stack ui-gap-3">
                 <div class="ui-flex ui-flex-wrap ui-items-center ui-gap-2">
                     <button class="ui-button ui-button-primary ui-transition ui-duration-150 ui-ease-out ui-focus-ring">Focus-visible button</button>
@@ -1302,7 +1334,7 @@
              ui-focus-ring"&gt;</code></pre>
             <p class="showcase-note">Tab to the first button or focus the input to see the focus treatment. Hover the second button. Disabled-state utilities preserve the component while changing its interaction feedback.</p>
 
-            <h3>6. Responsive grid</h3>
+            <h3 id="utility-responsive">6. Responsive grid</h3>
             <div class="ui-grid ui-grid-cols-1 ui-sm-grid-cols-4 ui-gap-3">
                 <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Users</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">1,284</p></div>
                 <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Projects</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">48</p></div>
