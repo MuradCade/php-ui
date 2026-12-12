@@ -25,7 +25,7 @@
 @import url("sidebar.css?v=20261212-accordion-refinement-1");
 @import url("breadcrumb.css?v=20261212-accordion-refinement-1");
 @import url("utilities.css?v=20261212-accordion-refinement-1");
-@import url("refinements.css?v=20261212-dark-switch-contrast-1");
+@import url("refinements.css?v=20261212-dark-theme-audit-1");
 
 /* PHP UI design tokens — neutral, compact, and consistent. */
 :root {
@@ -71,6 +71,24 @@
     --ui-shadow-lg: 0 12px 28px rgb(0 0 0 / .12);
     --ui-focus-ring: 0 0 0 3px rgb(24 24 27 / .12);
     --ui-motion: 140ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* Root-level dark tokens must follow :root so they are not reset by light defaults. */
+:root[data-ui-theme="dark"],
+:root.ui-theme-dark {
+    color-scheme: dark;
+    --ui-color-primary: #fafafa;
+    --ui-color-primary-hover: #e4e4e7;
+    --ui-color-primary-active: #d4d4d8;
+    --ui-color-primary-soft: #27272a;
+    --ui-color-secondary: #a1a1aa;
+    --ui-color-secondary-hover: #d4d4d8;
+    --ui-color-text: #fafafa;
+    --ui-color-text-muted: #a1a1aa;
+    --ui-color-border: #3f3f46;
+    --ui-color-background: #18181b;
+    --ui-color-background-muted: #27272a;
+    --ui-color-background-subtle: #202023;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { font-family: var(--ui-font-family); font-size: 16px; line-height: 1.5; scroll-behavior: smooth; }
