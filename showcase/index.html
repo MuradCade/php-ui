@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-theme-switch-1">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-theme-pagewide-switch-fix-1">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -78,6 +78,195 @@
         .demo-grid { gap: 14px; }
         @media (max-width:700px) { .panel { border-radius: 8px; } }
 
+    
+        /* Full-page showcase theme. The demo switch controls the html root. */
+        :root[data-ui-theme="dark"] body,
+        :root.ui-theme-dark body {
+            color: #fafafa;
+            background: #18181b;
+            color-scheme: dark;
+        }
+        :root[data-ui-theme="dark"] .showcase-header,
+        :root.ui-theme-dark .showcase-header,
+        :root[data-ui-theme="dark"] .topbar,
+        :root.ui-theme-dark .topbar {
+            color: #fafafa;
+            background: rgb(24 24 27 / .96);
+            border-color: #3f3f46;
+        }
+        :root[data-ui-theme="dark"] .showcase-header a,
+        :root.ui-theme-dark .showcase-header a,
+        :root[data-ui-theme="dark"] .showcase-header nav a,
+        :root.ui-theme-dark .showcase-header nav a,
+        :root[data-ui-theme="dark"] .showcase-header > a:last-child,
+        :root.ui-theme-dark .showcase-header > a:last-child {
+            color: #a1a1aa;
+        }
+        :root[data-ui-theme="dark"] .ui-example,
+        :root.ui-theme-dark .ui-example,
+        :root[data-ui-theme="dark"] .ui-example > h1,
+        :root.ui-theme-dark .ui-example > h1,
+        :root[data-ui-theme="dark"] .ui-example-section-title,
+        :root.ui-theme-dark .ui-example-section-title,
+        :root[data-ui-theme="dark"] .hero h1,
+        :root.ui-theme-dark .hero h1,
+        :root[data-ui-theme="dark"] .section-head h2,
+        :root.ui-theme-dark .section-head h2,
+        :root[data-ui-theme="dark"] .stat strong,
+        :root.ui-theme-dark .stat strong,
+        :root[data-ui-theme="dark"] .panel-title,
+        :root.ui-theme-dark .panel-title {
+            color: #fafafa;
+        }
+        :root[data-ui-theme="dark"] .ui-example > p,
+        :root.ui-theme-dark .ui-example > p,
+        :root[data-ui-theme="dark"] .showcase-note,
+        :root.ui-theme-dark .showcase-note,
+        :root[data-ui-theme="dark"] .hero p,
+        :root.ui-theme-dark .hero p,
+        :root[data-ui-theme="dark"] .section-head p,
+        :root.ui-theme-dark .section-head p,
+        :root[data-ui-theme="dark"] .stat span,
+        :root.ui-theme-dark .stat span,
+        :root[data-ui-theme="dark"] .field-demo small,
+        :root.ui-theme-dark .field-demo small {
+            color: #a1a1aa;
+        }
+        :root[data-ui-theme="dark"] .ui-example-section,
+        :root.ui-theme-dark .ui-example-section {
+            border-top-color: #3f3f46;
+        }
+        :root[data-ui-theme="dark"] .panel,
+        :root.ui-theme-dark .panel,
+        :root[data-ui-theme="dark"] .stat,
+        :root.ui-theme-dark .stat,
+        :root[data-ui-theme="dark"] .showcase-topbar,
+        :root.ui-theme-dark .showcase-topbar,
+        :root[data-ui-theme="dark"] .ui-example-box,
+        :root.ui-theme-dark .ui-example-box,
+        :root[data-ui-theme="dark"] .theme-demo-surface,
+        :root.ui-theme-dark .theme-demo-surface,
+        :root[data-ui-theme="dark"] .utility-intro,
+        :root.ui-theme-dark .utility-intro,
+        :root[data-ui-theme="dark"] .utility-index a,
+        :root.ui-theme-dark .utility-index a,
+        :root[data-ui-theme="dark"] .showcase-skeleton-card,
+        :root.ui-theme-dark .showcase-skeleton-card {
+            color: #e4e4e7;
+            background: #202023;
+            border-color: #3f3f46;
+            box-shadow: none;
+        }
+        :root[data-ui-theme="dark"] .ui-sidebar-example,
+        :root.ui-theme-dark .ui-sidebar-example,
+        :root[data-ui-theme="dark"] .ui-sidebar-example-preview,
+        :root.ui-theme-dark .ui-sidebar-example-preview,
+        :root[data-ui-theme="dark"] .ui-sidebar-example-content,
+        :root.ui-theme-dark .ui-sidebar-example-content {
+            color: #e4e4e7;
+            background: #202023;
+            border-color: #3f3f46;
+        }
+        :root[data-ui-theme="dark"] .side-link,
+        :root.ui-theme-dark .side-link,
+        :root[data-ui-theme="dark"] .showcase-topbar nav a,
+        :root.ui-theme-dark .showcase-topbar nav a,
+        :root[data-ui-theme="dark"] .field-demo label,
+        :root.ui-theme-dark .field-demo label {
+            color: #d4d4d8;
+        }
+        :root[data-ui-theme="dark"] .side-link:hover,
+        :root.ui-theme-dark .side-link:hover,
+        :root[data-ui-theme="dark"] .side-link.active,
+        :root.ui-theme-dark .side-link.active {
+            color: #fafafa;
+            background: #27272a;
+        }
+        :root[data-ui-theme="dark"] .brand-mark,
+        :root.ui-theme-dark .brand-mark {
+            color: #18181b;
+            background: #e4e4e7;
+        }
+        :root[data-ui-theme="dark"] .pill,
+        :root.ui-theme-dark .pill {
+            color: #d4d4d8;
+            background: #27272a;
+            border-color: #52525b;
+        }
+        :root[data-ui-theme="dark"] .field-demo input,
+        :root.ui-theme-dark .field-demo input,
+        :root[data-ui-theme="dark"] .field-demo select,
+        :root.ui-theme-dark .field-demo select,
+        :root[data-ui-theme="dark"] .field-demo textarea,
+        :root.ui-theme-dark .field-demo textarea {
+            color: #fafafa;
+            background: #202023;
+            border-color: #52525b;
+        }
+        :root[data-ui-theme="dark"] .utility-code,
+        :root.ui-theme-dark .utility-code {
+            color: #e4e4e7;
+            background: #202023;
+            border-color: #3f3f46;
+        }
+        :root[data-ui-theme="dark"] .footer,
+        :root.ui-theme-dark .footer {
+            color: #a1a1aa;
+            border-color: #3f3f46;
+        }
+        :root[data-ui-theme="dark"] .footer strong,
+        :root.ui-theme-dark .footer strong { color: #e4e4e7; }
+
+        /* Keep the native PHP UI switch a real track-and-thumb control on mobile browsers. */
+        .ui-switch-wrapper { display: inline-flex; align-items: center; gap: .625rem; }
+        input.ui-switch {
+            -webkit-appearance: none;
+            appearance: none;
+            display: inline-block;
+            flex: 0 0 2.25rem;
+            width: 2.25rem;
+            min-width: 2.25rem;
+            max-width: 2.25rem;
+            height: 1.25rem;
+            min-height: 1.25rem;
+            margin: 0;
+            padding: 0;
+            border: 1px solid #a1a1aa;
+            border-radius: 999px;
+            background: #d4d4d8;
+            vertical-align: middle;
+            cursor: pointer;
+            box-shadow: none;
+        }
+        input.ui-switch::before {
+            content: "";
+            position: absolute;
+            top: .0625rem;
+            left: .0625rem;
+            width: .9375rem;
+            height: .9375rem;
+            border-radius: 50%;
+            background: #fff;
+            transform: translateX(0);
+            transition: transform 160ms ease, background-color 160ms ease;
+        }
+        input.ui-switch:checked { background: #27272a; border-color: #27272a; }
+        input.ui-switch:checked::before { transform: translateX(1rem); background: #fff; }
+        :root[data-ui-theme="dark"] input.ui-switch,
+        :root.ui-theme-dark input.ui-switch {
+            background: #52525b;
+            border-color: #71717a;
+        }
+        :root[data-ui-theme="dark"] input.ui-switch::before,
+        :root.ui-theme-dark input.ui-switch::before { background: #fafafa; }
+        :root[data-ui-theme="dark"] input.ui-switch:checked,
+        :root.ui-theme-dark input.ui-switch:checked {
+            background: #e4e4e7;
+            border-color: #e4e4e7;
+        }
+        :root[data-ui-theme="dark"] input.ui-switch:checked::before,
+        :root.ui-theme-dark input.ui-switch:checked::before { background: #18181b; }
+
     </style>
 </head>
 
@@ -93,7 +282,7 @@
         </p> 
         <section class="ui-example-section" id="dark-theme">
             <h2 class="ui-example-section-title">Dark theme</h2>
-            <p class="showcase-note">PHP UI includes dark theme styles. Use the built-in theme toggle to switch this preview between light and dark mode. The optional target attribute limits the change to this preview.</p>
+            <p class="showcase-note">Use the built-in PHP UI switch to change the entire showcase between light and dark mode, including the page shell and every component example.</p>
             <div class="theme-demo-surface" id="theme-demo-surface">
                 <div class="theme-demo-toolbar">
                     <div>
@@ -106,7 +295,6 @@
                             type="checkbox"
                             role="switch"
                             data-ui-theme-toggle
-                            data-ui-theme-target="#theme-demo-surface"
                             aria-label="Dark mode">
                         <span class="ui-switch-label">Dark mode</span>
                     </label>
@@ -134,7 +322,7 @@
                     </details>
                 </div>
             </div>
-            <p class="showcase-note ui-mt-3">For your application, set <code>data-ui-theme="dark"</code> on the <code>html</code> element, or add <code>ui-theme-dark</code> to a parent element. PHP UI supplies the styling and toggle behavior. Page-level choices are saved automatically; targeted preview changes are temporary.</p>
+            <p class="showcase-note ui-mt-3">The switch applies the theme to the entire page. PHP UI saves the selected page theme automatically, so it remains selected when you revisit the showcase.</p>
             <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;html lang="en" data-ui-theme="dark"&gt;
   ...
 &lt;/html&gt;
