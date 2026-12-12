@@ -705,3 +705,21 @@ html, body { font-family: var(--ui-font-family); }
 [data-ui-theme="dark"] ::selection,
 .ui-theme-dark ::selection { color: #18181b; background: #d4d4d8; }
 
+
+
+/* Dark sidebar headings: keep section titles and brand text readable. */
+[data-ui-theme="dark"] .ui-sidebar .ui-sidebar-section-title,
+.ui-theme-dark .ui-sidebar .ui-sidebar-section-title {
+    color: #d4d4d8;
+    opacity: 1;
+}
+[data-ui-theme="dark"] .ui-sidebar .ui-sidebar-brand,
+.ui-theme-dark .ui-sidebar .ui-sidebar-brand,
+[data-ui-theme="dark"] .ui-sidebar .ui-sidebar-brand-text,
+.ui-theme-dark .ui-sidebar .ui-sidebar-brand-text {
+    color: #fafafa;
+}
+[data-ui-theme="dark"] .ui-sidebar .ui-sidebar-section-title a,
+.ui-theme-dark .ui-sidebar .ui-sidebar-section-title a {
+    color: inherit;
+}
