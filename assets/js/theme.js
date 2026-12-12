@@ -1,5 +1,21 @@
 const THEME_STORAGE_KEY = "php-ui-theme";
 const root = document.documentElement;
+const colorScheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+let appearance = "system";
+
+function normalizeAppearance(value) {
+    return value === "dark" || value === "light" || value === "system"
+        ? value
+        : "system";
+}
+
+function resolveAppearance(value) {
+    const preference = normalizeAppearance(value);
+    if (preference === "system") {
+        return colorScheme?.matches ? "dark" : "light";
+    }
+    return preference;
+}
 
 function resolveTarget(toggle) {
     const selector = toggle?.getAttribute("data-ui-theme-target");
@@ -20,6 +36,10 @@ function getTheme(target = root) {
 }
 
 function updateToggleStates() {
+    document.querySelectorAll("[data-ui-theme-appearance]").forEach((control) => {
+        if (control instanceof HTMLSelectElement) control.value = appearance;
+    });
+
     document.querySelectorAll("[data-ui-theme-toggle]").forEach((toggle) => {
         const isDark = getTheme(resolveTarget(toggle)) === "dark";
 
@@ -37,31 +57,41 @@ function updateToggleStates() {
     });
 }
 
-function setTheme(theme, target = root) {
-    const nextTheme = theme === "dark" ? "dark" : "light";
+function dispatchThemeChange(target, resolvedTheme, preference) {
+    target.dispatchEvent(new CustomEvent("php-ui:theme-change", {
+        bubbles: true,
+        detail: { theme: resolvedTheme, appearance: preference }
+    }));
+}
 
-    if (nextTheme === "dark") {
+function applyTheme(theme, target = root) {
+    if (theme === "dark") {
         target.setAttribute("data-ui-theme", "dark");
         target.classList.add("ui-theme-dark");
     } else {
         target.removeAttribute("data-ui-theme");
         target.classList.remove("ui-theme-dark");
     }
+    target.style.colorScheme = theme;
+}
+
+function setTheme(value, target = root) {
+    const nextAppearance = normalizeAppearance(value);
+    const nextTheme = resolveAppearance(nextAppearance);
+
+    applyTheme(nextTheme, target);
 
     if (target === root) {
+        appearance = nextAppearance;
         try {
-            window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+            window.localStorage.setItem(THEME_STORAGE_KEY, nextAppearance);
         } catch {
             // Theme switching still works when browser storage is unavailable.
         }
     }
 
     updateToggleStates();
-    target.dispatchEvent(new CustomEvent("php-ui:theme-change", {
-        bubbles: true,
-        detail: { theme: nextTheme }
-    }));
-
+    dispatchThemeChange(target, nextTheme, nextAppearance);
     return nextTheme;
 }
 
@@ -69,25 +99,36 @@ function toggleTheme(target = root) {
     return setTheme(getTheme(target) === "dark" ? "light" : "dark", target);
 }
 
-try {
-    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (savedTheme === "dark" || savedTheme === "light") {
-        if (savedTheme === "dark") {
-            root.setAttribute("data-ui-theme", "dark");
-            root.classList.add("ui-theme-dark");
-        } else {
-            root.removeAttribute("data-ui-theme");
-            root.classList.remove("ui-theme-dark");
-        }
-    }
-} catch {
-    // A blocked storage API should not prevent the UI library from loading.
+function getAppearance() {
+    return appearance;
 }
 
-updateToggleStates();
+function applyStoredAppearance(value, dispatch = false) {
+    appearance = normalizeAppearance(value);
+    const resolvedTheme = resolveAppearance(appearance);
+    applyTheme(resolvedTheme, root);
+    updateToggleStates();
+    if (dispatch) dispatchThemeChange(root, resolvedTheme, appearance);
+}
+
+try {
+    appearance = normalizeAppearance(window.localStorage.getItem(THEME_STORAGE_KEY));
+} catch {
+    appearance = "system";
+}
+applyStoredAppearance(appearance);
 
 document.addEventListener("change", (event) => {
-    const toggle = event.target;
+    const control = event.target;
+
+    if (control instanceof HTMLSelectElement &&
+        control.matches("[data-ui-theme-appearance]") &&
+        !control.disabled) {
+        setTheme(control.value);
+        return;
+    }
+
+    const toggle = control;
     if (!(toggle instanceof HTMLInputElement) ||
         toggle.type !== "checkbox" ||
         !toggle.matches("[data-ui-theme-toggle]") ||
@@ -107,30 +148,21 @@ document.addEventListener("click", (event) => {
     toggleTheme(resolveTarget(toggle));
 });
 
+colorScheme?.addEventListener?.("change", () => {
+    if (appearance === "system") applyStoredAppearance("system", true);
+});
+
 window.addEventListener("storage", (event) => {
     if (event.key !== THEME_STORAGE_KEY) return;
-
-    if (event.newValue === "dark") {
-        root.setAttribute("data-ui-theme", "dark");
-        root.classList.add("ui-theme-dark");
-    } else if (event.newValue === "light" || event.newValue === null) {
-        root.removeAttribute("data-ui-theme");
-        root.classList.remove("ui-theme-dark");
-    } else {
-        return;
-    }
-
-    updateToggleStates();
-    root.dispatchEvent(new CustomEvent("php-ui:theme-change", {
-        bubbles: true,
-        detail: { theme: getTheme(root) }
-    }));
+    applyStoredAppearance(event.newValue, true);
 });
 
 window.PHPUI = Object.assign(window.PHPUI || {}, {
     theme: {
         get: getTheme,
         set: setTheme,
-        toggle: toggleTheme
+        toggle: toggleTheme,
+        getAppearance,
+        setAppearance: (value) => setTheme(value, root)
     }
 });
