@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-semantic-dark-theme-1">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-toast-title-3">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -571,6 +571,25 @@
         :root.ui-theme-dark .footer { color: #a1a1aa; border-color: #3f3f46; }
         :root[data-ui-theme="dark"] .footer strong,
         :root.ui-theme-dark .footer strong { color: #e4e4e7; }
+        :root[data-ui-theme="dark"] .ui-toast .ui-toast-title,
+        :root.ui-theme-dark .ui-toast .ui-toast-title {
+            display: block;
+            margin: 0 0 .2rem;
+            color: #fafafa !important;
+            font-size: .8125rem;
+            font-weight: 650;
+            line-height: 1.4;
+            opacity: 1;
+            visibility: visible;
+        }
+        :root[data-ui-theme="dark"] .ui-toast .ui-toast-message,
+        :root.ui-theme-dark .ui-toast .ui-toast-message {
+            display: block;
+            color: #a1a1aa;
+            opacity: 1;
+            visibility: visible;
+        }
+
         :root[data-ui-theme="dark"] .ui-switch,
         :root.ui-theme-dark .ui-switch { accent-color: #fafafa; }
 
