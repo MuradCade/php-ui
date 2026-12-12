@@ -873,33 +873,35 @@
         <!-- Accordion -->
         <section class="ui-example-section">
             <h2 class="ui-example-section-title">Accordion</h2>
+            <p class="showcase-note">A compact, grouped disclosure list with subtle dividers, a rotating chevron and native keyboard interaction.</p>
 
             <div class="ui-accordion">
-
-                <details class="ui-accordion-item">
-
+                <details class="ui-accordion-item" open>
                     <summary class="ui-accordion-header">
                         What is PHP UI?
                     </summary>
-
                     <div class="ui-accordion-content">
-                        PHP UI is a reusable UI library for PHP applications.
+                        <p>PHP UI is a reusable, HTML-first UI library for PHP applications. It provides consistent components without requiring a frontend framework.</p>
                     </div>
-
                 </details>
 
                 <details class="ui-accordion-item">
-
                     <summary class="ui-accordion-header">
                         Does it require Laravel?
                     </summary>
-
                     <div class="ui-accordion-content">
-                        No. The core library is framework independent.
+                        <p>No. The core library works with vanilla PHP, Laravel Blade, Livewire and other PHP frameworks.</p>
                     </div>
-
                 </details>
 
+                <details class="ui-accordion-item">
+                    <summary class="ui-accordion-header">
+                        Does the accordion need JavaScript?
+                    </summary>
+                    <div class="ui-accordion-content">
+                        <p>No. It uses native HTML <code>details</code> and <code>summary</code> elements, so it works without JavaScript.</p>
+                    </div>
+                </details>
             </div>
         </section>
 
