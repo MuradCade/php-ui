@@ -1179,16 +1179,45 @@ Use `ui-text-sm`, `ui-text-lg`, `ui-font-semibold`, `ui-text-muted`, `ui-text-ce
 
 ## Responsive variants
 
-Responsive display, flex direction, and grid column helpers are available at these minimum widths:
+Responsive display, flex direction, grid columns, alignment, sizing, spacing, and text-alignment helpers are available at these minimum widths:
 
 - `ui-sm-*`: 40rem and wider
 - `ui-md-*`: 48rem and wider
 - `ui-lg-*`: 64rem and wider
+- `ui-xl-*`: 80rem and wider
 
-For example, `ui-grid ui-grid-cols-1 ui-md-grid-cols-3` creates a one-column grid on small screens and three columns from the medium breakpoint.
+For example, `ui-grid ui-grid-cols-1 ui-md-grid-cols-3` creates a one-column grid on small screens and three columns from the medium breakpoint. Responsive variants are mobile-first: the matching rule applies at its breakpoint and above.
 
-All utilities are plain CSS classes. They work in vanilla PHP, Laravel Blade, and Livewire without Tailwind, Flux UI, or a JavaScript dependency. See the [live utility examples](https://muradcade.github.io/php-ui/#utilities).
+All utilities are plain CSS classes. They work in vanilla PHP, Laravel Blade, and Livewire without Tailwind, Flux UI, or a JavaScript dependency. The [live utility showcase](https://muradcade.github.io/php-ui/#utilities) displays visual examples first; use each example's **Copy code** control to copy its HTML snippet.
 
+
+### Border utilities
+
+Use directional border helpers to add a one-pixel border to a specific edge or axis. The default border color uses the PHP UI design tokens.
+
+| Class | Purpose |
+| --- | --- |
+| `ui-border` | Border on all four sides |
+| `ui-border-t`, `ui-border-top` | Top border |
+| `ui-border-r`, `ui-border-right` | Right border |
+| `ui-border-b`, `ui-border-bottom` | Bottom border |
+| `ui-border-l`, `ui-border-left` | Left border |
+| `ui-border-x` | Left and right borders |
+| `ui-border-y` | Top and bottom borders |
+| `ui-border-0` | Remove the border |
+| `ui-border-t-0`, `ui-border-r-0`, `ui-border-b-0`, `ui-border-l-0` | Remove the named edge |
+| `ui-border-2`, `ui-border-4` | Set border width |
+| `ui-border-t-2`, `ui-border-r-2`, `ui-border-b-2`, `ui-border-l-2` | Set the named edge to 2px |
+
+Border color helpers include `ui-border-subtle`, `ui-border-muted`, `ui-border-strong`, `ui-border-transparent`, and `ui-border-current`.
+
+Example:
+
+```html
+<div class="ui-border-l ui-border-muted ui-p-4">
+    Content with a subtle left border.
+</div>
+```
 
 ### Spacer and divider utilities
 
