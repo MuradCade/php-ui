@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-flux-utilities-2">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-utility-showcase-1">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -1188,81 +1188,133 @@
 
         <!-- Utilities -->
         <section class="ui-example-section" id="utilities">
-            <h2 class="ui-example-section-title">Utilities</h2>
-            <p class="showcase-note">Composable helper classes for building layouts without writing custom CSS. Combine utilities directly on standard HTML elements.</p>
+            <h2 class="ui-example-section-title">Utilities in practice</h2>
+            <p class="showcase-note">These examples combine PHP UI components with utility classes. The component supplies its base design; utilities adjust layout, spacing, color, typography and responsive behavior without writing custom CSS.</p>
 
-            <h3>Spacing</h3>
-            <div class="ui-flex ui-flex-wrap ui-items-center ui-gap-3">
-                <div class="ui-bg-muted ui-p-2 ui-rounded">Padding 2</div>
-                <div class="ui-bg-muted ui-p-4 ui-rounded">Padding 4</div>
-                <div class="ui-bg-muted ui-px-6 ui-py-2 ui-rounded">Padding X 6 / Y 2</div>
-            </div>
-            <p class="showcase-note ui-mt-3">Available scale: 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24. Use p, px, py, pt, pr, pb, pl and corresponding m / mx / my / mt / mr / mb / ml prefixes.</p>
-
-            <h3>Flex and alignment</h3>
-            <div class="ui-flex ui-flex-wrap ui-items-center ui-justify-between ui-gap-3 ui-border ui-rounded ui-p-4">
-                <span class="ui-font-medium">Project overview</span>
-                <div class="ui-flex ui-items-center ui-gap-2">
+            <h3>1. Layout and spacing</h3>
+            <div class="ui-card ui-p-4 ui-sm-p-6 ui-max-w-2xl">
+                <div class="ui-flex ui-flex-col ui-sm-flex-row ui-items-start ui-sm-items-center ui-justify-between ui-gap-3">
+                    <div class="ui-flex ui-items-center ui-gap-3">
+                        <div class="ui-size-10 ui-bg-zinc-100 ui-rounded-lg ui-flex ui-items-center ui-justify-center ui-font-semibold ui-text-zinc-700">P</div>
+                        <div>
+                            <h4 class="ui-font-semibold ui-m-0">Workspace settings</h4>
+                            <p class="ui-text-sm ui-text-muted ui-mt-1 ui-mb-0">Manage your team and projects.</p>
+                        </div>
+                    </div>
+                    <button class="ui-button ui-button-secondary ui-button-sm ui-shrink-0">Manage workspace</button>
+                </div>
+                <div class="ui-border-t ui-mt-4 ui-pt-4 ui-flex ui-items-center ui-justify-between ui-gap-2">
+                    <span class="ui-text-sm ui-text-muted">Last updated today</span>
                     <span class="ui-badge ui-badge-success">Active</span>
-                    <button class="ui-button ui-button-secondary ui-button-sm">Manage</button>
                 </div>
             </div>
-            <p class="showcase-note ui-mt-3">Try ui-flex-col, ui-flex-wrap, ui-items-center, ui-justify-between, ui-flex-1 and ui-gap-4.</p>
+            <pre class="ui-code-block"><code>&lt;div class="ui-card ui-p-4 ui-sm-p-6 ui-max-w-2xl"&gt;
+  &lt;div class="ui-flex ui-flex-col ui-sm-flex-row
+              ui-items-start ui-sm-items-center
+              ui-justify-between ui-gap-3"&gt;
+    ...
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p class="showcase-note">The card remains the same component. <code>ui-p-4</code> controls padding, <code>ui-sm-p-6</code> increases it on wider screens, and the responsive flex classes stack the content on smaller screens.</p>
 
-            <h3>Grid</h3>
-            <div class="ui-grid ui-grid-cols-1 ui-md-grid-cols-3 ui-gap-3">
-                <div class="ui-bg-muted ui-rounded ui-p-4">Column one</div>
-                <div class="ui-bg-muted ui-rounded ui-p-4">Column two</div>
-                <div class="ui-bg-muted ui-rounded ui-p-4">Column three</div>
-            </div>
-            <p class="showcase-note ui-mt-3">Use ui-grid-cols-1 through ui-grid-cols-6, plus responsive variants such as ui-md-grid-cols-3.</p>
-
-            <h3>Sizing and surfaces</h3>
-            <div class="ui-max-w-md ui-w-full ui-border ui-rounded-lg ui-p-4 ui-shadow-sm">
-                <div class="ui-flex ui-items-center ui-justify-between ui-gap-3">
-                    <span class="ui-font-semibold">Storage usage</span>
-                    <span class="ui-text-sm ui-text-muted">68%</span>
+            <h3>2. Colors, borders and surfaces</h3>
+            <div class="ui-card ui-p-4 ui-max-w-2xl">
+                <div class="ui-flex ui-items-center ui-justify-between ui-gap-3 ui-pb-3 ui-border-b">
+                    <div>
+                        <p class="ui-text-sm ui-text-zinc-500 ui-m-0">Monthly usage</p>
+                        <p class="ui-text-2xl ui-font-semibold ui-text-zinc-900 ui-mt-1 ui-mb-0">8,420 <span class="ui-text-sm ui-font-regular ui-text-zinc-500">requests</span></p>
+                    </div>
+                    <span class="ui-badge ui-badge-success">+12.8%</span>
                 </div>
-                <div class="ui-mt-3 ui-bg-muted ui-rounded-full ui-overflow-hidden" style="height:8px">
-                    <div class="ui-bg-primary ui-rounded-full" style="height:8px;width:68%"></div>
+                <div class="ui-flex ui-items-center ui-gap-2 ui-mt-3">
+                    <span class="ui-size-2 ui-rounded-full ui-bg-zinc-900"></span>
+                    <span class="ui-text-sm ui-text-zinc-700">Current period</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-text-sm ui-text-zinc-500">68% of limit</span>
+                </div>
+                <div class="ui-h-2 ui-bg-zinc-100 ui-rounded-full ui-overflow-hidden ui-mt-2">
+                    <div class="ui-h-2 ui-bg-zinc-900 ui-rounded-full" style="width:68%"></div>
                 </div>
             </div>
-            <p class="showcase-note ui-mt-3">Includes width, height, min/max sizing, borders, radius, shadows, overflow and positioning utilities.</p>
+            <pre class="ui-code-block"><code>&lt;div class="ui-card ui-p-4"&gt;
+  &lt;div class="ui-border-b ui-pb-3"&gt;...&lt;/div&gt;
+  &lt;span class="ui-text-zinc-500"&gt;Current period&lt;/span&gt;
+  &lt;div class="ui-bg-zinc-100 ui-rounded-full"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p class="showcase-note">Use the zinc palette for neutral text and surfaces, and directional border utilities to create quiet separators.</p>
 
-            <h3>Directional borders</h3>
-            <p class="showcase-note">Single-edge borders use a quiet 1px neutral line, matching the subtle separators used across modern application interfaces. Each direction can be applied independently.</p>
-            <div class="ui-grid ui-grid-cols-2 ui-md-grid-cols-4 ui-gap-3">
-                <div class="ui-border-t ui-bg-muted ui-p-4">Top</div>
-                <div class="ui-border-r ui-bg-muted ui-p-4">Right</div>
-                <div class="ui-border-b ui-bg-muted ui-p-4">Bottom</div>
-                <div class="ui-border-l ui-bg-muted ui-p-4">Left</div>
+            <h3>3. Typography and hierarchy</h3>
+            <div class="ui-card ui-p-4 ui-max-w-2xl ui-stack ui-gap-3">
+                <div>
+                    <p class="ui-text-2xs ui-font-semibold ui-tracking-wide ui-text-zinc-500 ui-uppercase ui-m-0">Account overview</p>
+                    <h4 class="ui-text-2xl ui-leading-tight ui-tracking-tight ui-font-semibold ui-text-zinc-950 ui-mt-1 ui-mb-0">Good morning, Alex</h4>
+                    <p class="ui-text-sm ui-leading-relaxed ui-text-zinc-600 ui-mt-2 ui-mb-0">Here is what is happening with your workspace today.</p>
+                </div>
+                <div class="ui-flex ui-items-baseline ui-gap-2">
+                    <span class="ui-text-3xl ui-leading-none ui-font-semibold ui-text-zinc-900">24</span>
+                    <span class="ui-text-sm ui-text-zinc-500">projects in progress</span>
+                </div>
             </div>
-            <p class="showcase-note ui-mt-3">Use <code>ui-border-t</code>, <code>ui-border-r</code>, <code>ui-border-b</code>, or <code>ui-border-l</code>. Longer aliases are also available: <code>ui-border-top</code>, <code>ui-border-right</code>, <code>ui-border-bottom</code>, and <code>ui-border-left</code>.</p>
+            <pre class="ui-code-block"><code>&lt;p class="ui-text-2xs ui-font-semibold
+          ui-tracking-wide ui-text-zinc-500"&gt;...&lt;/p&gt;
+&lt;h4 class="ui-text-2xl ui-leading-tight
+           ui-tracking-tight ui-font-semibold"&gt;...&lt;/h4&gt;
+&lt;p class="ui-text-sm ui-leading-relaxed
+          ui-text-zinc-600"&gt;...&lt;/p&gt;</code></pre>
+            <p class="showcase-note">Typography utilities let you tune hierarchy and readability while retaining the component's structure.</p>
 
-            <h3>Flexible spacer and directional borders</h3>
-            <div class="ui-flex ui-items-center ui-gap-3 ui-border ui-rounded ui-p-3">
-                <span>Logo</span>
-                <span class="ui-spacer"></span>
-                <span>Navigation</span>
-                <span class="ui-spacer"></span>
-                <button class="ui-button ui-button-secondary ui-button-sm">Account</button>
+            <h3>4. Component sizing and alignment</h3>
+            <div class="ui-card ui-p-4 ui-max-w-2xl">
+                <div class="ui-flex ui-items-center ui-gap-3">
+                    <div class="ui-size-10 ui-rounded-full ui-bg-zinc-100 ui-flex ui-items-center ui-justify-center ui-text-zinc-700 ui-font-semibold">JD</div>
+                    <div class="ui-flex-1">
+                        <p class="ui-font-semibold ui-text-sm ui-m-0">Jordan Davis</p>
+                        <p class="ui-text-xs ui-text-muted ui-mt-1 ui-mb-0">Administrator</p>
+                    </div>
+                    <span class="ui-badge ui-badge-neutral">Owner</span>
+                    <button class="ui-button ui-button-secondary ui-button-sm ui-size-9 ui-flex ui-items-center ui-justify-center" aria-label="More options">···</button>
+                </div>
             </div>
-            <p class="showcase-note ui-mt-2">Use ui-spacer inside a flex row or column to consume remaining space. Add ui-spacer-border-top, -right, -bottom, or -left to put a border on that spacer.</p>
-            <div class="ui-flex ui-items-stretch ui-gap-3 ui-mt-3" style="min-height:56px">
-                <div class="ui-p-2">Left</div>
-                <span class="ui-divider-vertical" role="separator" aria-orientation="vertical"></span>
-                <div class="ui-flex ui-flex-1 ui-items-center ui-p-2">Middle content</div>
-                <span class="ui-divider-vertical" role="separator" aria-orientation="vertical"></span>
-                <div class="ui-p-2">Right</div>
+            <pre class="ui-code-block"><code>&lt;div class="ui-flex ui-items-center ui-gap-3"&gt;
+  &lt;div class="ui-size-10 ui-rounded-full"&gt;JD&lt;/div&gt;
+  &lt;div class="ui-flex-1"&gt;...&lt;/div&gt;
+  &lt;span class="ui-badge"&gt;Owner&lt;/span&gt;
+  &lt;button class="ui-button ui-button-sm ui-size-9"&gt;...&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            <p class="showcase-note">Fixed size helpers such as <code>ui-size-10</code> and <code>ui-size-9</code> keep avatars and icon actions aligned with compact controls.</p>
+
+            <h3>5. Focus, hover and disabled states</h3>
+            <div class="ui-card ui-p-4 ui-max-w-2xl ui-stack ui-gap-3">
+                <div class="ui-flex ui-flex-wrap ui-items-center ui-gap-2">
+                    <button class="ui-button ui-button-primary ui-transition ui-duration-150 ui-ease-out ui-focus-ring">Focus-visible button</button>
+                    <button class="ui-button ui-button-secondary ui-transition ui-duration-150 ui-ease-out ui-hover-bg-zinc-100">Hover me</button>
+                    <button class="ui-button ui-button-secondary ui-disabled-opacity-50" disabled>Disabled</button>
+                </div>
+                <label class="ui-label" for="utility-focus-demo">Focus ring input</label>
+                <input id="utility-focus-demo" class="ui-input ui-transition ui-duration-150 ui-focus-border-strong ui-focus-ring" placeholder="Click or tab into this field">
             </div>
-            <p class="showcase-note ui-mt-2">Use ui-divider for a horizontal line, ui-divider-vertical for a vertical line, or ui-divider-top/right/bottom/left to add a border to an existing element.</p>
-            <h3>Typography</h3>
-            <div class="ui-stack ui-gap-2">
-                <p class="ui-text-2xl ui-font-semibold ui-m-0">Heading text</p>
-                <p class="ui-text-base ui-m-0">Regular body text with <span class="ui-text-primary ui-font-medium">primary emphasis</span>.</p>
-                <p class="ui-text-sm ui-text-muted ui-m-0">Muted supporting text</p>
+            <pre class="ui-code-block"><code>&lt;button class="ui-button ui-button-primary
+               ui-transition ui-duration-150
+               ui-ease-out ui-focus-ring"&gt;...&lt;/button&gt;
+&lt;button class="ui-button ui-disabled-opacity-50"
+        disabled&gt;...&lt;/button&gt;
+&lt;input class="ui-input ui-focus-border-strong
+             ui-focus-ring"&gt;</code></pre>
+            <p class="showcase-note">Tab to the first button or focus the input to see the focus treatment. Hover the second button. Disabled-state utilities preserve the component while changing its interaction feedback.</p>
+
+            <h3>6. Responsive grid</h3>
+            <div class="ui-grid ui-grid-cols-1 ui-sm-grid-cols-4 ui-gap-3">
+                <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Users</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">1,284</p></div>
+                <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Projects</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">48</p></div>
+                <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Tasks</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">326</p></div>
+                <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Reports</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">12</p></div>
             </div>
-            <p class="showcase-note ui-mt-3">Includes text sizes, weight, alignment, casing, truncation, muted and semantic text colors.</p>
+            <pre class="ui-code-block"><code>&lt;div class="ui-grid ui-grid-cols-1
+            ui-sm-grid-cols-4 ui-gap-3"&gt;
+  &lt;div class="ui-card ui-p-3"&gt;...&lt;/div&gt;
+  ...
+&lt;/div&gt;</code></pre>
+            <p class="showcase-note">Resize the page: the cards use one column on narrow screens and four columns from the small breakpoint upward.</p>
         </section>
 
     </main>
