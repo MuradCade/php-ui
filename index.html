@@ -126,10 +126,9 @@
 
                 <aside class="ui-sidebar-example-preview">
 
-                    <a
-                        href="#"
-                        class="ui-sidebar-brand">
-                        PHP UI
+                    <a href="#" class="ui-sidebar-brand">
+                        <span class="ui-sidebar-brand-mark" aria-hidden="true">P</span>
+                        <span class="ui-sidebar-brand-text">PHP UI</span>
                     </a>
 
                     <nav class="ui-sidebar-nav">
@@ -1205,6 +1204,23 @@
             </div>
             <p class="showcase-note ui-mt-3">Includes width, height, min/max sizing, borders, radius, shadows, overflow and positioning utilities.</p>
 
+            <h3>Flexible spacer and directional borders</h3>
+            <div class="ui-flex ui-items-center ui-gap-3 ui-border ui-rounded ui-p-3">
+                <span>Logo</span>
+                <span class="ui-spacer"></span>
+                <span>Navigation</span>
+                <span class="ui-spacer"></span>
+                <button class="ui-button ui-button-secondary ui-button-sm">Account</button>
+            </div>
+            <p class="showcase-note ui-mt-2">Use ui-spacer inside a flex row or column to consume remaining space. Add ui-spacer-border-top, -right, -bottom, or -left to put a border on that spacer.</p>
+            <div class="ui-flex ui-items-stretch ui-gap-3 ui-mt-3" style="min-height:56px">
+                <div class="ui-p-2">Left</div>
+                <span class="ui-divider-vertical" role="separator" aria-orientation="vertical"></span>
+                <div class="ui-flex ui-flex-1 ui-items-center ui-p-2">Middle content</div>
+                <span class="ui-divider-vertical" role="separator" aria-orientation="vertical"></span>
+                <div class="ui-p-2">Right</div>
+            </div>
+            <p class="showcase-note ui-mt-2">Use ui-divider for a horizontal line, ui-divider-vertical for a vertical line, or ui-divider-top/right/bottom/left to add a border to an existing element.</p>
             <h3>Typography</h3>
             <div class="ui-stack ui-gap-2">
                 <p class="ui-text-2xl ui-font-semibold ui-m-0">Heading text</p>
