@@ -71,11 +71,17 @@ PHP UI includes light and dark theme styling and a built-in theme toggle. The de
 
 ### Built-in theme toggle
 
-Add `data-ui-theme-toggle` to any button. The JavaScript entry point handles the click, updates the theme, sets `aria-pressed`, and remembers the choice in browser storage.
+Add `data-ui-theme-toggle` to a button to enable the built-in behavior. For the polished switch appearance, use the `.ui-theme-toggle` structure below. The controller synchronizes `aria-checked` and `aria-pressed`, and remembers page-level choices in browser storage.
 
 ~~~html
-<button type="button" class="ui-button ui-button-secondary" data-ui-theme-toggle>
-    Toggle theme
+<button type="button" class="ui-theme-toggle" role="switch"
+        data-ui-theme-toggle aria-label="Dark mode" aria-checked="false">
+    <span class="ui-theme-toggle-track" aria-hidden="true">
+        <span class="ui-theme-toggle-icon ui-theme-toggle-icon-sun">☼</span>
+        <span class="ui-theme-toggle-icon ui-theme-toggle-icon-moon">☾</span>
+        <span class="ui-theme-toggle-thumb"></span>
+    </span>
+    <span class="ui-theme-toggle-label">Dark mode</span>
 </button>
 
 <script type="module" src="vendor/muradcade/php-ui/assets/js/ui.js"></script>
