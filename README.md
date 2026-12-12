@@ -1065,6 +1065,48 @@ No JavaScript is required.
 
 ---
 
+# Utility Classes
+
+PHP UI includes a framework-independent utility layer for composing layouts directly in HTML. Utilities use the `ui-` prefix and can be combined with the component classes.
+
+## Spacing
+
+The spacing scale is `0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24`.
+
+| Purpose | Examples |
+| --- | --- |
+| Padding | `ui-p-4`, `ui-px-6`, `ui-py-2`, `ui-pt-3` |
+| Margin | `ui-m-4`, `ui-mx-auto`, `ui-mt-6`, `ui-mb-2` |
+| Gap | `ui-gap-2`, `ui-gap-x-4`, `ui-gap-y-6` |
+
+## Layout
+
+- Display: `ui-block`, `ui-inline-flex`, `ui-hidden`
+- Flex: `ui-flex`, `ui-flex-col`, `ui-flex-wrap`, `ui-flex-1`
+- Alignment: `ui-items-center`, `ui-justify-between`, `ui-self-end`
+- Grid: `ui-grid`, `ui-grid-cols-2`, `ui-grid-cols-3`, `ui-col-span-2`
+- Sizing: `ui-w-full`, `ui-h-full`, `ui-max-w-lg`, `ui-min-w-0`
+- Position: `ui-relative`, `ui-absolute`, `ui-sticky`, `ui-inset-0`
+- Overflow: `ui-overflow-hidden`, `ui-overflow-x-auto`
+
+## Typography and appearance
+
+Use `ui-text-sm`, `ui-text-lg`, `ui-font-semibold`, `ui-text-muted`, `ui-text-center`, `ui-truncate`, `ui-bg-muted`, `ui-border`, `ui-rounded-lg`, and `ui-shadow-sm`.
+
+## Responsive variants
+
+Responsive display, flex direction, and grid column helpers are available at these minimum widths:
+
+- `ui-sm-*`: 40rem and wider
+- `ui-md-*`: 48rem and wider
+- `ui-lg-*`: 64rem and wider
+
+For example, `ui-grid ui-grid-cols-1 ui-md-grid-cols-3` creates a one-column grid on small screens and three columns from the medium breakpoint.
+
+All utilities are plain CSS classes. They work in vanilla PHP, Laravel Blade, and Livewire without Tailwind, Flux UI, or a JavaScript dependency. See the [live utility examples](https://muradcade.github.io/php-ui/#utilities).
+
+---
+
 # Layout & Content
 
 ## Card

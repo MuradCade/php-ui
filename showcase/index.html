@@ -43,7 +43,7 @@
 </head>
 
 <body>
-    <header class="showcase-header"><a href="#top"><strong>PHP UI</strong></a><nav aria-label="Page navigation"><a href="#top-bar-layout">Top bar</a><a href="#navbar">Navbar</a><a href="#sidebar">Sidebar</a><a href="#feedback">Toast</a><a href="#loaders">Loading</a></nav><a href="https://github.com/MuradCade/php-ui/tree/feature/ui-library-expansion">GitHub branch</a></header>
+    <header class="showcase-header"><a href="#top"><strong>PHP UI</strong></a><nav aria-label="Page navigation"><a href="#utilities">Utilities</a><a href="#top-bar-layout">Top bar</a><a href="#navbar">Navbar</a><a href="#sidebar">Sidebar</a><a href="#feedback">Toast</a><a href="#loaders">Loading</a></nav><a href="https://github.com/MuradCade/php-ui/tree/feature/ui-library-expansion">GitHub branch</a></header>
 
     <main class="ui-example" id="top">
 
@@ -1159,6 +1159,59 @@
 
             </nav>
 
+        </section>
+
+
+        <!-- Utilities -->
+        <section class="ui-example-section" id="utilities">
+            <h2 class="ui-example-section-title">Utilities</h2>
+            <p class="showcase-note">Composable helper classes for building layouts without writing custom CSS. Combine utilities directly on standard HTML elements.</p>
+
+            <h3>Spacing</h3>
+            <div class="ui-flex ui-flex-wrap ui-items-center ui-gap-3">
+                <div class="ui-bg-muted ui-p-2 ui-rounded">Padding 2</div>
+                <div class="ui-bg-muted ui-p-4 ui-rounded">Padding 4</div>
+                <div class="ui-bg-muted ui-px-6 ui-py-2 ui-rounded">Padding X 6 / Y 2</div>
+            </div>
+            <p class="showcase-note ui-mt-3">Available scale: 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24. Use p, px, py, pt, pr, pb, pl and corresponding m / mx / my / mt / mr / mb / ml prefixes.</p>
+
+            <h3>Flex and alignment</h3>
+            <div class="ui-flex ui-flex-wrap ui-items-center ui-justify-between ui-gap-3 ui-border ui-rounded ui-p-4">
+                <span class="ui-font-medium">Project overview</span>
+                <div class="ui-flex ui-items-center ui-gap-2">
+                    <span class="ui-badge ui-badge-success">Active</span>
+                    <button class="ui-button ui-button-secondary ui-button-sm">Manage</button>
+                </div>
+            </div>
+            <p class="showcase-note ui-mt-3">Try ui-flex-col, ui-flex-wrap, ui-items-center, ui-justify-between, ui-flex-1 and ui-gap-4.</p>
+
+            <h3>Grid</h3>
+            <div class="ui-grid ui-grid-cols-1 ui-md-grid-cols-3 ui-gap-3">
+                <div class="ui-bg-muted ui-rounded ui-p-4">Column one</div>
+                <div class="ui-bg-muted ui-rounded ui-p-4">Column two</div>
+                <div class="ui-bg-muted ui-rounded ui-p-4">Column three</div>
+            </div>
+            <p class="showcase-note ui-mt-3">Use ui-grid-cols-1 through ui-grid-cols-6, plus responsive variants such as ui-md-grid-cols-3.</p>
+
+            <h3>Sizing and surfaces</h3>
+            <div class="ui-max-w-md ui-w-full ui-border ui-rounded-lg ui-p-4 ui-shadow-sm">
+                <div class="ui-flex ui-items-center ui-justify-between ui-gap-3">
+                    <span class="ui-font-semibold">Storage usage</span>
+                    <span class="ui-text-sm ui-text-muted">68%</span>
+                </div>
+                <div class="ui-mt-3 ui-bg-muted ui-rounded-full ui-overflow-hidden" style="height:8px">
+                    <div class="ui-bg-primary ui-rounded-full" style="height:8px;width:68%"></div>
+                </div>
+            </div>
+            <p class="showcase-note ui-mt-3">Includes width, height, min/max sizing, borders, radius, shadows, overflow and positioning utilities.</p>
+
+            <h3>Typography</h3>
+            <div class="ui-stack ui-gap-2">
+                <p class="ui-text-2xl ui-font-semibold ui-m-0">Heading text</p>
+                <p class="ui-text-base ui-m-0">Regular body text with <span class="ui-text-primary ui-font-medium">primary emphasis</span>.</p>
+                <p class="ui-text-sm ui-text-muted ui-m-0">Muted supporting text</p>
+            </div>
+            <p class="showcase-note ui-mt-3">Includes text sizes, weight, alignment, casing, truncation, muted and semantic text colors.</p>
         </section>
 
     </main>
