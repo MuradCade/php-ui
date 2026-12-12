@@ -25,10 +25,12 @@
 @import url("sidebar.css");
 @import url("breadcrumb.css");
 @import url("utilities.css");
+@import url("refinements.css");
 
 :root {
     --ui-color-primary: #635bff;
     --ui-color-primary-hover: #5148e5;
+    --ui-color-primary-soft: #eeedff;
     --ui-color-secondary: #475569;
     --ui-color-secondary-hover: #334155;
     --ui-color-success: #16845b;
@@ -59,6 +61,8 @@
     --ui-font-size-lg: 1.125rem;
     --ui-shadow-sm: 0 1px 2px rgb(16 24 40 / .04), 0 1px 3px rgb(16 24 40 / .06);
     --ui-shadow-md: 0 12px 30px rgb(16 24 40 / .10);
+    --ui-shadow-lg: 0 24px 60px rgb(16 24 40 / .16);
+    --ui-focus-ring: 0 0 0 4px rgb(99 91 255 / .16);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { font-family: var(--ui-font-family); line-height: 1.5; scroll-behavior: smooth; }
@@ -69,4 +73,3 @@ body { margin: 0; color: var(--ui-color-text); background: var(--ui-color-backgr
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-@import url("refinements.css");
