@@ -36,6 +36,10 @@ function getTheme(target = root) {
 }
 
 function updateToggleStates() {
+    document.querySelectorAll("[data-ui-theme-appearance]").forEach((control) => {
+        if (control instanceof HTMLSelectElement) control.value = appearance;
+    });
+
     document.querySelectorAll("[data-ui-theme-toggle]").forEach((toggle) => {
         const isDark = getTheme(resolveTarget(toggle)) === "dark";
 
@@ -115,7 +119,16 @@ try {
 applyStoredAppearance(appearance);
 
 document.addEventListener("change", (event) => {
-    const toggle = event.target;
+    const control = event.target;
+
+    if (control instanceof HTMLSelectElement &&
+        control.matches("[data-ui-theme-appearance]") &&
+        !control.disabled) {
+        setTheme(control.value);
+        return;
+    }
+
+    const toggle = control;
     if (!(toggle instanceof HTMLInputElement) ||
         toggle.type !== "checkbox" ||
         !toggle.matches("[data-ui-theme-toggle]") ||
