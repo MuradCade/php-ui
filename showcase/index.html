@@ -1447,18 +1447,6 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
 
 
     <script>
-        document.addEventListener('click', function (event) {
-            const toggle = event.target.closest('[data-ui-theme-toggle]');
-            if (!toggle) return;
-            const preview = document.getElementById('theme-demo-surface');
-            if (!preview) return;
-            const isDark = preview.getAttribute('data-ui-theme') === 'dark';
-            if (isDark) preview.removeAttribute('data-ui-theme');
-            else preview.setAttribute('data-ui-theme', 'dark');
-            toggle.textContent = isDark ? 'Switch to dark' : 'Switch to light';
-            toggle.setAttribute('aria-pressed', String(!isDark));
-        });
-
         document.addEventListener('click', async function (event) {
             const button = event.target.closest('[data-utility-copy]');
             if (!button) return;
