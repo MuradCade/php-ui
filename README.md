@@ -71,72 +71,18 @@ PHP UI includes light and dark theme styling and a built-in theme toggle. The de
 
 ### Built-in theme toggle
 
-Add `data-ui-theme-toggle` to a button to enable the built-in behavior. For the polished switch appearance, use the `.ui-theme-toggle` structure below. The controller synchronizes `aria-checked` and `aria-pressed`, and remembers page-level choices in browser storage.
+Use PHP UI's existing **Switch** component for the control. Add `data-ui-theme-toggle` to its checkbox; no separate theme-toggle component or custom markup is required.
 
-~~~html
-<button type="button" class="ui-theme-toggle" role="switch"
-        data-ui-theme-toggle aria-label="Dark mode" aria-checked="false">
-    <span class="ui-theme-toggle-track" aria-hidden="true">
-        <span class="ui-theme-toggle-icon ui-theme-toggle-icon-sun">☼</span>
-        <span class="ui-theme-toggle-icon ui-theme-toggle-icon-moon">☾</span>
-        <span class="ui-theme-toggle-thumb"></span>
-    </span>
-    <span class="ui-theme-toggle-label">Dark mode</span>
-</button>
-
-<script type="module" src="vendor/muradcade/php-ui/assets/js/ui.js"></script>
-~~~
-
-The toggle targets the document by default. To switch only a section of the page, provide a CSS selector with `data-ui-theme-target`:
-
-~~~html
-<button type="button" class="ui-button ui-button-secondary"
+```html
+<label class="ui-switch-wrapper">
+    <input
+        class="ui-switch"
+        type="checkbox"
+        role="switch"
         data-ui-theme-toggle
-        data-ui-theme-target="#preview">
-    Toggle preview theme
-</button>
-
-<div id="preview" class="ui-card">
-    <div class="ui-card-body">
-        <h2 class="ui-card-title">Preview</h2>
-        <p class="ui-card-description">Only this area changes theme.</p>
-    </div>
-</div>
-~~~
-
-### JavaScript API
-
-The theme controller is also available through `PHPUI.theme`:
-
-~~~js
-PHPUI.theme.get();          // "light" or "dark"
-PHPUI.theme.set("dark");    // Set the page to dark mode
-PHPUI.theme.set("light");   // Set the page to light mode
-PHPUI.theme.toggle();       // Toggle the page theme
-~~~
-
-You can pass an element as the second argument to `set()` or the first argument to `get()` and `toggle()` to control a specific container. Page-level changes are saved to localStorage and synchronized across browser tabs. Container-level changes are temporary and do not affect the saved page preference.
-
-Listen for `php-ui:theme-change` on the themed element to react to changes:
-
-~~~js
-document.documentElement.addEventListener("php-ui:theme-change", (event) => {
-    console.log("Theme:", event.detail.theme);
-});
-~~~
-
-PHP UI does not automatically follow the operating-system color preference. Your application can choose to set the initial theme using its own preference logic. Dark styling covers the shared theme tokens and supported components; custom elements with hard-coded colors may need their own dark-theme styles.
-
----
-
-# Components
-
-Click a component below to jump directly to its usage example.
-
-## Page Header
-
-Use the page-header classes to create a consistent application-page heading with an optional subtitle and action area. The layout stacks on narrow screens.
-
+        aria-label="Dark mode">
+    <span class="ui-switch-label">Dark mode</span>
+</label>
 ```html
 <header class="ui-page-header">
     <div class="ui-page-header-content">
