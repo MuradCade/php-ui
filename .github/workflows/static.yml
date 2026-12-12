@@ -9,6 +9,7 @@ on:
       - "showcase/**"
       - "assets/**"
       - "README.md"
+      - "index.html"
       - ".github/workflows/static.yml"
   workflow_dispatch:
 
