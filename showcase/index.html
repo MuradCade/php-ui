@@ -40,6 +40,10 @@
         .showcase-skeleton-card { display:flex; align-items:center; gap:14px; max-width:520px; padding:16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); }
         .showcase-skeleton-lines { display:flex; flex:1; flex-direction:column; gap:9px; }\n        .utility-code { display:block; overflow-x:auto; margin:12px 0 0; padding:14px 16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); background:var(--ui-color-background-muted); color:var(--ui-color-text); font-size:.8125rem; line-height:1.6; }\n        .utility-code code { white-space:pre; }\n        .utility-index { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:18px 0 28px; }\n        .utility-index a { display:block; padding:11px 13px; border:1px solid var(--ui-color-border); border-radius:8px; color:var(--ui-color-text); background:var(--ui-color-background); text-decoration:none; font-size:.875rem; transition:background 140ms ease,border-color 140ms ease; }\n        .utility-index a:hover { background:var(--ui-color-background-muted); border-color:var(--ui-color-border-strong,var(--ui-color-border)); }\n        .utility-index small { display:block; margin-top:3px; color:var(--ui-color-text-muted); font-size:.75rem; }\n        .utility-intro { display:flex; flex-wrap:wrap; align-items:center; gap:18px; padding:16px; border:1px solid var(--ui-color-border); border-radius:10px; background:var(--ui-color-background); }\n        .utility-intro-preview { flex:1 1 280px; min-width:0; }\n        .utility-intro-copy { flex:1 1 260px; color:var(--ui-color-text-muted); font-size:.875rem; line-height:1.6; }
 
+
+        .theme-demo-surface { padding:18px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); color:var(--ui-color-text); background:var(--ui-color-background); transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease; }
+        .theme-demo-surface[data-ui-theme="dark"] { color:var(--ui-color-text); background:var(--ui-color-background); border-color:var(--ui-color-border); }
+
         .utility-code-source[hidden] { display:none !important; }
         .utility-copy-row { display:flex; align-items:center; gap:10px; margin:12px 0 0; }
         .utility-copy-button { display:inline-flex; align-items:center; gap:7px; }
@@ -76,7 +80,7 @@
 </head>
 
 <body>
-    <header class="showcase-header"><a href="#top"><strong>PHP UI</strong></a><nav aria-label="Page navigation"><a href="#page-header">Page header</a><a href="#utilities">Utilities</a><a href="#top-bar-layout">Top bar</a><a href="#navbar">Navbar</a><a href="#sidebar">Sidebar</a><a href="#feedback">Toast</a><a href="#loaders">Loading</a></nav><a href="https://github.com/MuradCade/php-ui">GitHub</a></header>
+    <header class="showcase-header"><a href="#top"><strong>PHP UI</strong></a><nav aria-label="Page navigation"><a href="#dark-theme">Dark theme</a><a href="#page-header">Page header</a><a href="#utilities">Utilities</a><a href="#top-bar-layout">Top bar</a><a href="#navbar">Navbar</a><a href="#sidebar">Sidebar</a><a href="#feedback">Toast</a><a href="#loaders">Loading</a></nav><a href="https://github.com/MuradCade/php-ui">GitHub</a></header>
 
     <main class="ui-example" id="top">
 
@@ -85,6 +89,50 @@
         <p>
             Component examples for the PHP UI library.
         </p> 
+        <section class="ui-example-section" id="dark-theme">
+            <h2 class="ui-example-section-title">Dark theme</h2>
+            <p class="showcase-note">PHP UI includes dark theme styles. Use the control below to switch this preview between light and dark mode. The theme is applied to the preview container, so the rest of the showcase stays unchanged.</p>
+            <div class="theme-demo-surface" id="theme-demo-surface">
+                <div class="ui-flex ui-items-center ui-justify-between ui-flex-wrap ui-gap-3">
+                    <div>
+                        <h3 class="ui-card-title">Workspace overview</h3>
+                        <p class="ui-card-description">A live preview of PHP UI components in the selected theme.</p>
+                    </div>
+                    <button class="ui-button ui-button-secondary ui-button-sm" type="button" data-theme-toggle aria-pressed="false">Switch to dark</button>
+                </div>
+                <div class="ui-grid ui-grid-cols-1 ui-sm-grid-cols-2 ui-gap-3 ui-mt-4">
+                    <div class="ui-card">
+                        <div class="ui-card-body">
+                            <p class="ui-text-xs ui-text-muted ui-m-0">Active exams</p>
+                            <p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">24</p>
+                            <span class="ui-badge ui-badge-success">On track</span>
+                        </div>
+                    </div>
+                    <div class="ui-card">
+                        <div class="ui-card-body">
+                            <label class="ui-label" for="theme-demo-input">Search exams</label>
+                            <input class="ui-input" id="theme-demo-input" placeholder="Enter an exam name">
+                        </div>
+                    </div>
+                </div>
+                <div class="ui-alert ui-alert-info ui-mt-3">Theme styles also adapt alerts and other supported components.</div>
+                <div class="ui-accordion ui-mt-3">
+                    <details class="ui-accordion-item" open>
+                        <summary class="ui-accordion-header">Theme-aware accordion</summary>
+                        <div class="ui-accordion-content">The same component markup works in both light and dark themes.</div>
+                    </details>
+                </div>
+            </div>
+            <p class="showcase-note ui-mt-3">For your application, set <code>data-ui-theme="dark"</code> on the <code>html</code> element, or add <code>ui-theme-dark</code> to a parent element. PHP UI supplies the styling; your application controls the toggle and preference.</p>
+            <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;html lang="en" data-ui-theme="dark"&gt;
+  ...
+&lt;/html&gt;
+
+&lt;!-- Or toggle it with JavaScript --&gt;
+document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></div>
+            <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+        </section>
+
         <section class="ui-example-section" id="page-header">
             <h2 class="ui-example-section-title">Page header</h2>
             <p class="showcase-note">A reusable application-page heading with a clear title, supporting subtitle and optional actions. It stacks naturally on narrow screens.</p>
@@ -1385,6 +1433,18 @@
 
 
     <script>
+        document.addEventListener('click', function (event) {
+            const toggle = event.target.closest('[data-theme-toggle]');
+            if (!toggle) return;
+            const preview = document.getElementById('theme-demo-surface');
+            if (!preview) return;
+            const isDark = preview.getAttribute('data-ui-theme') === 'dark';
+            if (isDark) preview.removeAttribute('data-ui-theme');
+            else preview.setAttribute('data-ui-theme', 'dark');
+            toggle.textContent = isDark ? 'Switch to dark' : 'Switch to light';
+            toggle.setAttribute('aria-pressed', String(!isDark));
+        });
+
         document.addEventListener('click', async function (event) {
             const button = event.target.closest('[data-utility-copy]');
             if (!button) return;
