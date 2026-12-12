@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-callout-pass-1">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-directional-borders-1">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -1228,6 +1228,16 @@
                 </div>
             </div>
             <p class="showcase-note ui-mt-3">Includes width, height, min/max sizing, borders, radius, shadows, overflow and positioning utilities.</p>
+
+            <h3>Directional borders</h3>
+            <p class="showcase-note">Single-edge borders use a quiet 1px neutral line, matching the subtle separators used across modern application interfaces. Each direction can be applied independently.</p>
+            <div class="ui-grid ui-grid-cols-2 ui-md-grid-cols-4 ui-gap-3">
+                <div class="ui-border-t ui-bg-muted ui-p-4">Top</div>
+                <div class="ui-border-r ui-bg-muted ui-p-4">Right</div>
+                <div class="ui-border-b ui-bg-muted ui-p-4">Bottom</div>
+                <div class="ui-border-l ui-bg-muted ui-p-4">Left</div>
+            </div>
+            <p class="showcase-note ui-mt-3">Use <code>ui-border-t</code>, <code>ui-border-r</code>, <code>ui-border-b</code>, or <code>ui-border-l</code>. Longer aliases are also available: <code>ui-border-top</code>, <code>ui-border-right</code>, <code>ui-border-bottom</code>, and <code>ui-border-left</code>.</p>
 
             <h3>Flexible spacer and directional borders</h3>
             <div class="ui-flex ui-items-center ui-gap-3 ui-border ui-rounded ui-p-3">
