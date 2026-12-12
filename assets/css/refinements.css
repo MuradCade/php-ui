@@ -1037,3 +1037,32 @@ html, body { font-family: var(--ui-font-family); }
 :is([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-border, .ui-border-subtle, .ui-border-muted) {
     border-color: var(--ui-color-border) !important;
 }
+
+
+/* Toast notifications: restore readable foregrounds and close controls in dark mode. */
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast {
+    color: var(--ui-color-text);
+    background: var(--ui-color-surface-raised);
+    border-color: var(--ui-color-border);
+    box-shadow: var(--ui-shadow-card);
+}
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-title {
+    color: #fafafa;
+}
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-message {
+    color: #a1a1aa;
+}
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-close {
+    color: #a1a1aa;
+}
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-close:hover {
+    color: #fafafa;
+    background: #3f3f46;
+}
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-close:focus-visible {
+    outline-color: var(--ui-color-focus);
+}
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-success { border-left-color: #4ade80; }
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-danger { border-left-color: #f87171; }
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-warning { border-left-color: #fbbf24; }
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-info { border-left-color: #7dd3fc; }
