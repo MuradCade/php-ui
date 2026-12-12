@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-theme-pagewide-switch-fix-1">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-dark-utility-palette-fix-2">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -38,7 +38,16 @@
             .ui-sidebar-example-preview { border-right:0; border-bottom:1px solid var(--ui-color-border); }
         }
         .showcase-skeleton-card { display:flex; align-items:center; gap:14px; max-width:520px; padding:16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); }
-        .showcase-skeleton-lines { display:flex; flex:1; flex-direction:column; gap:9px; }\n        .utility-code { display:block; overflow-x:auto; margin:12px 0 0; padding:14px 16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); background:var(--ui-color-background-muted); color:var(--ui-color-text); font-size:.8125rem; line-height:1.6; }\n        .utility-code code { white-space:pre; }\n        .utility-index { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:18px 0 28px; }\n        .utility-index a { display:block; padding:11px 13px; border:1px solid var(--ui-color-border); border-radius:8px; color:var(--ui-color-text); background:var(--ui-color-background); text-decoration:none; font-size:.875rem; transition:background 140ms ease,border-color 140ms ease; }\n        .utility-index a:hover { background:var(--ui-color-background-muted); border-color:var(--ui-color-border-strong,var(--ui-color-border)); }\n        .utility-index small { display:block; margin-top:3px; color:var(--ui-color-text-muted); font-size:.75rem; }\n        .utility-intro { display:flex; flex-wrap:wrap; align-items:center; gap:18px; padding:16px; border:1px solid var(--ui-color-border); border-radius:10px; background:var(--ui-color-background); }\n        .utility-intro-preview { flex:1 1 280px; min-width:0; }\n        .utility-intro-copy { flex:1 1 260px; color:var(--ui-color-text-muted); font-size:.875rem; line-height:1.6; }
+        .showcase-skeleton-lines { display:flex; flex:1; flex-direction:column; gap:9px; }
+        .utility-code { display:block; overflow-x:auto; margin:12px 0 0; padding:14px 16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); background:var(--ui-color-background-muted); color:var(--ui-color-text); font-size:.8125rem; line-height:1.6; }
+        .utility-code code { white-space:pre; }
+        .utility-index { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:18px 0 28px; }
+        .utility-index a { display:block; padding:11px 13px; border:1px solid var(--ui-color-border); border-radius:8px; color:var(--ui-color-text); background:var(--ui-color-background); text-decoration:none; font-size:.875rem; transition:background 140ms ease,border-color 140ms ease; }
+        .utility-index a:hover { background:var(--ui-color-background-muted); border-color:var(--ui-color-border-strong,var(--ui-color-border)); }
+        .utility-index small { display:block; margin-top:3px; color:var(--ui-color-text-muted); font-size:.75rem; }
+        .utility-intro { display:flex; flex-wrap:wrap; align-items:center; gap:18px; padding:16px; border:1px solid var(--ui-color-border); border-radius:10px; background:var(--ui-color-background); }
+        .utility-intro-preview { flex:1 1 280px; min-width:0; }
+        .utility-intro-copy { flex:1 1 260px; color:var(--ui-color-text-muted); font-size:.875rem; line-height:1.6; }
 
 
         .theme-demo-surface { padding:18px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); color:var(--ui-color-text); background:var(--ui-color-background); transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease; }
@@ -216,6 +225,70 @@
         }
         :root[data-ui-theme="dark"] .footer strong,
         :root.ui-theme-dark .footer strong { color: #e4e4e7; }
+
+        /* Dark mode must also invert the utility palette used inside live examples. */
+        :root[data-ui-theme="dark"],
+        :root.ui-theme-dark {
+            --ui-zinc-50: #202023;
+            --ui-zinc-100: #27272a;
+            --ui-zinc-200: #3f3f46;
+            --ui-zinc-300: #52525b;
+            --ui-zinc-400: #a1a1aa;
+            --ui-zinc-500: #a1a1aa;
+            --ui-zinc-600: #d4d4d8;
+            --ui-zinc-700: #e4e4e7;
+            --ui-zinc-800: #e4e4e7;
+            --ui-zinc-900: #fafafa;
+            --ui-zinc-950: #fafafa;
+        }
+
+        :root[data-ui-theme="dark"] .ui-button-secondary,
+        :root.ui-theme-dark .ui-button-secondary,
+        :root[data-ui-theme="dark"] .utility-copy-button,
+        :root.ui-theme-dark .utility-copy-button {
+            color: #e4e4e7;
+            background: #27272a;
+            border-color: #52525b;
+        }
+        :root[data-ui-theme="dark"] .ui-button-secondary:hover,
+        :root.ui-theme-dark .ui-button-secondary:hover,
+        :root[data-ui-theme="dark"] .utility-copy-button:hover,
+        :root.ui-theme-dark .utility-copy-button:hover {
+            color: #fafafa;
+            background: #3f3f46;
+            border-color: #71717a;
+        }
+        :root[data-ui-theme="dark"] .utility-copy-status,
+        :root.ui-theme-dark .utility-copy-status { color: #a1a1aa; }
+
+        .utility-index {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+            align-items: stretch;
+        }
+        .utility-index a {
+            min-width: 0;
+            line-height: 1.45;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+        .utility-index a small {
+            display: block;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+        :root[data-ui-theme="dark"] .utility-index a,
+        :root.ui-theme-dark .utility-index a {
+            color: #e4e4e7;
+            background: #202023;
+            border-color: #3f3f46;
+        }
+        :root[data-ui-theme="dark"] .utility-index a:hover,
+        :root.ui-theme-dark .utility-index a:hover {
+            background: #27272a;
+            border-color: #71717a;
+        }
+        :root[data-ui-theme="dark"] .utility-index a small,
+        :root.ui-theme-dark .utility-index a small { color: #a1a1aa; }
 
         /* Keep the native PHP UI switch a real track-and-thumb control on mobile browsers. */
         .ui-switch-wrapper { display: inline-flex; align-items: center; gap: .625rem; }
