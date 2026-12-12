@@ -13,7 +13,8 @@ All notable changes to this project will be documented in this file.
 - Laravel and Livewire integration guide.
 
 ### Improved
-- Toast notifications now insert user-provided content with `textContent` instead of `innerHTML`.
+- Toast notifications now use readable foreground, close-control, and intent-accent colors in dark mode.
+- Toast notifications insert user-provided content with `textContent` instead of `innerHTML`.
 - Toasts support configurable duration, an accessible live region, and a `php-ui:toast` custom event.
 - Dropdowns support keyboard navigation, Escape-to-close, and focus restoration.
 - Tabs support arrow-key, Home, and End navigation with roving tab focus.
