@@ -69,6 +69,31 @@ In Laravel and Livewire projects, use the same HTML markup and `ui-*` classes. P
 
 Click a component below to jump directly to its usage example.
 
+## Page Header
+
+Use the page-header classes to create a consistent application-page heading with an optional subtitle and action area. The layout stacks on narrow screens.
+
+```html
+<header class="ui-page-header">
+    <div class="ui-page-header-content">
+        <h1 class="ui-page-title">Exams</h1>
+        <p class="ui-page-description">
+            Manage and organize your university exams.
+        </p>
+    </div>
+
+    <div class="ui-page-header-actions">
+        <button class="ui-button ui-button-primary">
+            Create exam
+        </button>
+    </div>
+</header>
+```
+
+The action area is optional. For a title and subtitle without actions, omit `ui-page-header-actions`. These classes use ordinary HTML and require no JavaScript.
+
+---
+
 ## Quick Navigation
 
 | Category         | Components                                                                                                                                                        |
