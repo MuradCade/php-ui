@@ -1,4 +1,5 @@
 name: Deploy PHP UI showcase
+# Each push creates a fresh Pages run with a single github-pages artifact.
 
 on:
   push:
