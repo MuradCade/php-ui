@@ -1,0 +1,45 @@
+/* Standalone documentation page styling. Component styles remain in ui.css. */
+body { background: #f7f8fa; color: #202536; }
+.showcase-header {
+ position: sticky; top: 0; z-index: 50; min-height: 58px;
+ padding: 0 clamp(18px,4vw,56px); gap: 22px;
+ border: 0; border-bottom: 1px solid #e3e6ed;
+ background: rgb(255 255 255 / .94); backdrop-filter: blur(12px);
+}
+.showcase-header > a:first-child { font-size: 15px; letter-spacing: -.025em; }
+.showcase-header nav { align-items: center; gap: 20px; }
+.showcase-header nav a, .showcase-header > a:last-child {
+ color: #687386; font-size: 12px; font-weight: 550;
+ transition: color 160ms ease;
+}
+.showcase-header nav a:hover, .showcase-header > a:last-child:hover { color: #5145e5; }
+.ui-example { max-width: 1060px; padding: 54px 28px 96px; }
+.ui-example > h1 { margin: 0; color: #202536; font-size: clamp(2rem,5vw,2.75rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.12; }
+.ui-example > p { max-width: 640px; margin: 12px 0 0; color: #687386; font-size: 14px; line-height: 1.75; }
+.ui-example-section { margin-top: 44px; padding-top: 28px; border-top: 1px solid #e5e8ef; }
+.ui-example-section-title { margin: 0 0 20px; color: #252b3a; font-size: 17px; font-weight: 650; letter-spacing: -.025em; }
+.ui-example-row { gap: 10px; }
+.ui-example-column { gap: 16px; }
+.ui-example-box, .showcase-topbar, .ui-sidebar-example { border-color: #e3e6ed; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgb(16 24 40 / .025); }
+.showcase-header a { text-decoration: none; }
+.showcase-topbar { min-height: 58px; padding: 12px 16px; }
+.showcase-topbar-brand { font-size: 14px; font-weight: 650; letter-spacing: -.02em; }
+.showcase-topbar nav { gap: 18px; }
+.showcase-topbar nav a { color: #687386; font-size: 12px; text-decoration: none; }
+.showcase-topbar nav a:hover { color: #5145e5; }
+.showcase-note { color: #7b8494; font-size: 12px; line-height: 1.65; }
+.ui-sidebar-example { min-height: 260px; }
+.ui-sidebar-example-preview { gap: 10px; padding: 18px; background: #fff; }
+.ui-sidebar-example-content { color: #687386; background: #f8f9fb; font-size: 13px; }
+.ui-sidebar-example-preview .ui-sidebar-brand { margin-bottom: 10px; }
+.ui-example-section:target { scroll-margin-top: 76px; }
+.showcase-skeleton-card { border-color: #e3e6ed; border-radius: 10px; background: #fff; }
+@media (max-width: 760px) {
+ .showcase-header { position: static; align-items: flex-start; flex-wrap: wrap; padding: 14px 18px; }
+ .showcase-header nav { order: 3; width: 100%; flex-wrap: wrap; gap: 12px 16px; }
+ .ui-example { padding: 34px 18px 64px; }
+ .ui-example-section { margin-top: 34px; padding-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .showcase-header nav a, .showcase-header > a:last-child { transition: none; }
+}
