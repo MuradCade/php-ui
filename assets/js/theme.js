@@ -21,8 +21,13 @@ function getTheme(target = root) {
 
 function updateToggleStates() {
     document.querySelectorAll("[data-ui-theme-toggle]").forEach((toggle) => {
-        const target = resolveTarget(toggle);
-        const isDark = getTheme(target) === "dark";
+        const isDark = getTheme(resolveTarget(toggle)) === "dark";
+
+        if (toggle instanceof HTMLInputElement && toggle.type === "checkbox") {
+            toggle.checked = isDark;
+            return;
+        }
+
         if (toggle.getAttribute("role") === "switch") {
             toggle.setAttribute("aria-checked", String(isDark));
             toggle.removeAttribute("aria-pressed");
@@ -64,7 +69,6 @@ function toggleTheme(target = root) {
     return setTheme(getTheme(target) === "dark" ? "light" : "dark", target);
 }
 
-// Restore a saved choice before users interact with theme controls.
 try {
     const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (savedTheme === "dark" || savedTheme === "light") {
@@ -82,11 +86,23 @@ try {
 
 updateToggleStates();
 
+document.addEventListener("change", (event) => {
+    const toggle = event.target;
+    if (!(toggle instanceof HTMLInputElement) ||
+        toggle.type !== "checkbox" ||
+        !toggle.matches("[data-ui-theme-toggle]") ||
+        toggle.disabled) return;
+
+    setTheme(toggle.checked ? "dark" : "light", resolveTarget(toggle));
+});
+
 document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
 
     const toggle = event.target.closest("[data-ui-theme-toggle]");
-    if (!toggle || toggle.hasAttribute("disabled")) return;
+    if (!toggle || toggle instanceof HTMLInputElement ||
+        toggle.hasAttribute("disabled") ||
+        toggle.getAttribute("aria-disabled") === "true") return;
 
     toggleTheme(resolveTarget(toggle));
 });
