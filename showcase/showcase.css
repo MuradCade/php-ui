@@ -77,3 +77,20 @@ body.dark-preview .ui-table td { color:#e0e6f0; }
 body.dark-preview .ui-table tbody tr:hover { background:#202d43; }
 @media(max-width:1000px) { .layout { grid-template-columns:205px minmax(0,1fr); } .sidebar { padding-left:16px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .hero { align-items:flex-start; flex-direction:column; } .hero-meta { justify-content:flex-start; } }
 @media(max-width:700px) { .layout { display:block; } .sidebar { display:none; position:fixed; z-index:60; inset:68px 0 auto; width:100%; height:calc(100vh - 68px); padding:20px; border-right:0; border-bottom:1px solid var(--showcase-line); } .sidebar.open { display:block; } .mobile-menu { display:inline-flex; } .top-link { display:none; } .main { padding:26px 16px 60px; } .stats { gap:8px; } .stat { padding:13px; } .stat strong { font-size:20px; } .demo-grid { grid-template-columns:1fr; } .panel { padding:16px; } .hero { padding-top:4px; } .hero-meta { gap:6px; } }
+
+/* Showcase-only frames for the library's navbar and sidebar demos. */
+.showcase-navbar { border: 1px solid var(--ui-color-border); border-radius: 12px; }
+.showcase-sidebar-frame { position: relative; display: grid; grid-template-columns: 220px minmax(0,1fr); min-height: 250px; overflow: hidden; border: 1px solid var(--ui-color-border); border-radius: 12px; background: var(--ui-color-background); }
+.showcase-sidebar-frame .showcase-sidebar { position: static; width: auto; height: auto; min-height: 250px; padding: 16px; transform: none; border-right: 1px solid var(--ui-color-border); }
+.showcase-sidebar-frame .ui-sidebar-brand { min-height: 32px; margin-bottom: 16px; }
+.showcase-sidebar-content { padding: 20px; min-width: 0; }
+.showcase-sidebar-placeholder { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; padding: 18px; border: 1px dashed var(--ui-color-border); border-radius: 10px; color: var(--ui-color-text-muted); font-size: 13px; }
+.showcase-sidebar-placeholder strong { color: var(--ui-color-text); }
+.showcase-sidebar-frame .ui-sidebar-overlay { display: none; }
+.showcase-form { max-width: 620px; }
+@media (max-width: 680px) {
+  .showcase-sidebar-frame { grid-template-columns: 1fr; }
+  .showcase-sidebar-frame .showcase-sidebar { display: none; }
+  .showcase-sidebar-frame .showcase-sidebar.ui-sidebar-open { display: flex; position: absolute; inset: 0 auto 0 0; z-index: 2; width: min(250px, 80%); height: 100%; box-shadow: 12px 0 30px rgb(0 0 0 / 12%); }
+  .showcase-sidebar-frame .ui-sidebar-overlay.ui-sidebar-overlay-visible { display: block; z-index: 1; }
+}
