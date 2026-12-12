@@ -468,6 +468,34 @@ html, body { font-family: var(--ui-font-family); }
 }
 
 
+/* Switch contrast on dark surfaces */
+[data-ui-theme="dark"] .ui-switch,
+.ui-theme-dark .ui-switch {
+    background: #52525b;
+    border: 1px solid #71717a;
+}
+
+[data-ui-theme="dark"] .ui-switch::before,
+.ui-theme-dark .ui-switch::before {
+    background: #fafafa;
+}
+
+[data-ui-theme="dark"] .ui-switch:checked,
+.ui-theme-dark .ui-switch:checked {
+    background: #e4e4e7;
+    border-color: #e4e4e7;
+}
+
+[data-ui-theme="dark"] .ui-switch:checked::before,
+.ui-theme-dark .ui-switch:checked::before {
+    background: #18181b;
+}
+
+[data-ui-theme="dark"] .ui-switch:focus-visible,
+.ui-theme-dark .ui-switch:focus-visible {
+    outline-color: #a1a1aa;
+}
+
 /* Accordion dark theme */
 [data-ui-theme="dark"] .ui-accordion,
 .ui-theme-dark .ui-accordion {
