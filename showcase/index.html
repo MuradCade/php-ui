@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-dark-utility-palette-fix-2">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-dark-showcase-complete-1">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -339,6 +339,240 @@
         }
         :root[data-ui-theme="dark"] input.ui-switch:checked::before,
         :root.ui-theme-dark input.ui-switch:checked::before { background: #18181b; }
+
+
+        /* Complete showcase dark-theme pass: use semantic surfaces instead of light-only demo colors. */
+        :root[data-ui-theme="dark"],
+        :root.ui-theme-dark {
+            color-scheme: dark;
+            --showcase-ink: #fafafa;
+            --showcase-muted: #a1a1aa;
+            --showcase-line: #3f3f46;
+            --showcase-paper: #202023;
+            --showcase-bg: #18181b;
+        }
+        :root[data-ui-theme="dark"] html,
+        :root.ui-theme-dark html,
+        :root[data-ui-theme="dark"] body,
+        :root.ui-theme-dark body {
+            color: #e4e4e7 !important;
+            background: #18181b !important;
+        }
+        :root[data-ui-theme="dark"] .ui-example,
+        :root.ui-theme-dark .ui-example { color: #e4e4e7; }
+        :root[data-ui-theme="dark"] .ui-example a,
+        :root.ui-theme-dark .ui-example a { color: inherit; }
+        :root[data-ui-theme="dark"] .ui-example-section,
+        :root.ui-theme-dark .ui-example-section { border-color: #3f3f46; }
+        :root[data-ui-theme="dark"] .ui-example-section-title,
+        :root.ui-theme-dark .ui-example-section-title,
+        :root[data-ui-theme="dark"] .ui-example h1,
+        :root.ui-theme-dark .ui-example h1,
+        :root[data-ui-theme="dark"] .ui-example h2,
+        :root.ui-theme-dark .ui-example h2,
+        :root[data-ui-theme="dark"] .ui-example h3,
+        :root.ui-theme-dark .ui-example h3,
+        :root[data-ui-theme="dark"] .ui-example h4,
+        :root.ui-theme-dark .ui-example h4,
+        :root[data-ui-theme="dark"] .ui-example h5,
+        :root.ui-theme-dark .ui-example h5,
+        :root[data-ui-theme="dark"] .ui-example h6,
+        :root.ui-theme-dark .ui-example h6 { color: #fafafa; }
+        :root[data-ui-theme="dark"] .ui-example p,
+        :root.ui-theme-dark .ui-example p,
+        :root[data-ui-theme="dark"] .ui-example li,
+        :root.ui-theme-dark .ui-example li,
+        :root[data-ui-theme="dark"] .ui-example label,
+        :root.ui-theme-dark .ui-example label,
+        :root[data-ui-theme="dark"] .ui-example small,
+        :root.ui-theme-dark .ui-example small { color: #d4d4d8; }
+        :root[data-ui-theme="dark"] .showcase-header,
+        :root.ui-theme-dark .showcase-header,
+        :root[data-ui-theme="dark"] .showcase-topbar,
+        :root.ui-theme-dark .showcase-topbar,
+        :root[data-ui-theme="dark"] .theme-demo-surface,
+        :root.ui-theme-dark .theme-demo-surface,
+        :root[data-ui-theme="dark"] .ui-example-box,
+        :root.ui-theme-dark .ui-example-box,
+        :root[data-ui-theme="dark"] .utility-intro,
+        :root.ui-theme-dark .utility-intro,
+        :root[data-ui-theme="dark"] .utility-index a,
+        :root.ui-theme-dark .utility-index a,
+        :root[data-ui-theme="dark"] .showcase-skeleton-card,
+        :root.ui-theme-dark .showcase-skeleton-card {
+            color: #e4e4e7;
+            background-color: #202023;
+            border-color: #3f3f46;
+            box-shadow: none;
+        }
+        :root[data-ui-theme="dark"] .ui-sidebar-example,
+        :root.ui-theme-dark .ui-sidebar-example,
+        :root[data-ui-theme="dark"] .ui-sidebar-example-preview,
+        :root.ui-theme-dark .ui-sidebar-example-preview,
+        :root[data-ui-theme="dark"] .ui-sidebar-example-content,
+        :root.ui-theme-dark .ui-sidebar-example-content {
+            color: #e4e4e7;
+            background-color: #202023;
+            border-color: #3f3f46;
+        }
+        :root[data-ui-theme="dark"] .utility-code,
+        :root.ui-theme-dark .utility-code,
+        :root[data-ui-theme="dark"] pre,
+        :root.ui-theme-dark pre {
+            color: #e4e4e7;
+            background: #09090b;
+            border-color: #3f3f46;
+        }
+        :root[data-ui-theme="dark"] .utility-copy-button,
+        :root.ui-theme-dark .utility-copy-button,
+        :root[data-ui-theme="dark"] .ui-button-secondary,
+        :root.ui-theme-dark .ui-button-secondary,
+        :root[data-ui-theme="dark"] .ui-button-outline,
+        :root.ui-theme-dark .ui-button-outline {
+            color: #e4e4e7;
+            background-color: #27272a;
+            border-color: #52525b;
+        }
+        :root[data-ui-theme="dark"] .utility-copy-button:hover,
+        :root.ui-theme-dark .utility-copy-button:hover,
+        :root[data-ui-theme="dark"] .ui-button-secondary:hover,
+        :root.ui-theme-dark .ui-button-secondary:hover,
+        :root[data-ui-theme="dark"] .ui-button-outline:hover,
+        :root.ui-theme-dark .ui-button-outline:hover {
+            color: #fafafa;
+            background-color: #3f3f46;
+            border-color: #71717a;
+        }
+        :root[data-ui-theme="dark"] .ui-input,
+        :root.ui-theme-dark .ui-input,
+        :root[data-ui-theme="dark"] .ui-select,
+        :root.ui-theme-dark .ui-select,
+        :root[data-ui-theme="dark"] .ui-textarea,
+        :root.ui-theme-dark .ui-textarea,
+        :root[data-ui-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+        :root.ui-theme-dark input:not([type="checkbox"]):not([type="radio"]),
+        :root[data-ui-theme="dark"] select,
+        :root.ui-theme-dark select,
+        :root[data-ui-theme="dark"] textarea,
+        :root.ui-theme-dark textarea {
+            color: #fafafa;
+            background-color: #202023;
+            border-color: #52525b;
+        }
+        :root[data-ui-theme="dark"] input::placeholder,
+        :root.ui-theme-dark input::placeholder,
+        :root[data-ui-theme="dark"] textarea::placeholder,
+        :root.ui-theme-dark textarea::placeholder { color: #71717a; }
+        :root[data-ui-theme="dark"] .ui-bg-white,
+        :root.ui-theme-dark .ui-bg-white { background-color: #202023 !important; }
+        :root[data-ui-theme="dark"] .ui-bg-zinc-50,
+        :root.ui-theme-dark .ui-bg-zinc-50 { background-color: #202023 !important; }
+        :root[data-ui-theme="dark"] .ui-bg-zinc-100,
+        :root.ui-theme-dark .ui-bg-zinc-100 { background-color: #27272a !important; }
+        :root[data-ui-theme="dark"] .ui-bg-zinc-200,
+        :root.ui-theme-dark .ui-bg-zinc-200 { background-color: #3f3f46 !important; }
+        :root[data-ui-theme="dark"] .ui-bg-zinc-800,
+        :root.ui-theme-dark .ui-bg-zinc-800,
+        :root[data-ui-theme="dark"] .ui-bg-zinc-900,
+        :root.ui-theme-dark .ui-bg-zinc-900,
+        :root[data-ui-theme="dark"] .ui-bg-zinc-950,
+        :root.ui-theme-dark .ui-bg-zinc-950 { background-color: #52525b !important; }
+        :root[data-ui-theme="dark"] .ui-text-zinc-950,
+        :root.ui-theme-dark .ui-text-zinc-950,
+        :root[data-ui-theme="dark"] .ui-text-zinc-900,
+        :root.ui-theme-dark .ui-text-zinc-900,
+        :root[data-ui-theme="dark"] .ui-text-zinc-800,
+        :root.ui-theme-dark .ui-text-zinc-800 { color: #fafafa !important; }
+        :root[data-ui-theme="dark"] .ui-text-zinc-700,
+        :root.ui-theme-dark .ui-text-zinc-700,
+        :root[data-ui-theme="dark"] .ui-text-zinc-600,
+        :root.ui-theme-dark .ui-text-zinc-600 { color: #d4d4d8 !important; }
+        :root[data-ui-theme="dark"] .ui-text-zinc-500,
+        :root.ui-theme-dark .ui-text-zinc-500,
+        :root[data-ui-theme="dark"] .ui-text-zinc-400,
+        :root.ui-theme-dark .ui-text-zinc-400 { color: #a1a1aa !important; }
+        :root[data-ui-theme="dark"] .ui-border-subtle,
+        :root.ui-theme-dark .ui-border-subtle,
+        :root[data-ui-theme="dark"] .ui-border-muted,
+        :root.ui-theme-dark .ui-border-muted,
+        :root[data-ui-theme="dark"] .ui-border-strong,
+        :root.ui-theme-dark .ui-border-strong { border-color: #3f3f46 !important; }
+        :root[data-ui-theme="dark"] .ui-hover-bg-zinc-50:hover,
+        :root.ui-theme-dark .ui-hover-bg-zinc-50:hover,
+        :root[data-ui-theme="dark"] .ui-hover-bg-zinc-100:hover,
+        :root.ui-theme-dark .ui-hover-bg-zinc-100:hover { background-color: #3f3f46 !important; }
+        :root[data-ui-theme="dark"] .ui-tab,
+        :root.ui-theme-dark .ui-tab { color: #a1a1aa; }
+        :root[data-ui-theme="dark"] .ui-tab-active,
+        :root.ui-theme-dark .ui-tab-active { color: #fafafa; border-bottom-color: #fafafa; }
+        :root[data-ui-theme="dark"] .ui-accordion,
+        :root.ui-theme-dark .ui-accordion,
+        :root[data-ui-theme="dark"] .ui-dropdown-menu,
+        :root.ui-theme-dark .ui-dropdown-menu,
+        :root[data-ui-theme="dark"] .ui-modal,
+        :root.ui-theme-dark .ui-modal,
+        :root[data-ui-theme="dark"] .ui-toast,
+        :root.ui-theme-dark .ui-toast,
+        :root[data-ui-theme="dark"] .ui-card,
+        :root.ui-theme-dark .ui-card {
+            color: #e4e4e7;
+            background-color: #202023;
+            border-color: #3f3f46;
+        }
+        :root[data-ui-theme="dark"] .ui-accordion-header,
+        :root.ui-theme-dark .ui-accordion-header,
+        :root[data-ui-theme="dark"] .ui-dropdown-item,
+        :root.ui-theme-dark .ui-dropdown-item,
+        :root[data-ui-theme="dark"] .ui-modal-title,
+        :root.ui-theme-dark .ui-modal-title { color: #fafafa; }
+        :root[data-ui-theme="dark"] .ui-accordion-content,
+        :root.ui-theme-dark .ui-accordion-content,
+        :root[data-ui-theme="dark"] .ui-card-description,
+        :root.ui-theme-dark .ui-card-description,
+        :root[data-ui-theme="dark"] .ui-help,
+        :root.ui-theme-dark .ui-help { color: #a1a1aa; }
+        :root[data-ui-theme="dark"] .ui-table,
+        :root.ui-theme-dark .ui-table { color: #e4e4e7; background-color: #202023; }
+        :root[data-ui-theme="dark"] .ui-table th,
+        :root.ui-theme-dark .ui-table th { color: #a1a1aa; background-color: #27272a; }
+        :root[data-ui-theme="dark"] .ui-table td,
+        :root.ui-theme-dark .ui-table td { color: #e4e4e7; border-color: #3f3f46; }
+        :root[data-ui-theme="dark"] .ui-table tbody tr:nth-child(even),
+        :root.ui-theme-dark .ui-table tbody tr:nth-child(even) { background-color: #202023; }
+        :root[data-ui-theme="dark"] .ui-table tbody tr:hover,
+        :root.ui-theme-dark .ui-table tbody tr:hover { background-color: #27272a; }
+        :root[data-ui-theme="dark"] .ui-page-title,
+        :root.ui-theme-dark .ui-page-title,
+        :root[data-ui-theme="dark"] .ui-page-header h1,
+        :root.ui-theme-dark .ui-page-header h1 { color: #fafafa; }
+        :root[data-ui-theme="dark"] .ui-page-description,
+        :root.ui-theme-dark .ui-page-description { color: #a1a1aa; }
+        :root[data-ui-theme="dark"] .ui-breadcrumb,
+        :root.ui-theme-dark .ui-breadcrumb { color: #a1a1aa; }
+        :root[data-ui-theme="dark"] .ui-sidebar,
+        :root.ui-theme-dark .ui-sidebar,
+        :root[data-ui-theme="dark"] .ui-navbar,
+        :root.ui-theme-dark .ui-navbar { color: #e4e4e7; background-color: #18181b; border-color: #3f3f46; }
+        :root[data-ui-theme="dark"] .ui-sidebar-link,
+        :root.ui-theme-dark .ui-sidebar-link,
+        :root[data-ui-theme="dark"] .ui-navbar-link,
+        :root.ui-theme-dark .ui-navbar-link { color: #a1a1aa; }
+        :root[data-ui-theme="dark"] .ui-sidebar-link-active,
+        :root.ui-theme-dark .ui-sidebar-link-active,
+        :root[data-ui-theme="dark"] .ui-navbar-link-active,
+        :root.ui-theme-dark .ui-navbar-link-active { color: #fafafa; background-color: #27272a; }
+        :root[data-ui-theme="dark"] .ui-progress,
+        :root.ui-theme-dark .ui-progress { background-color: #3f3f46; }
+        :root[data-ui-theme="dark"] .ui-skeleton,
+        :root.ui-theme-dark .ui-skeleton { background: linear-gradient(90deg,#27272a 25%,#3f3f46 50%,#27272a 75%); }
+        :root[data-ui-theme="dark"] .ui-empty-state-icon,
+        :root.ui-theme-dark .ui-empty-state-icon { color: #d4d4d8; background-color: #27272a; }
+        :root[data-ui-theme="dark"] .footer,
+        :root.ui-theme-dark .footer { color: #a1a1aa; border-color: #3f3f46; }
+        :root[data-ui-theme="dark"] .footer strong,
+        :root.ui-theme-dark .footer strong { color: #e4e4e7; }
+        :root[data-ui-theme="dark"] .ui-switch,
+        :root.ui-theme-dark .ui-switch { accent-color: #fafafa; }
 
     </style>
 </head>
