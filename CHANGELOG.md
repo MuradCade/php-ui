@@ -19,6 +19,27 @@ All notable changes to this project will be documented in this file.
 - Tabs support arrow-key, Home, and End navigation with roving tab focus.
 - Modal interactions emit `php-ui:modal-open` and `php-ui:modal-close` events.
 
+## [1.3.0] - 2026-12-12
+
+### Added
+- Three appearance preferences: Light, Dark, and System.
+- Automatic operating-system theme detection, including live updates when the system preference changes.
+- Theme appearance API methods: `PHPUI.theme.getAppearance()` and `PHPUI.theme.setAppearance()`.
+
+### Improved
+- Refined dark mode with semantic design tokens for surfaces, text, borders, accents, focus states, overlays, and shadows.
+- Improved dark theme consistency across components and interactive states.
+- Persisted appearance preferences and synchronized theme controls across browser tabs.
+- Updated the showcase with Light, Dark, and System appearance controls.
+
+### Documentation
+- Expanded README guidance for theme configuration, automatic theme detection, and the appearance selector.
+
+### Compatibility
+- Preserves PHP UI's HTML-first, framework-independent architecture.
+- No Tailwind CSS or Flux UI dependency.
+- No intentional breaking API changes.
+
 ## [1.0.0] - 2026-09-26
 
 ### Added
