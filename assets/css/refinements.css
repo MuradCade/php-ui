@@ -723,3 +723,317 @@ html, body { font-family: var(--ui-font-family); }
 .ui-theme-dark .ui-sidebar .ui-sidebar-section-title a {
     color: inherit;
 }
+
+
+/* --------------------------------------------------------------------------
+   Semantic theme layer
+   Dark mode follows Flux's neutral/zinc hierarchy without depending on
+   Tailwind or importing Flux. Components consume semantic surfaces, text,
+   borders, focus, and intent tokens rather than relying on color inversion.
+   -------------------------------------------------------------------------- */
+
+:root {
+    --ui-color-surface: #ffffff;
+    --ui-color-surface-raised: #ffffff;
+    --ui-color-surface-sunken: #fafafa;
+    --ui-color-border-subtle: #f4f4f5;
+    --ui-color-border-strong: #d4d4d8;
+    --ui-color-text-subtle: #52525b;
+    --ui-color-text-inverted: #ffffff;
+    --ui-color-accent: #18181b;
+    --ui-color-accent-hover: #27272a;
+    --ui-color-accent-foreground: #ffffff;
+    --ui-color-focus: #71717a;
+    --ui-color-overlay: rgb(24 24 27 / .48);
+    --ui-shadow-card: 0 1px 2px rgb(0 0 0 / .04);
+    --ui-shadow-popover: 0 12px 32px rgb(0 0 0 / .12);
+}
+
+:where([data-ui-theme="dark"], .ui-theme-dark) {
+    color-scheme: dark;
+    --ui-color-primary: #fafafa;
+    --ui-color-primary-hover: #e4e4e7;
+    --ui-color-primary-active: #d4d4d8;
+    --ui-color-primary-soft: #27272a;
+    --ui-color-secondary: #a1a1aa;
+    --ui-color-secondary-hover: #d4d4d8;
+    --ui-color-text: #fafafa;
+    --ui-color-text-muted: #a1a1aa;
+    --ui-color-text-subtle: #a1a1aa;
+    --ui-color-text-inverted: #18181b;
+    --ui-color-border: #3f3f46;
+    --ui-color-border-subtle: #27272a;
+    --ui-color-border-strong: #52525b;
+    --ui-color-background: #09090b;
+    --ui-color-background-muted: #18181b;
+    --ui-color-background-subtle: #202023;
+    --ui-color-surface: #18181b;
+    --ui-color-surface-raised: #202023;
+    --ui-color-surface-sunken: #09090b;
+    --ui-color-accent: #fafafa;
+    --ui-color-accent-hover: #e4e4e7;
+    --ui-color-accent-foreground: #18181b;
+    --ui-color-focus: #a1a1aa;
+    --ui-color-overlay: rgb(0 0 0 / .68);
+    --ui-shadow-card: 0 1px 2px rgb(0 0 0 / .24);
+    --ui-shadow-popover: 0 16px 40px rgb(0 0 0 / .42);
+    --ui-zinc-50: #18181b;
+    --ui-zinc-100: #202023;
+    --ui-zinc-200: #27272a;
+    --ui-zinc-300: #3f3f46;
+    --ui-zinc-400: #52525b;
+    --ui-zinc-500: #71717a;
+    --ui-zinc-600: #a1a1aa;
+    --ui-zinc-700: #d4d4d8;
+    --ui-zinc-800: #e4e4e7;
+    --ui-zinc-900: #fafafa;
+    --ui-zinc-950: #ffffff;
+    --ui-ring-color: rgb(161 161 170 / .55);
+}
+
+/* Document and shared surfaces */
+:where([data-ui-theme="dark"], .ui-theme-dark) {
+    background-color: var(--ui-color-background);
+    color: var(--ui-color-text);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) body {
+    background: var(--ui-color-background);
+    color: var(--ui-color-text);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) ::selection {
+    color: var(--ui-color-text-inverted);
+    background: #d4d4d8;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-card, .ui-modal, .ui-toast, .ui-dropdown-menu, .ui-accordion, .ui-navbar, .ui-sidebar, .ui-page-header) {
+    color: var(--ui-color-text);
+    background-color: var(--ui-color-surface);
+    border-color: var(--ui-color-border);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-card, .ui-toast) {
+    box-shadow: var(--ui-shadow-card);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-card-header, .ui-card-footer, .ui-modal-header, .ui-modal-footer) {
+    background: var(--ui-color-surface-raised);
+    border-color: var(--ui-color-border);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-card-title, .ui-modal-title, .ui-form-section-title, .ui-empty-state-title, .ui-page-title, .ui-sidebar-brand, .ui-navbar-brand) {
+    color: #fafafa;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-card-description, .ui-form-section-description, .ui-empty-state-description, .ui-page-description, .ui-help, .ui-sidebar-section-title) {
+    color: #a1a1aa;
+}
+
+/* Buttons: inverted neutral primary, quiet secondary, clear focus/disabled states. */
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-button-primary {
+    color: var(--ui-color-accent-foreground);
+    background: var(--ui-color-accent);
+    border-color: var(--ui-color-accent);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-button-primary:hover:not(:disabled) {
+    color: #09090b;
+    background: var(--ui-color-accent-hover);
+    border-color: var(--ui-color-accent-hover);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-button-secondary, .ui-button-outline) {
+    color: #e4e4e7;
+    background: #202023;
+    border-color: #52525b;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-button-secondary, .ui-button-outline):hover:not(:disabled) {
+    color: #fff;
+    background: #27272a;
+    border-color: #71717a;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-button-ghost {
+    color: #d4d4d8;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-button-ghost:hover:not(:disabled) {
+    color: #fff;
+    background: #27272a;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-button-danger, .ui-button-success) {
+    color: #fff;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-button:disabled {
+    opacity: .38;
+}
+
+/* Fields and native controls */
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-input, .ui-select, .ui-textarea) {
+    color: #fafafa;
+    background: #09090b;
+    border-color: #52525b;
+    box-shadow: inset 0 1px 1px rgb(0 0 0 / .18);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-input, .ui-select, .ui-textarea):hover:not(:disabled):not(:focus) {
+    border-color: #71717a;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-input, .ui-select, .ui-textarea):focus {
+    border-color: #a1a1aa;
+    box-shadow: 0 0 0 3px rgb(161 161 170 / .18);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-input, .ui-textarea)::placeholder {
+    color: #71717a;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-input, .ui-select, .ui-textarea):disabled {
+    color: #71717a;
+    background: #202023;
+    border-color: #3f3f46;
+    opacity: 1;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-label, .ui-checkbox-label, .ui-radio-label, .ui-switch-label, .ui-form-label) {
+    color: #d4d4d8;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-checkbox, .ui-radio) {
+    accent-color: #fafafa;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-switch {
+    background: #52525b;
+    border-color: #71717a;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-switch::before {
+    background: #fafafa;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-switch:checked {
+    background: #e4e4e7;
+    border-color: #e4e4e7;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-switch:checked::before {
+    background: #18181b;
+}
+
+/* Alerts and semantic badges retain intent, but reduce excessive dark saturation. */
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-alert {
+    color: #e4e4e7;
+    background: #18181b;
+    border-color: #3f3f46;
+    box-shadow: none;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-alert-success { border-left-color: #4ade80; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-alert-danger { border-left-color: #f87171; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-alert-warning { border-left-color: #fbbf24; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-alert-info { border-left-color: #a1a1aa; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-alert-success::before { color: #86efac; background: #14532d; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-alert-danger::before { color: #fca5a5; background: #7f1d1d; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-alert-warning::before { color: #fcd34d; background: #713f12; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-alert-info::before { color: #d4d4d8; background: #3f3f46; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-badge-neutral { color: #e4e4e7; background: #27272a; border-color: #52525b; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-badge-success { color: #86efac; background: #142f22; border-color: #24543a; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-badge-warning { color: #fcd34d; background: #35270f; border-color: #6b4b18; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-badge-danger { color: #fca5a5; background: #3b1b1b; border-color: #713333; }
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-badge-info { color: #7dd3fc; background: #102b3a; border-color: #24536b; }
+
+/* Navigation, tabs, accordion and dropdown interaction states */
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-navbar-link, .ui-sidebar-link, .ui-dropdown-item, .ui-tab) {
+    color: #a1a1aa;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-navbar-link:hover, .ui-navbar-link-active, .ui-sidebar-link:hover, .ui-sidebar-link-active, .ui-dropdown-item:hover, .ui-dropdown-item:focus-visible, .ui-tab:hover) {
+    color: #fafafa;
+    background: #27272a;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-tab-active,
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-tab-active:hover {
+    color: #fafafa;
+    background: transparent;
+    border-bottom-color: #fafafa;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-tabs-list, .ui-dropdown-divider, .ui-accordion-item) {
+    border-color: #3f3f46;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-accordion-header {
+    color: #e4e4e7;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-accordion-header:hover,
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-accordion-item[open] > .ui-accordion-header {
+    color: #fafafa;
+    background: #202023;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-accordion-content {
+    color: #a1a1aa;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-navbar-toggle, .ui-sidebar-toggle, .ui-modal-close) {
+    color: #d4d4d8;
+    background: #202023;
+    border-color: #52525b;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-navbar-toggle, .ui-sidebar-toggle, .ui-modal-close):hover {
+    color: #fff;
+    background: #27272a;
+}
+
+/* Data display and feedback */
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-table {
+    color: #d4d4d8;
+    background: transparent;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-table :where(th, td) {
+    color: inherit;
+    border-color: #3f3f46;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-table th {
+    color: #a1a1aa;
+    background: #202023;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-table tbody tr:hover,
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-table-striped tbody tr:nth-child(even) {
+    background: #202023;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-pagination-link, .ui-pagination-link-disabled) {
+    color: #e4e4e7;
+    background: #18181b;
+    border-color: #52525b;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-pagination-link:hover:not(:disabled) {
+    color: #fff;
+    background: #3f3f46;
+    border-color: #71717a;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-pagination-link-active, .ui-pagination-link[aria-current="page"]) {
+    color: #fafafa;
+    background: #27272a;
+    border-color: #71717a;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .04);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-progress, .ui-skeleton) {
+    background-color: #3f3f46;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-progress-bar {
+    background: #fafafa;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-spinner {
+    border-color: #52525b;
+    border-top-color: #fafafa;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-empty-state-icon {
+    color: #d4d4d8;
+    background: #27272a;
+}
+
+/* Focus and overlay layers are consistent across every component. */
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(a, button, input, select, textarea, summary):focus-visible {
+    outline-color: var(--ui-color-focus);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-modal::backdrop {
+    background: var(--ui-color-overlay);
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-dropdown-menu,
+:where([data-ui-theme="dark"], .ui-theme-dark) .ui-modal {
+    box-shadow: var(--ui-shadow-popover);
+}
+
+/* Utility colors inherit the semantic palette rather than staying light. */
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-bg-white, .ui-bg-background, .ui-bg-surface) {
+    background-color: var(--ui-color-surface) !important;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-bg-muted, .ui-bg-subtle) {
+    background-color: var(--ui-color-background-subtle) !important;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-text-black, .ui-text-zinc-900, .ui-text-zinc-800, .ui-text-primary) {
+    color: var(--ui-color-text) !important;
+}
+:where([data-ui-theme="dark"], .ui-theme-dark) :where(.ui-border, .ui-border-subtle, .ui-border-muted) {
+    border-color: var(--ui-color-border) !important;
+}
