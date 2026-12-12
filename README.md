@@ -4,6 +4,8 @@ A clean, lightweight, HTML-first UI library for PHP applications.
 
 PHP UI provides reusable UI components using standard HTML, CSS, and vanilla JavaScript.
 
+See the [Changelog](CHANGELOG.md) for a record of changes in every version, and browse the [GitHub Releases](https://github.com/MuradCade/php-ui/releases) to explore published versions and their release notes.
+
 ## Features
 
 * HTML-first
