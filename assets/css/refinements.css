@@ -629,8 +629,27 @@ html, body { font-family: var(--ui-font-family); }
 .ui-theme-dark .ui-pagination-link { color: #e4e4e7; background: #202023; border-color: #52525b; }
 [data-ui-theme="dark"] .ui-pagination-link:hover:not(:disabled),
 .ui-theme-dark .ui-pagination-link:hover:not(:disabled) { color: #fff; background: #3f3f46; }
+/* Active pagination uses a restrained zinc surface in dark mode.
+   Avoid the bright white inverted pill, which is visually disconnected
+   from the rest of the dark component system. */
 [data-ui-theme="dark"] .ui-pagination-link-active,
-.ui-theme-dark .ui-pagination-link-active { color: #18181b; background: #fafafa; border-color: #fafafa; }
+.ui-theme-dark .ui-pagination-link-active,
+[data-ui-theme="dark"] .ui-pagination-link[aria-current="page"],
+.ui-theme-dark .ui-pagination-link[aria-current="page"] {
+    color: #fafafa;
+    background: #27272a;
+    border-color: #71717a;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 4%);
+}
+
+[data-ui-theme="dark"] .ui-pagination-link-active:hover,
+.ui-theme-dark .ui-pagination-link-active:hover,
+[data-ui-theme="dark"] .ui-pagination-link[aria-current="page"]:hover,
+.ui-theme-dark .ui-pagination-link[aria-current="page"]:hover {
+    color: #fff;
+    background: #3f3f46;
+    border-color: #71717a;
+}
 
 [data-ui-theme="dark"] .ui-progress,
 .ui-theme-dark .ui-progress { background: #3f3f46; }
