@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-visual-refresh">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261212-flux-pass-1">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -39,6 +39,31 @@
         }
         .showcase-skeleton-card { display:flex; align-items:center; gap:14px; max-width:520px; padding:16px; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); }
         .showcase-skeleton-lines { display:flex; flex:1; flex-direction:column; gap:9px; }
+    
+        /* Keep the showcase shell in the same restrained neutral language as the components. */
+        :root {
+            --showcase-ink: #18181b;
+            --showcase-muted: #71717a;
+            --showcase-line: #e4e4e7;
+            --showcase-paper: #fff;
+            --showcase-bg: #fafafa;
+        }
+        body { color: #18181b; background: #fafafa; }
+        .brand-mark { background: #18181b; border-radius: 7px; box-shadow: none; }
+        .side-link:hover, .side-link.active { color: #18181b; background: #f4f4f5; }
+        .pill { border-color: #e4e4e7; background: #f4f4f5; color: #52525b; }
+        .panel, .stat { border-color: #e4e4e7; border-radius: 9px; box-shadow: 0 1px 2px rgb(0 0 0 / .035); }
+        .panel { background: #fff; }
+        .topbar, .sidebar { border-color: #e4e4e7; }
+        .side-label { color: #a1a1aa; }
+        .side-link { border-radius: 6px; }
+        .section-head p, .hero p, .stat span { color: #71717a; }
+        .hero h1, .section-head h2 { color: #18181b; letter-spacing: -.025em; }
+        .stat strong { color: #18181b; }
+        .field-demo input, .field-demo select, .field-demo textarea { border-color: #d4d4d8; border-radius: 7px; }
+        .demo-grid { gap: 14px; }
+        @media (max-width:700px) { .panel { border-radius: 8px; } }
+
     </style>
 </head>
 
