@@ -1036,17 +1036,17 @@ The JavaScript is already loaded through `ui.js`.
 
 ## Accordion
 
-PHP UI uses the native HTML `<details>` element for accordions.
+PHP UI uses native HTML `<details>` and `<summary>` elements. The grouped design includes subtle dividers, a rotating chevron, clear hover and keyboard-focus states, and light/dark theme support.
 
 ```html
 <div class="ui-accordion">
-    <details class="ui-accordion-item">
+    <details class="ui-accordion-item" open>
         <summary class="ui-accordion-header">
             What is PHP UI?
         </summary>
 
         <div class="ui-accordion-content">
-            PHP UI is a reusable UI library for PHP applications.
+            <p>PHP UI is a reusable UI library for PHP applications.</p>
         </div>
     </details>
 
@@ -1056,13 +1056,13 @@ PHP UI uses the native HTML `<details>` element for accordions.
         </summary>
 
         <div class="ui-accordion-content">
-            No. The core library is framework independent.
+            <p>No. The core library is framework independent.</p>
         </div>
     </details>
 </div>
 ```
 
-No JavaScript is required.
+Add the native `open` attribute to an item to have it expanded initially. Multiple items can remain open. No JavaScript is required; keyboard interaction is provided by the browser.
 
 ---
 
