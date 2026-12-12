@@ -728,92 +728,126 @@ The JavaScript is already loaded through `ui.js`.
 
 ## Sidebar
 
-The sidebar is intended as a layout component.
+The sidebar is a responsive, fixed navigation layout. On desktop (wider than 768px), it remains visible on the left and the page content is offset by its width. At 768px and below, it becomes an off-canvas drawer that slides in when opened.
+
+### Complete HTML example
+
+Place the overlay and toggle button alongside the sidebar and page content. Give the sidebar an `id` and connect it to the toggle with `aria-controls`.
 
 ```html
+<!-- Mobile menu button -->
+<button
+    type="button"
+    class="ui-sidebar-toggle"
+    data-ui-sidebar-toggle
+    aria-controls="app-sidebar"
+    aria-expanded="false"
+    aria-label="Open navigation"
+>
+    <span aria-hidden="true">☰</span>
+</button>
+
+<!-- Mobile backdrop; clicking it closes the sidebar -->
 <div
     class="ui-sidebar-overlay"
     data-ui-sidebar-overlay
 ></div>
 
-<button
-    type="button"
-    class="ui-sidebar-toggle"
-    data-ui-sidebar-toggle
-    aria-label="Open navigation"
+<!-- Sidebar navigation -->
+<aside
+    id="app-sidebar"
+    class="ui-sidebar"
+    aria-label="Main navigation"
+    tabindex="-1
 >
-    ☰
-</button>
-
-<aside class="ui-sidebar">
-    <a
-        href="#"
-        class="ui-sidebar-brand"
-    >
-        PHP UI
+    <a href="/" class="ui-sidebar-brand">
+        <span class="ui-sidebar-brand-mark" aria-hidden="true">P</span>
+        <span class="ui-sidebar-brand-text">PHP UI</span>
     </a>
 
-    <nav class="ui-sidebar-nav">
-        <a
-            href="#"
-            class="ui-sidebar-link ui-sidebar-link-active"
-        >
+    <nav class="ui-sidebar-nav" aria-label="Primary">
+        <a href="/dashboard" class="ui-sidebar-link ui-sidebar-link-active" aria-current="page">
             Dashboard
         </a>
-
-        <a
-            href="#"
-            class="ui-sidebar-link"
-        >
+        <a href="/exams" class="ui-sidebar-link">
             Exams
         </a>
-
-        <a
-            href="#"
-            class="ui-sidebar-link"
-        >
+        <a href="/users" class="ui-sidebar-link">
             Users
         </a>
     </nav>
 
     <div class="ui-sidebar-section">
-        <h2 class="ui-sidebar-section-title">
-            Management
-        </h2>
-
-        <nav class="ui-sidebar-nav">
-            <a
-                href="#"
-                class="ui-sidebar-link"
-            >
-                Questions
-            </a>
-
-            <a
-                href="#"
-                class="ui-sidebar-link"
-            >
-                Reports
-            </a>
-
-            <a
-                href="#"
-                class="ui-sidebar-link"
-            >
-                Settings
-            </a>
+        <h2 class="ui-sidebar-section-title">Management</h2>
+        <nav class="ui-sidebar-nav" aria-label="Management">
+            <a href="/questions" class="ui-sidebar-link">Questions</a>
+            <a href="/reports" class="ui-sidebar-link">Reports</a>
+            <a href="/settings" class="ui-sidebar-link">Settings</a>
         </nav>
     </div>
 </aside>
 
+<!-- Main page content -->
 <main class="ui-sidebar-content">
-    Page content
+    <h1>Dashboard</h1>
+    <p>Your page content goes here.</p>
 </main>
 ```
 
-The JavaScript is already loaded through `ui.js`.
+### Required assets
 
-The sidebar automatically switches to a mobile layout at smaller screen sizes.
+Load the main stylesheet and JavaScript once in your page layout:
+
+```html
+<link rel="stylesheet" href="vendor/muradcade/php-ui/assets/css/ui.css">
+<script type="module" src="vendor/muradcade/php-ui/assets/js/ui.js"></script>
+```
+
+The `ui.css` entry point includes the sidebar styles. The `ui.js` entry point imports the sidebar behavior; no additional JavaScript is needed.
+
+### Responsive behavior
+
+- **Desktop:** sidebar is fixed on the left; `.ui-sidebar-content` receives a 16rem left offset.
+- **Mobile (768px and below):** sidebar starts off-canvas and slides in over the page.
+- The backdrop appears behind the open drawer. Clicking it closes the drawer.
+- Clicking the menu button toggles the drawer.
+- Pressing **Escape** closes the drawer and returns focus to the menu button.
+- Selecting a sidebar link closes the drawer on mobile.
+- The open state updates the button's `aria-expanded` attribute and accessible label.
+- The transition respects `prefers-reduced-motion`.
+
+### Toggle and accessibility attributes
+
+- Add `data-ui-sidebar-toggle` to the button that opens/closes the drawer.
+- Set the button's `aria-controls` to the sidebar's exact `id`.
+- Start with `aria-expanded="false"`; PHP UI updates it as the drawer opens and closes.
+- Add `data-ui-sidebar-overlay` to the backdrop.
+- Keep the sidebar and overlay in the document when closed; the component controls their visual state.
+- Use a descriptive `aria-label` on the sidebar or its navigation.
+
+The sidebar script supports the first `.ui-sidebar` and `.ui-sidebar-overlay` on the page. If your layout has multiple independent sidebars, give each its own controller logic rather than reusing the global toggle selector.
+
+### Optional sidebar layout utilities
+
+Use `.ui-spacer` inside the flex-column sidebar to push later content (such as account actions) toward the bottom:
+
+```html
+<aside class="ui-sidebar">
+    <a href="/" class="ui-sidebar-brand">PHP UI</a>
+
+    <nav class="ui-sidebar-nav">
+        <a href="/dashboard" class="ui-sidebar-link">Dashboard</a>
+    </nav>
+
+    <div class="ui-spacer"></div>
+
+    <nav class="ui-sidebar-nav">
+        <a href="/account" class="ui-sidebar-link">Account</a>
+    </nav>
+</aside>
+```
+
+For spacing, dividers, and directional borders, see [Spacer and divider utilities](#spacer-and-divider-utilities).
 
 ---
 
@@ -1104,6 +1138,50 @@ Responsive display, flex direction, and grid column helpers are available at the
 For example, `ui-grid ui-grid-cols-1 ui-md-grid-cols-3` creates a one-column grid on small screens and three columns from the medium breakpoint.
 
 All utilities are plain CSS classes. They work in vanilla PHP, Laravel Blade, and Livewire without Tailwind, Flux UI, or a JavaScript dependency. See the [live utility examples](https://muradcade.github.io/php-ui/#utilities).
+
+
+### Spacer and divider utilities
+
+These helpers are useful in flex layouts such as sidebars, toolbars, and action rows.
+
+| Class | Purpose |
+| --- | --- |
+| `ui-spacer` | Flexible space that expands along the flex container's main axis |
+| `ui-spacer-x` | Flexible horizontal space; use in a flex row |
+| `ui-spacer-y` | Flexible vertical space; use in a flex column |
+| `ui-divider` | Horizontal divider |
+| `ui-divider-vertical` | Vertical divider |
+| `ui-divider-top`, `ui-divider-right`, `ui-divider-bottom`, `ui-divider-left` | Divider line on the named edge |
+| `ui-spacer-border-top`, `ui-spacer-border-right`, `ui-spacer-border-bottom`, `ui-spacer-border-left` | Add a border on the named edge of a spacer |
+
+Example: push account actions to the bottom of a sidebar and separate them from the navigation:
+
+```html
+<aside class="ui-sidebar">
+    <a href="/" class="ui-sidebar-brand">PHP UI</a>
+
+    <nav class="ui-sidebar-nav">
+        <a href="/dashboard" class="ui-sidebar-link">Dashboard</a>
+        <a href="/reports" class="ui-sidebar-link">Reports</a>
+    </nav>
+
+    <div class="ui-spacer ui-spacer-border-top"></div>
+
+    <a href="/account" class="ui-sidebar-link">Account</a>
+</aside>
+```
+
+For a divider between items in a horizontal flex row:
+
+```html
+<div class="ui-flex ui-items-center ui-gap-3">
+    <span>Overview</span>
+    <span class="ui-divider-vertical" aria-hidden="true"></span>
+    <span>Settings</span>
+</div>
+```
+
+The spacer classes need a flex parent. `ui-spacer-x` is intended for a row and `ui-spacer-y` for a column. Divider classes draw a border and do not create spacing by themselves.
 
 ---
 
