@@ -1,5 +1,5 @@
 name: Deploy PHP UI showcase
-# Each push creates a fresh Pages run with a single github-pages artifact.
+# Each new workflow run uploads one github-pages artifact; avoid rerunning an upload job in-place.
 
 on:
   push:
