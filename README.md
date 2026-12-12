@@ -85,7 +85,18 @@ Use PHP UI's existing **Switch** component for the control. Add `data-ui-theme-t
 </label>
 ```
 
-The controller synchronizes the checkbox state and any `data-ui-theme-appearance` select control. It remembers the selected appearance (`light`, `dark`, or `system`) in browser storage, and follows operating-system theme changes while `system` is selected. Existing `light` and `dark` preferences remain valid.
+The controller synchronizes the checkbox state and any `data-ui-theme-appearance` select control. It remembers the selected appearance (`light`, `dark`, or `system`) in browser storage. Existing `light` and `dark` preferences remain valid.
+
+### Automatic theme detection
+
+PHP UI includes automatic operating-system theme detection through the `system` appearance mode:
+
+- When `system` is selected, PHP UI reads the device's preferred color scheme and applies the matching light or dark theme.
+- If the operating-system appearance changes while the page is open, PHP UI updates the page automatically without requiring a refresh.
+- The selected appearance preference is persisted in browser storage, so the choice is retained on later visits.
+- Selecting `light` or `dark` overrides automatic detection until the user selects `system` again.
+
+Use the appearance selector below to let users switch between automatic and manual theme control.
 
 Use a select control to let users choose all three modes:
 
