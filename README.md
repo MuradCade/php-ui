@@ -85,7 +85,22 @@ Use PHP UI's existing **Switch** component for the control. Add `data-ui-theme-t
 </label>
 ```
 
-The controller synchronizes the checkbox state with the active theme and remembers page-level choices in browser storage.
+The controller synchronizes the checkbox state, remembers the selected appearance (`light`, `dark`, or `system`) in browser storage, and follows operating-system theme changes while `system` is selected. Existing `light` and `dark` preferences remain valid.
+
+The theme controller also exposes a small JavaScript API:
+
+```js
+PHPUI.theme.get();                 // "light" or "dark" (resolved theme)
+PHPUI.theme.getAppearance();       // "light", "dark", or "system"
+PHPUI.theme.set("dark");
+PHPUI.theme.set("light");
+PHPUI.theme.setAppearance("system");
+PHPUI.theme.toggle();
+```
+
+For a page-level theme, the controller applies the resolved theme to `<html>`. A manually scoped target can still be used with `data-ui-theme-target="#selector"`; scoped changes do not overwrite the page-wide preference.
+
+Dark mode uses semantic surface, text, border, accent, focus, overlay, and shadow tokens. The neutral zinc-based palette is layered rather than simply inverting the light theme, with separate hover, active, disabled, and focus treatments for interactive components. PHP UI remains framework-independent and does not require Tailwind or Flux UI.
 
 ### Page header example
 
