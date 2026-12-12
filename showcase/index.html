@@ -589,22 +589,32 @@
         </p> 
         <section class="ui-example-section" id="dark-theme">
             <h2 class="ui-example-section-title">Dark theme</h2>
-            <p class="showcase-note">Use the built-in PHP UI switch to change the entire showcase between light and dark mode, including the page shell and every component example.</p>
+            <p class="showcase-note">Switch between Light, Dark, and System. System follows your device appearance and updates when the operating-system setting changes.</p>
             <div class="theme-demo-surface" id="theme-demo-surface">
                 <div class="theme-demo-toolbar">
                     <div>
                         <h3 class="ui-card-title">Workspace overview</h3>
                         <p class="ui-card-description">A live preview of PHP UI components in the selected theme.</p>
                     </div>
-                                        <label class="ui-switch-wrapper">
-                        <input
-                            class="ui-switch"
-                            type="checkbox"
-                            role="switch"
-                            data-ui-theme-toggle
-                            aria-label="Dark mode">
-                        <span class="ui-switch-label">Dark mode</span>
-                    </label>
+                    <div class="ui-flex ui-items-center ui-flex-wrap ui-gap-3">
+                        <label class="ui-form-group">
+                            <span class="ui-label">Appearance</span>
+                            <select class="ui-select" data-ui-theme-appearance aria-label="Color scheme">
+                                <option value="system">System</option>
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </label>
+                        <label class="ui-switch-wrapper">
+                            <input
+                                class="ui-switch"
+                                type="checkbox"
+                                role="switch"
+                                data-ui-theme-toggle
+                                aria-label="Toggle dark mode">
+                            <span class="ui-switch-label">Dark mode</span>
+                        </label>
+                    </div>
                 </div>
                 <div class="ui-grid ui-grid-cols-1 ui-sm-grid-cols-2 ui-gap-3 ui-mt-4">
                     <div class="ui-card">
