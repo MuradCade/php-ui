@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 ### Improved
+- Expanded the Utilities showcase to cover every utility class with a plain-HTML preview, a practical explanation, searchable categories, and an individual copyable HTML example.
+
+### Improved
 - Reworked the utility showcase into focused, individual examples with a live preview and a separate copyable HTML snippet for each example.
 
 ### Improved
