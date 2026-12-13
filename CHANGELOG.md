@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Fixed
+- Prevented long utility names, descriptions, previews, and code examples from overflowing or breaking the Utilities showcase layout across desktop and mobile widths.
+
 ### Improved
 - Expanded the Utilities showcase to cover every utility class with a plain-HTML preview, a practical explanation, searchable categories, and an individual copyable HTML example.
 
