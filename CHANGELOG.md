@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Improved
+- Rebuilt the GitHub Pages showcase as a searchable, categorized component documentation experience with a responsive sidebar, live previews, HTML code panels, and copy controls.
+
 ### Added
 - GitHub Actions checks for Composer metadata, PHP syntax across supported PHP versions, and JavaScript syntax.
 - Additional Blade wrappers for forms, navigation, data display, loading, progress, and feedback components.

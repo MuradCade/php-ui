@@ -593,19 +593,139 @@
         :root[data-ui-theme="dark"] .ui-switch,
         :root.ui-theme-dark .ui-switch { accent-color: #fafafa; }
 
+
+        /* Documentation-style component explorer */
+        :root { --docs-sidebar-width: 264px; --docs-topbar-height: 58px; }
+        body { background: var(--ui-color-background-muted, #fafafa); }
+        .docs-topbar { position:sticky; z-index:50; top:0; display:flex; align-items:center; justify-content:space-between; min-height:var(--docs-topbar-height); padding:0 24px; border-bottom:1px solid var(--ui-color-border); background:var(--ui-color-background); }
+        .docs-topbar-brand,.docs-topbar-actions,.docs-brand { display:flex; align-items:center; gap:12px; }
+        .docs-brand { color:var(--ui-color-text); text-decoration:none; font-size:.94rem; font-weight:650; letter-spacing:-.02em; }
+        .docs-brand-mark { display:grid; place-items:center; width:27px; height:27px; border-radius:7px; color:#fff; background:#18181b; font-size:.8rem; }
+        .docs-brand-version { padding-left:11px; border-left:1px solid var(--ui-color-border); color:var(--ui-color-text-muted); font-size:.78rem; font-weight:450; letter-spacing:0; }
+        .docs-topbar-actions { font-size:.78rem; color:var(--ui-color-text-muted); }
+        .docs-github-link { color:var(--ui-color-text); text-decoration:none; font-weight:550; }
+        .docs-github-link:hover { text-decoration:underline; }
+        .docs-layout { display:grid; grid-template-columns:var(--docs-sidebar-width) minmax(0,1fr); min-height:calc(100vh - var(--docs-topbar-height)); }
+        .docs-sidebar { position:sticky; top:var(--docs-topbar-height); display:flex; flex-direction:column; height:calc(100vh - var(--docs-topbar-height)); min-height:0; padding:22px 15px 14px; border-right:1px solid var(--ui-color-border); background:var(--ui-color-background); }
+        .docs-sidebar-intro { padding:0 10px 15px; }
+        .docs-eyebrow { margin:0 0 7px; color:var(--ui-color-text-muted); font-size:.66rem; font-weight:700; letter-spacing:.1em; }
+        .docs-sidebar-description { margin:0; color:var(--ui-color-text-muted); font-size:.76rem; line-height:1.55; }
+        .docs-search-wrap { display:flex; align-items:center; gap:8px; margin:0 3px 18px; padding:8px 10px; border:1px solid var(--ui-color-border); border-radius:7px; color:var(--ui-color-text-muted); background:var(--ui-color-background); }
+        .docs-search-wrap input { width:100%; min-width:0; padding:0; border:0; outline:0; color:var(--ui-color-text); background:transparent; font:inherit; font-size:.78rem; }
+        .docs-search-wrap input:focus { outline:0; }
+        .docs-search-wrap kbd { padding:1px 5px; border:1px solid var(--ui-color-border); border-radius:4px; font-size:.65rem; }
+        .docs-navigation { flex:1; overflow:auto; padding:0 3px 16px; }
+        .docs-nav-group { margin:0 0 19px; }
+        .docs-nav-heading { margin:0 0 6px; padding:0 9px; color:var(--ui-color-text-muted); font-size:.66rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+        .docs-nav-link { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:31px; margin:1px 0; padding:6px 9px; border-radius:6px; color:var(--ui-color-text-muted); font-size:.79rem; text-decoration:none; transition:background 120ms ease,color 120ms ease; }
+        .docs-nav-link:hover { color:var(--ui-color-text); background:var(--ui-color-background-muted); }
+        .docs-nav-link.active { color:var(--ui-color-text); background:var(--ui-color-background-subtle); font-weight:600; }
+        .docs-nav-link[hidden],.docs-nav-group[hidden] { display:none !important; }
+        .docs-sidebar-footer { display:flex; flex-direction:column; gap:5px; padding:13px 9px 2px; border-top:1px solid var(--ui-color-border); color:var(--ui-color-text-muted); font-size:.68rem; }
+        .docs-sidebar-footer a { color:var(--ui-color-text); text-decoration:none; font-weight:550; }
+        .docs-mobile-menu { display:none; border:0; color:var(--ui-color-text); background:transparent; font-size:1.2rem; }
+        .docs-main { width:100%; max-width:1120px; margin:0 auto; padding:42px clamp(20px,4vw,58px) 80px; }
+        .docs-page-intro { max-width:780px; margin:0 0 36px; }
+        .docs-page-intro h1 { margin:0 0 12px; color:var(--ui-color-text); font-size:2rem; font-weight:650; letter-spacing:-.045em; }
+        .docs-page-intro > p:not(.docs-eyebrow) { max-width:720px; margin:0; color:var(--ui-color-text-muted); font-size:.93rem; line-height:1.7; }
+        .docs-intro-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:17px; }
+        .docs-intro-meta span { padding:5px 9px; border:1px solid var(--ui-color-border); border-radius:5px; color:var(--ui-color-text-muted); background:var(--ui-color-background); font-size:.7rem; }
+        .ui-example-section { margin:0 0 34px; padding:0 0 30px; border:0; border-bottom:1px solid var(--ui-color-border); scroll-margin-top:calc(var(--docs-topbar-height) + 22px); }
+        .ui-example-section-title { margin:0 0 8px; color:var(--ui-color-text); font-size:1.28rem; font-weight:640; letter-spacing:-.025em; }
+        .docs-section-description { max-width:760px; margin:0 0 17px; color:var(--ui-color-text-muted); font-size:.84rem; line-height:1.65; }
+        .docs-demo-frame { overflow:hidden; border:1px solid var(--ui-color-border); border-radius:9px; background:var(--ui-color-background); }
+        .docs-demo-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:42px; padding:6px 12px; border-bottom:1px solid var(--ui-color-border); background:var(--ui-color-background-muted); }
+        .docs-demo-toolbar-label { color:var(--ui-color-text-muted); font-size:.7rem; font-weight:600; }
+        .docs-demo-actions { display:flex; gap:5px; }
+        .docs-view-button,.docs-copy-button { min-height:27px; padding:4px 9px; border:1px solid transparent; border-radius:5px; color:var(--ui-color-text-muted); background:transparent; font-size:.7rem; font-weight:550; cursor:pointer; }
+        .docs-view-button[aria-pressed="true"] { border-color:var(--ui-color-border); color:var(--ui-color-text); background:var(--ui-color-background); }
+        .docs-copy-button { border-color:var(--ui-color-border); color:var(--ui-color-text); background:var(--ui-color-background); }
+        .docs-copy-button:hover,.docs-view-button:hover { color:var(--ui-color-text); }
+        .docs-demo-preview { min-height:90px; padding:24px; }
+        .docs-demo-preview > :first-child { margin-top:0; }
+        .docs-demo-preview > :last-child { margin-bottom:0; }
+        .docs-demo-code { display:none; max-height:520px; overflow:auto; margin:0; padding:18px 20px; border-top:1px solid var(--ui-color-border); color:#e4e4e7; background:#18181b; font-size:.75rem; line-height:1.65; tab-size:4; }
+        .docs-demo-frame[data-view="code"] .docs-demo-preview { display:none; }
+        .docs-demo-frame[data-view="code"] .docs-demo-code { display:block; }
+        .docs-demo-code code { white-space:pre; }
+        .docs-component-count { color:var(--ui-color-text-muted); font-size:.72rem; }
+        .docs-no-results { padding:16px 10px; color:var(--ui-color-text-muted); font-size:.78rem; }
+        .docs-main .theme-demo-surface { max-width:100%; }
+        .docs-main .utility-index { margin-top:15px; }
+        @media (max-width:900px) {
+            .docs-layout { grid-template-columns:220px minmax(0,1fr); }
+            .docs-main { padding:32px 24px 65px; }
+        }
+        @media (max-width:680px) {
+            .docs-topbar { padding:0 14px; }
+            .docs-mobile-menu { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; }
+            .docs-layout { display:block; }
+            .docs-sidebar { position:fixed; z-index:60; top:var(--docs-topbar-height); left:0; width:min(86vw,300px); height:calc(100dvh - var(--docs-topbar-height)); transform:translateX(-105%); transition:transform 180ms ease; box-shadow:12px 0 30px rgb(0 0 0 / .08); }
+            .docs-sidebar.is-open { transform:translateX(0); }
+            .docs-main { padding:29px 16px 55px; }
+            .docs-page-intro h1 { font-size:1.75rem; }
+            .docs-demo-preview { padding:17px; }
+            .docs-component-count { display:none; }
+        }
+        :root[data-ui-theme="dark"] .docs-topbar,
+        :root.ui-theme-dark .docs-topbar,
+        :root[data-ui-theme="dark"] .docs-sidebar,
+        :root.ui-theme-dark .docs-sidebar,
+        :root[data-ui-theme="dark"] .docs-demo-frame,
+        :root.ui-theme-dark .docs-demo-frame { color:var(--ui-color-text); background:var(--ui-color-background); border-color:var(--ui-color-border); }
+        :root[data-ui-theme="dark"] .docs-demo-toolbar,
+        :root.ui-theme-dark .docs-demo-toolbar,
+        :root[data-ui-theme="dark"] .docs-nav-link.active,
+        :root.ui-theme-dark .docs-nav-link.active { background:var(--ui-color-background-muted); }
+        :root[data-ui-theme="dark"] .docs-nav-link:hover,
+        :root.ui-theme-dark .docs-nav-link:hover { background:var(--ui-color-background-subtle); }
+        :root[data-ui-theme="dark"] .docs-brand-mark,
+        :root.ui-theme-dark .docs-brand-mark { color:#18181b; background:#e4e4e7; }
+        :root[data-ui-theme="dark"] .docs-search-wrap,
+        :root.ui-theme-dark .docs-search-wrap { background:var(--ui-color-background-subtle); }
+        :root[data-ui-theme="dark"] .docs-demo-code,
+        :root.ui-theme-dark .docs-demo-code { background:#09090b; border-color:#3f3f46; }
+
     </style>
 </head>
 
 <body>
-    <header class="showcase-header"><a href="#top"><strong>PHP UI</strong></a><nav aria-label="Page navigation"><a href="#dark-theme">Dark theme</a><a href="#page-header">Page header</a><a href="#utilities">Utilities</a><a href="#top-bar-layout">Top bar</a><a href="#navbar">Navbar</a><a href="#sidebar">Sidebar</a><a href="#feedback">Toast</a><a href="#loaders">Loading</a></nav><a href="https://github.com/MuradCade/php-ui">GitHub</a></header>
+    <header class="docs-topbar">
+    <div class="docs-topbar-brand">
+        <button class="docs-mobile-menu" type="button" aria-label="Open component navigation" aria-expanded="false" data-docs-menu>☰</button>
+        <a href="#top" class="docs-brand"><span class="docs-brand-mark">P</span><span>PHP UI</span><span class="docs-brand-version">Components</span></a>
+    </div>
+    <div class="docs-topbar-actions">
+        <span class="docs-component-count" data-docs-count>Components</span>
+        <a class="docs-github-link" href="https://github.com/MuradCade/php-ui" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+</header>
 
-    <main class="ui-example" id="top">
+    <div class="docs-layout">
+    <aside class="docs-sidebar" id="docs-sidebar">
+        <div class="docs-sidebar-intro">
+            <p class="docs-eyebrow">PHP UI LIBRARY</p>
+            <p class="docs-sidebar-description">Browse every component, preview its appearance, and copy the markup into your project.</p>
+        </div>
+        <label class="docs-search-wrap">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" class="docs-search" placeholder="Search components..." aria-label="Search components" data-docs-search>
+            <kbd>/</kbd>
+        </label>
+        <nav class="docs-navigation" aria-label="Component documentation" id="docs-navigation"></nav>
+        <div class="docs-sidebar-footer">
+            <a href="https://github.com/MuradCade/php-ui/blob/main/README.md">Getting started guide ↗</a>
+            <span>HTML-first · Framework independent</span>
+        </div>
+    </aside>
+    <main class="ui-example docs-main" id="top">
 
-        <h1>PHP UI</h1>
-
-        <p>
-            Component examples for the PHP UI library.
-        </p> 
+        <div class="docs-page-intro">
+            <p class="docs-eyebrow">DOCUMENTATION / COMPONENTS</p>
+            <h1>Components</h1>
+            <p>Explore the PHP UI component library. Each example is rendered live using the package's actual HTML classes and behaviors. Open the code panel to copy the markup into your PHP, Blade, or Livewire view.</p>
+            <div class="docs-intro-meta"><span>Live examples</span><span>Copyable HTML</span><span>Light &amp; dark themes</span></div>
+        </div> 
         <section class="ui-example-section" id="dark-theme">
             <h2 class="ui-example-section-title">Dark theme</h2>
             <p class="showcase-note">Switch between Light, Dark, and System. System follows your device appearance and updates when the operating-system setting changes.</p>
@@ -1962,12 +2082,10 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
             <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
             <p class="showcase-note">Resize the page: the cards use one column on narrow screens and four columns from the small breakpoint upward.</p>
         </section>
-
     </main>
+</div>
 
-
-
-    <script>
+<script>
         document.addEventListener('click', async function (event) {
             const button = event.target.closest('[data-utility-copy]');
             if (!button) return;
@@ -2009,6 +2127,221 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
     </script>
 
     <script type="module" src="assets/js/ui.js"></script>
+
+
+<script>
+(function () {
+    const sectionGroups = {
+        "Getting started": ["Dark theme", "Page header"],
+        "Actions": ["Buttons", "Dropdown"],
+        "Forms": ["Input", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Form"],
+        "Feedback": ["Callouts", "Toast", "Tooltip"],
+        "Navigation": ["Top bar layout", "Navbar", "Sidebar", "Breadcrumb", "Tabs", "Pagination"],
+        "Data display": ["Badge", "Card", "Table", "Empty State", "Progress"],
+        "Overlays": ["Modal"],
+        "Disclosure": ["Accordion"],
+        "Loading": ["Spinner", "Skeleton"],
+        "Utilities": ["Utility showcase"]
+    };
+    const descriptions = {
+        "Dark theme":"Preview the light, dark, and system appearance options and see how the full component library responds.",
+        "Page header":"A consistent page title, supporting description, and optional page-level actions.",
+        "Top bar layout":"A simple application header assembled from ordinary HTML and PHP UI styles.",
+        "Navbar":"Responsive horizontal navigation with a mobile menu toggle.",
+        "Sidebar":"A vertical navigation layout for application sections and grouped links.",
+        "Buttons":"Action controls in primary, secondary, success, danger, outline, and size variants.",
+        "Badge":"Compact status indicators for labels such as active, pending, and disabled.",
+        "Callouts":"Inline messages that communicate success, errors, warnings, and information.",
+        "Card":"A flexible surface with optional header, body, description, and footer regions.",
+        "Input":"Text fields with labels, validation states, and helper messages.",
+        "Textarea":"Multi-line text entry with optional validation feedback.",
+        "Select":"A styled native select control for choosing one option.",
+        "Checkbox":"Native checkbox controls with consistent PHP UI styling.",
+        "Radio":"Mutually exclusive options grouped by a shared name.",
+        "Switch":"A checkbox presented as an on/off switch.",
+        "Form":"A composed form layout with sections, fields, and action buttons.",
+        "Modal":"A dialog surface that opens and closes using PHP UI data attributes.",
+        "Dropdown":"A trigger and menu for contextual actions.",
+        "Toast":"Temporary feedback notifications with optional title and duration.",
+        "Tabs":"A tab list that switches between related content panels.",
+        "Accordion":"Expandable content sections using native details and summary elements.",
+        "Tooltip":"Supplementary text shown when a user points to a control.",
+        "Table":"Structured rows and columns with status indicators.",
+        "Pagination":"Navigation controls for moving between result pages.",
+        "Spinner":"Small animated indicators for an in-progress operation.",
+        "Skeleton":"Placeholder shapes that represent content while it loads.",
+        "Progress":"A visual indicator of task or process completion.",
+        "Empty State":"A helpful message and action for a section with no content yet.",
+        "Breadcrumb":"A compact path showing the current page's location in a hierarchy.",
+        "Utility showcase":"Layout, spacing, color, typography, sizing, responsive, and interaction utility examples."
+    };
+    const sections = Array.from(document.querySelectorAll(".docs-main > .ui-example-section"));
+    const nav = document.getElementById("docs-navigation");
+    const counts = document.querySelector("[data-docs-count]");
+    const assigned = new Set();
+    const sectionByTitle = new Map();
+
+    sections.forEach(section => {
+        const heading = section.querySelector(".ui-example-section-title");
+        if (!heading) return;
+        const title = heading.textContent.trim();
+        let id = section.id || heading.id || title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        if (assigned.has(id)) id += "-component";
+        assigned.add(id);
+        section.id = id;
+        if (heading.id) heading.removeAttribute("id");
+        sectionByTitle.set(title, section);
+
+        let description = section.querySelector(":scope > .showcase-note");
+        if (!description) {
+            description = document.createElement("p");
+            description.className = "docs-section-description";
+            description.textContent = descriptions[title] || "A live example of the " + title.toLowerCase() + " element in PHP UI.";
+            heading.insertAdjacentElement("afterend", description);
+        } else {
+            description.classList.add("docs-section-description");
+        }
+
+        if (title !== "Utility showcase") {
+            const existing = Array.from(section.children).filter(node => node !== heading && node !== description);
+            const preview = document.createElement("div");
+            preview.className = "docs-demo-preview";
+            existing.forEach(node => preview.appendChild(node));
+            const frame = document.createElement("div");
+            frame.className = "docs-demo-frame";
+            frame.dataset.view = "preview";
+            const toolbar = document.createElement("div");
+            toolbar.className = "docs-demo-toolbar";
+            const label = document.createElement("span");
+            label.className = "docs-demo-toolbar-label";
+            label.textContent = "LIVE PREVIEW";
+            const actions = document.createElement("div");
+            actions.className = "docs-demo-actions";
+            const previewButton = document.createElement("button");
+            previewButton.type = "button";
+            previewButton.className = "docs-view-button";
+            previewButton.textContent = "Preview";
+            previewButton.dataset.docsView = "preview";
+            previewButton.setAttribute("aria-pressed", "true");
+            const codeButton = document.createElement("button");
+            codeButton.type = "button";
+            codeButton.className = "docs-view-button";
+            codeButton.textContent = "Code";
+            codeButton.dataset.docsView = "code";
+            codeButton.setAttribute("aria-pressed", "false");
+            const copyButton = document.createElement("button");
+            copyButton.type = "button";
+            copyButton.className = "docs-copy-button";
+            copyButton.textContent = "Copy code";
+            copyButton.dataset.docsCopy = "";
+            actions.append(previewButton, codeButton, copyButton);
+            toolbar.append(label, actions);
+            const codePanel = document.createElement("pre");
+            codePanel.className = "docs-demo-code";
+            const code = document.createElement("code");
+            const clone = preview.cloneNode(true);
+            clone.querySelectorAll(".utility-code-source,.utility-copy-row").forEach(node => node.remove());
+            code.textContent = clone.innerHTML.trim().split("\n").map(line => line.replace(/\s+$/g, "")).join("\n");
+            codePanel.appendChild(code);
+            frame.append(toolbar, preview, codePanel);
+            section.appendChild(frame);
+        }
+    });
+
+    const total = sections.filter(section => section.querySelector(".ui-example-section-title")?.textContent.trim() !== "Utility showcase").length;
+    if (counts) counts.textContent = total + " components";
+
+    Object.entries(sectionGroups).forEach(([groupName, titles]) => {
+        const group = document.createElement("div");
+        group.className = "docs-nav-group";
+        const label = document.createElement("p");
+        label.className = "docs-nav-heading";
+        label.textContent = groupName;
+        group.appendChild(label);
+        let added = 0;
+        titles.forEach(title => {
+            const section = sectionByTitle.get(title);
+            if (!section) return;
+            const link = document.createElement("a");
+            link.className = "docs-nav-link";
+            link.href = "#" + section.id;
+            link.textContent = title === "Utility showcase" ? "Utilities" : title;
+            link.dataset.docsNavItem = "";
+            link.addEventListener("click", () => {
+                if (window.matchMedia("(max-width: 680px)").matches) {
+                    document.getElementById("docs-sidebar")?.classList.remove("is-open");
+                    document.querySelector("[data-docs-menu]")?.setAttribute("aria-expanded", "false");
+                }
+            });
+            group.appendChild(link);
+            added++;
+        });
+        if (added) nav.appendChild(group);
+    });
+
+    document.addEventListener("click", async event => {
+        const viewButton = event.target.closest("[data-docs-view]");
+        if (viewButton) {
+            const frame = viewButton.closest(".docs-demo-frame");
+            frame.dataset.view = viewButton.dataset.docsView;
+            frame.querySelectorAll("[data-docs-view]").forEach(button => button.setAttribute("aria-pressed", String(button === viewButton)));
+            frame.querySelector(".docs-demo-toolbar-label").textContent = viewButton.dataset.docsView === "code" ? "HTML MARKUP" : "LIVE PREVIEW";
+        }
+        const copyButton = event.target.closest("[data-docs-copy]");
+        if (copyButton) {
+            const code = copyButton.closest(".docs-demo-frame").querySelector("code").textContent;
+            try {
+                await navigator.clipboard.writeText(code);
+                copyButton.textContent = "Copied";
+            } catch (_) {
+                copyButton.textContent = "Select code to copy";
+            }
+            window.setTimeout(() => copyButton.textContent = "Copy code", 1600);
+        }
+    });
+
+    const search = document.querySelector("[data-docs-search]");
+    search?.addEventListener("input", () => {
+        const query = search.value.trim().toLowerCase();
+        nav.querySelectorAll(".docs-nav-group").forEach(group => {
+            let visible = 0;
+            group.querySelectorAll("[data-docs-nav-item]").forEach(link => {
+                const match = link.textContent.toLowerCase().includes(query);
+                link.hidden = !match;
+                if (match) visible++;
+            });
+            group.hidden = visible === 0;
+        });
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement?.tagName)) {
+            event.preventDefault();
+            search?.focus();
+        }
+        if (event.key === "Escape") document.getElementById("docs-sidebar")?.classList.remove("is-open");
+    });
+    document.querySelector("[data-docs-menu]")?.addEventListener("click", event => {
+        const sidebar = document.getElementById("docs-sidebar");
+        const open = sidebar.classList.toggle("is-open");
+        event.currentTarget.setAttribute("aria-expanded", String(open));
+    });
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                nav.querySelectorAll(".docs-nav-link").forEach(link => {
+                    const active = link.getAttribute("href") === "#" + entry.target.id;
+                    link.classList.toggle("active", active);
+                    if (active) link.setAttribute("aria-current", "location");
+                    else link.removeAttribute("aria-current");
+                });
+            });
+        }, { rootMargin: "-18% 0px -72% 0px" });
+        sections.forEach(section => observer.observe(section));
+    }
+})();
+</script>
 
 </body>
 

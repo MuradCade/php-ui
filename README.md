@@ -85,7 +85,7 @@ You can combine PHP UI classes with normal HTML:
 
 ### 6. Open the live showcase
 
-Visit the [PHP UI showcase](https://muradcade.github.io/php-ui/) to preview components, switch between light and dark themes, and explore the utility classes.
+Visit the [PHP UI showcase](https://muradcade.github.io/php-ui/) to browse components by category, search the component list, switch between light and dark themes, inspect live previews, and copy HTML examples.
 
 ## Choose your PHP setup
 
@@ -170,7 +170,7 @@ See the complete [Laravel and Livewire guide](docs/laravel.md) for more details.
 
 ## What to read next
 
-- [Interactive component showcase](https://muradcade.github.io/php-ui/) — preview the components.
+- [Interactive component documentation](https://muradcade.github.io/php-ui/) — browse categorized components, inspect live previews, and copy HTML markup.
 - [Laravel and Livewire guide](docs/laravel.md) — framework-specific installation and examples.
 - [Component examples](examples/index.php) — see the components together in one page.
 - [Changelog](CHANGELOG.md) — review changes in each version.
