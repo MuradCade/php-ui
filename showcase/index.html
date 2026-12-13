@@ -55,6 +55,20 @@
         .theme-demo-toolbar .ui-card-description { max-width:34rem; }
         .theme-demo-surface[data-ui-theme="dark"] { color:var(--ui-color-text); background:var(--ui-color-background); border-color:var(--ui-color-border); }
 
+
+        .utility-learning-note{margin:18px 0 28px;padding:14px 16px;border:1px solid var(--ui-color-border);border-radius:9px;background:var(--ui-color-background-muted);font-size:.9rem;line-height:1.6}
+        .utility-group-title{margin:30px 0 12px;font-size:1rem;font-weight:650}
+        .utility-example-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+        .utility-example-card{min-width:0;padding:14px;border:1px solid var(--ui-color-border);border-radius:9px;background:var(--ui-color-background);}
+        .utility-example-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;font-size:.875rem}
+        .utility-example-heading code{font-size:.75rem;color:var(--ui-color-text-muted);overflow-wrap:anywhere}
+        .utility-example-preview{display:flex;align-items:center;min-height:76px;padding:12px;border:1px dashed var(--ui-color-border);border-radius:7px;overflow:hidden}
+        .utility-example-preview>*{max-width:100%}
+        .utility-example-preview .ui-input{min-width:0}
+        :root[data-ui-theme="dark"] .utility-learning-note,:root.ui-theme-dark .utility-learning-note,:root[data-ui-theme="dark"] .utility-example-card,:root.ui-theme-dark .utility-example-card{background:#202023;border-color:#3f3f46;color:#e4e4e7}
+        :root[data-ui-theme="dark"] .utility-example-preview,:root.ui-theme-dark .utility-example-preview{border-color:#52525b}
+        @media(max-width:640px){.utility-example-grid{grid-template-columns:1fr}.utility-example-card{padding:12px}}
+
         .utility-code-source[hidden] { display:none !important; }
         .utility-copy-row { display:flex; align-items:center; gap:10px; margin:12px 0 0; }
         .utility-copy-button { display:inline-flex; align-items:center; gap:7px; }
@@ -1916,172 +1930,190 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
 
         <!-- Utilities -->
         <section class="ui-example-section" id="utilities">
-            <h2 class="ui-example-section-title">Utility showcase</h2>
-            <p class="showcase-note">A visual reference for the utility classes included in PHP UI. Select a category to jump to a live example. Each preview shows how utilities are applied to real PHP UI components and where the resulting styles appear.</p>
-
-            <div class="utility-intro">
-                <div class="utility-intro-preview">
-                    <div class="ui-card ui-p-4 ui-shadow-sm">
-                        <div class="ui-flex ui-items-center ui-gap-3">
-                            <div class="ui-size-10 ui-rounded-lg ui-bg-zinc-100 ui-flex ui-items-center ui-justify-center ui-font-semibold ui-text-zinc-700">UI</div>
-                            <div class="ui-flex-1">
-                                <p class="ui-font-semibold ui-text-sm ui-m-0">Project dashboard</p>
-                                <p class="ui-text-xs ui-text-muted ui-mt-1 ui-mb-0">Utility classes shape this layout.</p>
-                            </div>
-                            <span class="ui-badge ui-badge-success">Live</span>
-                        </div>
-                        <div class="ui-border-t ui-mt-3 ui-pt-3 ui-grid ui-grid-cols-2 ui-gap-3">
-                            <div class="ui-bg-zinc-50 ui-rounded ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Members</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">24</p></div>
-                            <div class="ui-bg-zinc-50 ui-rounded ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Completion</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">86%</p></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="utility-intro-copy">
-                    <strong class="ui-text-zinc-900">Component + utility classes</strong><br>
-                    Start with a component such as <code>ui-card</code>, <code>ui-button</code> or <code>ui-input</code>. Add utilities to control spacing, layout, sizing, color, borders, typography and interaction states. The component's base design remains intact.
-                </div>
-            </div>
-
-            <nav class="utility-index" aria-label="Utility example categories">
-                <a href="#utility-layout">Layout &amp; spacing<small>Flex, grid, gaps, padding</small></a>
-                <a href="#utility-colors">Colors &amp; borders<small>Surfaces, zinc, separators</small></a>
-                <a href="#utility-type">Typography<small>Size, weight, line-height</small></a>
-                <a href="#utility-sizing">Sizing &amp; alignment<small>Width, height, positioning</small></a>
-                <a href="#utility-states">Interaction states<small>Focus, hover, disabled</small></a>
-                <a href="#utility-responsive">Responsive utilities<small>Breakpoints and grids</small></a>
-            </nav>
-
-            <h3 id="utility-layout">1. Layout and spacing</h3>
-            <div class="ui-card ui-p-4 ui-sm-p-6 ui-max-w-2xl">
-                <div class="ui-flex ui-flex-col ui-sm-flex-row ui-items-start ui-sm-items-center ui-justify-between ui-gap-3">
-                    <div class="ui-flex ui-items-center ui-gap-3">
-                        <div class="ui-size-10 ui-bg-zinc-100 ui-rounded-lg ui-flex ui-items-center ui-justify-center ui-font-semibold ui-text-zinc-700">P</div>
-                        <div>
-                            <h4 class="ui-font-semibold ui-m-0">Workspace settings</h4>
-                            <p class="ui-text-sm ui-text-muted ui-mt-1 ui-mb-0">Manage your team and projects.</p>
-                        </div>
-                    </div>
-                    <button class="ui-button ui-button-secondary ui-button-sm ui-shrink-0">Manage workspace</button>
-                </div>
-                <div class="ui-border-t ui-mt-4 ui-pt-4 ui-flex ui-items-center ui-justify-between ui-gap-2">
-                    <span class="ui-text-sm ui-text-muted">Last updated today</span>
-                    <span class="ui-badge ui-badge-success">Active</span>
-                </div>
-            </div>
-            <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-card ui-p-4 ui-sm-p-6 ui-max-w-2xl"&gt;
-  &lt;div class="ui-flex ui-flex-col ui-sm-flex-row
-              ui-items-start ui-sm-items-center
-              ui-justify-between ui-gap-3"&gt;
-    ...
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre></div>
-            <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
-            <p class="showcase-note">The card remains the same component. <code>ui-p-4</code> controls padding, <code>ui-sm-p-6</code> increases it on wider screens, and the responsive flex classes stack the content on smaller screens.</p>
-
-            <h3 id="utility-colors">2. Colors, borders and surfaces</h3>
-            <div class="ui-card ui-p-4 ui-max-w-2xl">
-                <div class="ui-flex ui-items-center ui-justify-between ui-gap-3 ui-pb-3 ui-border-b">
-                    <div>
-                        <p class="ui-text-sm ui-text-zinc-500 ui-m-0">Monthly usage</p>
-                        <p class="ui-text-2xl ui-font-semibold ui-text-zinc-900 ui-mt-1 ui-mb-0">8,420 <span class="ui-text-sm ui-font-regular ui-text-zinc-500">requests</span></p>
-                    </div>
-                    <span class="ui-badge ui-badge-success">+12.8%</span>
-                </div>
-                <div class="ui-flex ui-items-center ui-gap-2 ui-mt-3">
-                    <span class="ui-size-4 ui-rounded-full ui-bg-zinc-900"></span>
-                    <span class="ui-text-sm ui-text-zinc-700">Current period</span>
-                    <span class="ui-spacer"></span>
-                    <span class="ui-text-sm ui-text-zinc-500">68% of limit</span>
-                </div>
-                <div class="ui-h-2 ui-bg-zinc-100 ui-rounded-full ui-overflow-hidden ui-mt-2">
-                    <div class="ui-h-2 ui-bg-zinc-900 ui-rounded-full" style="width:68%"></div>
-                </div>
-            </div>
-            <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-card ui-p-4"&gt;
-  &lt;div class="ui-border-b ui-pb-3"&gt;...&lt;/div&gt;
-  &lt;span class="ui-text-zinc-500"&gt;Current period&lt;/span&gt;
-  &lt;div class="ui-bg-zinc-100 ui-rounded-full"&gt;...&lt;/div&gt;
-&lt;/div&gt;</code></pre></div>
-            <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
-            <p class="showcase-note">Use the zinc palette for neutral text and surfaces, and directional border utilities to create quiet separators.</p>
-
-            <h3 id="utility-type">3. Typography and hierarchy</h3>
-            <div class="ui-card ui-p-4 ui-max-w-2xl ui-stack ui-gap-3">
-                <div>
-                    <p class="ui-text-2xs ui-font-semibold ui-tracking-wide ui-text-zinc-500 ui-uppercase ui-m-0">Account overview</p>
-                    <h4 class="ui-text-2xl ui-leading-tight ui-tracking-tight ui-font-semibold ui-text-zinc-950 ui-mt-1 ui-mb-0">Good morning, Alex</h4>
-                    <p class="ui-text-sm ui-leading-relaxed ui-text-zinc-600 ui-mt-2 ui-mb-0">Here is what is happening with your workspace today.</p>
-                </div>
-                <div class="ui-flex ui-items-baseline ui-gap-2">
-                    <span class="ui-text-3xl ui-leading-none ui-font-semibold ui-text-zinc-900">24</span>
-                    <span class="ui-text-sm ui-text-zinc-500">projects in progress</span>
-                </div>
-            </div>
-            <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;p class="ui-text-2xs ui-font-semibold
-          ui-tracking-wide ui-text-zinc-500"&gt;...&lt;/p&gt;
-&lt;h4 class="ui-text-2xl ui-leading-tight
-           ui-tracking-tight ui-font-semibold"&gt;...&lt;/h4&gt;
-&lt;p class="ui-text-sm ui-leading-relaxed
-          ui-text-zinc-600"&gt;...&lt;/p&gt;</code></pre></div>
-            <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
-            <p class="showcase-note">Typography utilities let you tune hierarchy and readability while retaining the component's structure.</p>
-
-            <h3 id="utility-sizing">4. Component sizing and alignment</h3>
-            <div class="ui-card ui-p-4 ui-max-w-2xl">
-                <div class="ui-flex ui-items-center ui-gap-3">
-                    <div class="ui-size-10 ui-rounded-full ui-bg-zinc-100 ui-flex ui-items-center ui-justify-center ui-text-zinc-700 ui-font-semibold">JD</div>
-                    <div class="ui-flex-1">
-                        <p class="ui-font-semibold ui-text-sm ui-m-0">Jordan Davis</p>
-                        <p class="ui-text-xs ui-text-muted ui-mt-1 ui-mb-0">Administrator</p>
-                    </div>
-                    <span class="ui-badge ui-badge-neutral">Owner</span>
-                    <button class="ui-button ui-button-secondary ui-button-sm ui-w-8 ui-h-8 ui-flex ui-items-center ui-justify-center" aria-label="More options">···</button>
-                </div>
-            </div>
-            <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-flex ui-items-center ui-gap-3"&gt;
-  &lt;div class="ui-size-10 ui-rounded-full"&gt;JD&lt;/div&gt;
-  &lt;div class="ui-flex-1"&gt;...&lt;/div&gt;
-  &lt;span class="ui-badge"&gt;Owner&lt;/span&gt;
-  &lt;button class="ui-button ui-button-sm ui-w-8 ui-h-8"&gt;...&lt;/button&gt;
-&lt;/div&gt;</code></pre></div>
-            <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
-            <p class="showcase-note">Size utilities such as <code>ui-size-10</code>, <code>ui-w-8</code> and <code>ui-h-8</code> keep avatars and icon actions aligned with compact controls.</p>
-
-            <h3 id="utility-states">5. Focus, hover and disabled states</h3>
-            <div class="ui-card ui-p-4 ui-max-w-2xl ui-stack ui-gap-3">
-                <div class="ui-flex ui-flex-wrap ui-items-center ui-gap-2">
-                    <button class="ui-button ui-button-primary ui-transition ui-duration-150 ui-ease-out ui-focus-ring">Focus-visible button</button>
-                    <button class="ui-button ui-button-secondary ui-transition ui-duration-150 ui-ease-out ui-hover-bg-zinc-100">Hover me</button>
-                    <button class="ui-button ui-button-secondary ui-disabled-opacity-50" disabled>Disabled</button>
-                </div>
-                <label class="ui-label" for="utility-focus-demo">Focus ring input</label>
-                <input id="utility-focus-demo" class="ui-input ui-transition ui-duration-150 ui-focus-border-strong ui-focus-ring" placeholder="Click or tab into this field">
-            </div>
-            <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;button class="ui-button ui-button-primary
-               ui-transition ui-duration-150
-               ui-ease-out ui-focus-ring"&gt;...&lt;/button&gt;
-&lt;button class="ui-button ui-disabled-opacity-50"
-        disabled&gt;...&lt;/button&gt;
-&lt;input class="ui-input ui-focus-border-strong
-             ui-focus-ring"&gt;</code></pre></div>
-            <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
-            <p class="showcase-note">Tab to the first button or focus the input to see the focus treatment. Hover the second button. Disabled-state utilities preserve the component while changing its interaction feedback.</p>
-
-            <h3 id="utility-responsive">6. Responsive grid</h3>
-            <div class="ui-grid ui-grid-cols-1 ui-sm-grid-cols-4 ui-gap-3">
-                <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Users</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">1,284</p></div>
-                <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Projects</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">48</p></div>
-                <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Tasks</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">326</p></div>
-                <div class="ui-card ui-p-3"><p class="ui-text-xs ui-text-muted ui-m-0">Reports</p><p class="ui-text-xl ui-font-semibold ui-mt-1 ui-mb-0">12</p></div>
-            </div>
-            <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-grid ui-grid-cols-1
-            ui-sm-grid-cols-4 ui-gap-3"&gt;
-  &lt;div class="ui-card ui-p-3"&gt;...&lt;/div&gt;
-  ...
-&lt;/div&gt;</code></pre></div>
-            <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
-            <p class="showcase-note">Resize the page: the cards use one column on narrow screens and four columns from the small breakpoint upward.</p>
-        </section>
+<h2 class="ui-example-section-title">Utilities</h2>
+<p class="showcase-note">Explore utility classes one at a time. Each small preview demonstrates a single utility (or a closely related responsive pair), and every example has its own copyable HTML snippet. These are focused learning examples—not a combined dashboard layout.</p>
+<div class="utility-learning-note"><strong>How to use:</strong> Add the shown <code>ui-*</code> class to your own HTML element. Copy an example and change its text or content to fit your page.</div>
+<h3 class="utility-group-title">Layout</h3><div class="utility-example-grid"><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Display: flex</strong><code>ui-flex</code></div>
+    <div class="utility-example-preview"><div class="ui-flex ui-items-center ui-gap-2"><span class="ui-badge">One</span><span class="ui-badge">Two</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-flex ui-items-center ui-gap-2"&gt;&lt;span class="ui-badge"&gt;One&lt;/span&gt;&lt;span class="ui-badge"&gt;Two&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Flex direction</strong><code>ui-flex-col</code></div>
+    <div class="utility-example-preview"><div class="ui-flex ui-flex-col ui-gap-2"><span class="ui-badge">First</span><span class="ui-badge">Second</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-flex ui-flex-col ui-gap-2"&gt;&lt;span class="ui-badge"&gt;First&lt;/span&gt;&lt;span class="ui-badge"&gt;Second&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Align items</strong><code>ui-items-center</code></div>
+    <div class="utility-example-preview"><div class="ui-flex ui-items-center ui-gap-2 ui-bg-zinc-100 ui-p-2"><span class="ui-size-6 ui-bg-zinc-400 ui-rounded"></span><span>Centered</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-flex ui-items-center ui-gap-2 ui-bg-zinc-100 ui-p-2"&gt;&lt;span class="ui-size-6 ui-bg-zinc-400 ui-rounded"&gt;&lt;/span&gt;&lt;span&gt;Centered&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Justify content</strong><code>ui-justify-between</code></div>
+    <div class="utility-example-preview"><div class="ui-flex ui-items-center ui-justify-between ui-bg-zinc-100 ui-p-2"><span>Left</span><span>Right</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-flex ui-items-center ui-justify-between ui-bg-zinc-100 ui-p-2"&gt;&lt;span&gt;Left&lt;/span&gt;&lt;span&gt;Right&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Display: grid</strong><code>ui-grid</code></div>
+    <div class="utility-example-preview"><div class="ui-grid ui-grid-cols-2 ui-gap-2"><span class="ui-bg-zinc-100 ui-p-2 ui-rounded">A</span><span class="ui-bg-zinc-100 ui-p-2 ui-rounded">B</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-grid ui-grid-cols-2 ui-gap-2"&gt;&lt;span class="ui-bg-zinc-100 ui-p-2 ui-rounded"&gt;A&lt;/span&gt;&lt;span class="ui-bg-zinc-100 ui-p-2 ui-rounded"&gt;B&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Grid columns</strong><code>ui-grid-cols-3</code></div>
+    <div class="utility-example-preview"><div class="ui-grid ui-grid-cols-3 ui-gap-2"><span class="ui-bg-zinc-100 ui-p-2 ui-rounded">1</span><span class="ui-bg-zinc-100 ui-p-2 ui-rounded">2</span><span class="ui-bg-zinc-100 ui-p-2 ui-rounded">3</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-grid ui-grid-cols-3 ui-gap-2"&gt;&lt;span class="ui-bg-zinc-100 ui-p-2 ui-rounded"&gt;1&lt;/span&gt;&lt;span class="ui-bg-zinc-100 ui-p-2 ui-rounded"&gt;2&lt;/span&gt;&lt;span class="ui-bg-zinc-100 ui-p-2 ui-rounded"&gt;3&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Gap</strong><code>ui-gap-4</code></div>
+    <div class="utility-example-preview"><div class="ui-flex ui-items-center ui-gap-4"><span class="ui-badge">A</span><span class="ui-badge">B</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-flex ui-items-center ui-gap-4"&gt;&lt;span class="ui-badge"&gt;A&lt;/span&gt;&lt;span class="ui-badge"&gt;B&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article></div><h3 class="utility-group-title">Spacing</h3><div class="utility-example-grid"><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Padding</strong><code>ui-p-4</code></div>
+    <div class="utility-example-preview"><div class="ui-bg-zinc-100 ui-p-4 ui-rounded"><span class="ui-text-sm">Padded content</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-bg-zinc-100 ui-p-4 ui-rounded"&gt;&lt;span class="ui-text-sm"&gt;Padded content&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Horizontal padding</strong><code>ui-px-4</code></div>
+    <div class="utility-example-preview"><div class="ui-bg-zinc-100 ui-px-4 ui-py-1 ui-rounded"><span class="ui-text-sm">Space on left and right</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-bg-zinc-100 ui-px-4 ui-py-1 ui-rounded"&gt;&lt;span class="ui-text-sm"&gt;Space on left and right&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Margin top</strong><code>ui-mt-4</code></div>
+    <div class="utility-example-preview"><div class="ui-bg-zinc-100 ui-p-2 ui-rounded"><span>Top item</span><div class="ui-mt-4 ui-bg-zinc-200 ui-p-2 ui-rounded">Below with margin</div></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-bg-zinc-100 ui-p-2 ui-rounded"&gt;&lt;span&gt;Top item&lt;/span&gt;&lt;div class="ui-mt-4 ui-bg-zinc-200 ui-p-2 ui-rounded"&gt;Below with margin&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Center with auto margin</strong><code>ui-mx-auto</code></div>
+    <div class="utility-example-preview"><div class="ui-w-32 ui-mx-auto ui-bg-zinc-100 ui-p-2 ui-rounded ui-text-center ui-text-sm">Centered</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-w-32 ui-mx-auto ui-bg-zinc-100 ui-p-2 ui-rounded ui-text-center ui-text-sm"&gt;Centered&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article></div><h3 class="utility-group-title">Sizing</h3><div class="utility-example-grid"><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Width full</strong><code>ui-w-full</code></div>
+    <div class="utility-example-preview"><div class="ui-w-full ui-bg-zinc-100 ui-p-2 ui-rounded ui-text-sm">Full width</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-w-full ui-bg-zinc-100 ui-p-2 ui-rounded ui-text-sm"&gt;Full width&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Maximum width</strong><code>ui-max-w-xs</code></div>
+    <div class="utility-example-preview"><div class="ui-max-w-xs ui-bg-zinc-100 ui-p-2 ui-rounded ui-text-sm">Constrained width</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-max-w-xs ui-bg-zinc-100 ui-p-2 ui-rounded ui-text-sm"&gt;Constrained width&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Fixed size</strong><code>ui-size-10</code></div>
+    <div class="utility-example-preview"><div class="ui-size-10 ui-bg-zinc-200 ui-rounded-lg ui-flex ui-items-center ui-justify-center ui-font-semibold">10</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-size-10 ui-bg-zinc-200 ui-rounded-lg ui-flex ui-items-center ui-justify-center ui-font-semibold"&gt;10&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Height</strong><code>ui-h-10</code></div>
+    <div class="utility-example-preview"><div class="ui-h-10 ui-bg-zinc-100 ui-rounded ui-flex ui-items-center ui-px-3 ui-text-sm">40px height utility</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-h-10 ui-bg-zinc-100 ui-rounded ui-flex ui-items-center ui-px-3 ui-text-sm"&gt;40px height utility&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article></div><h3 class="utility-group-title">Typography</h3><div class="utility-example-grid"><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Text size</strong><code>ui-text-xl</code></div>
+    <div class="utility-example-preview"><p class="ui-text-xl ui-m-0">Larger text</p></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;p class="ui-text-xl ui-m-0"&gt;Larger text&lt;/p&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Font weight</strong><code>ui-font-semibold</code></div>
+    <div class="utility-example-preview"><p class="ui-font-semibold ui-m-0">Semibold text</p></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;p class="ui-font-semibold ui-m-0"&gt;Semibold text&lt;/p&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Text color</strong><code>ui-text-zinc-600</code></div>
+    <div class="utility-example-preview"><p class="ui-text-zinc-600 ui-m-0">Muted zinc text</p></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;p class="ui-text-zinc-600 ui-m-0"&gt;Muted zinc text&lt;/p&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Text alignment</strong><code>ui-text-center</code></div>
+    <div class="utility-example-preview"><p class="ui-text-center ui-m-0">Centered text</p></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;p class="ui-text-center ui-m-0"&gt;Centered text&lt;/p&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Uppercase</strong><code>ui-uppercase</code></div>
+    <div class="utility-example-preview"><p class="ui-uppercase ui-text-sm ui-font-semibold ui-m-0">Account status</p></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;p class="ui-uppercase ui-text-sm ui-font-semibold ui-m-0"&gt;Account status&lt;/p&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Truncate</strong><code>ui-truncate</code></div>
+    <div class="utility-example-preview"><p class="ui-truncate ui-max-w-xs ui-m-0">This long text is shortened when it reaches the available width.</p></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;p class="ui-truncate ui-max-w-xs ui-m-0"&gt;This long text is shortened when it reaches the available width.&lt;/p&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article></div><h3 class="utility-group-title">Colors and surfaces</h3><div class="utility-example-grid"><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Background color</strong><code>ui-bg-zinc-100</code></div>
+    <div class="utility-example-preview"><div class="ui-bg-zinc-100 ui-p-3 ui-rounded">Soft neutral background</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-bg-zinc-100 ui-p-3 ui-rounded"&gt;Soft neutral background&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Primary background</strong><code>ui-bg-primary</code></div>
+    <div class="utility-example-preview"><div class="ui-bg-primary ui-text-white ui-p-3 ui-rounded">Primary surface</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-bg-primary ui-text-white ui-p-3 ui-rounded"&gt;Primary surface&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Border</strong><code>ui-border</code></div>
+    <div class="utility-example-preview"><div class="ui-border ui-p-3 ui-rounded">Simple border</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-border ui-p-3 ui-rounded"&gt;Simple border&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Bottom border</strong><code>ui-border-b</code></div>
+    <div class="utility-example-preview"><div class="ui-border-b ui-pb-2">Content with separator</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-border-b ui-pb-2"&gt;Content with separator&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Rounded corners</strong><code>ui-rounded-lg</code></div>
+    <div class="utility-example-preview"><div class="ui-bg-zinc-200 ui-rounded-lg ui-p-3">Rounded surface</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-bg-zinc-200 ui-rounded-lg ui-p-3"&gt;Rounded surface&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Shadow</strong><code>ui-shadow-sm</code></div>
+    <div class="utility-example-preview"><div class="ui-shadow-sm ui-border ui-rounded-lg ui-p-3">Subtle shadow</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-shadow-sm ui-border ui-rounded-lg ui-p-3"&gt;Subtle shadow&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article></div><h3 class="utility-group-title">Interaction and accessibility</h3><div class="utility-example-grid"><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Pointer cursor</strong><code>ui-cursor-pointer</code></div>
+    <div class="utility-example-preview"><button class="ui-button ui-button-secondary ui-cursor-pointer">Point at me</button></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;button class="ui-button ui-button-secondary ui-cursor-pointer"&gt;Point at me&lt;/button&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Hover background</strong><code>ui-hover-bg-zinc-100</code></div>
+    <div class="utility-example-preview"><button class="ui-button ui-button-secondary ui-hover-bg-zinc-100">Hover to change background</button></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;button class="ui-button ui-button-secondary ui-hover-bg-zinc-100"&gt;Hover to change background&lt;/button&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Focus ring</strong><code>ui-focus-ring</code></div>
+    <div class="utility-example-preview"><button class="ui-button ui-button-secondary ui-focus-ring">Tab to focus</button></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;button class="ui-button ui-button-secondary ui-focus-ring"&gt;Tab to focus&lt;/button&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Disabled opacity</strong><code>ui-disabled-opacity-50</code></div>
+    <div class="utility-example-preview"><button class="ui-button ui-button-secondary ui-disabled-opacity-50" disabled>Disabled</button></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;button class="ui-button ui-button-secondary ui-disabled-opacity-50" disabled&gt;Disabled&lt;/button&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Opacity</strong><code>ui-opacity-50</code></div>
+    <div class="utility-example-preview"><span class="ui-badge ui-opacity-50">Half opacity</span></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;span class="ui-badge ui-opacity-50"&gt;Half opacity&lt;/span&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Screen-reader only</strong><code>ui-sr-only</code></div>
+    <div class="utility-example-preview"><label class="ui-sr-only" for="utility-sr-demo">Search</label><input id="utility-sr-demo" class="ui-input" placeholder="Accessible input"></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;label class="ui-sr-only" for="utility-sr-demo"&gt;Search&lt;/label&gt;&lt;input id="utility-sr-demo" class="ui-input" placeholder="Accessible input"&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article></div><h3 class="utility-group-title">Responsive utilities</h3><div class="utility-example-grid"><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Small breakpoint display</strong><code>ui-sm-flex</code></div>
+    <div class="utility-example-preview"><div class="ui-flex ui-sm-flex ui-flex-col ui-sm-flex-row ui-gap-2"><span class="ui-badge">Responsive</span><span class="ui-badge">Layout</span></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-flex ui-sm-flex ui-flex-col ui-sm-flex-row ui-gap-2"&gt;&lt;span class="ui-badge"&gt;Responsive&lt;/span&gt;&lt;span class="ui-badge"&gt;Layout&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Responsive grid columns</strong><code>ui-sm-grid-cols-2</code></div>
+    <div class="utility-example-preview"><div class="ui-grid ui-grid-cols-1 ui-sm-grid-cols-2 ui-gap-2"><div class="ui-bg-zinc-100 ui-p-2 ui-rounded">One</div><div class="ui-bg-zinc-100 ui-p-2 ui-rounded">Two</div></div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-grid ui-grid-cols-1 ui-sm-grid-cols-2 ui-gap-2"&gt;&lt;div class="ui-bg-zinc-100 ui-p-2 ui-rounded"&gt;One&lt;/div&gt;&lt;div class="ui-bg-zinc-100 ui-p-2 ui-rounded"&gt;Two&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article><article class="utility-example-card">
+    <div class="utility-example-heading"><strong>Responsive padding</strong><code>ui-sm-p-6</code></div>
+    <div class="utility-example-preview"><div class="ui-bg-zinc-100 ui-p-2 ui-sm-p-6 ui-rounded">Padding increases on wider screens</div></div>
+    <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;div class="ui-bg-zinc-100 ui-p-2 ui-sm-p-6 ui-rounded"&gt;Padding increases on wider screens&lt;/div&gt;</code></pre></div>
+    <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+  </article></div></section>
     </main>
 </div>
 
