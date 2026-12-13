@@ -2,9 +2,179 @@
 
 A clean, lightweight, HTML-first UI library for PHP applications.
 
-PHP UI provides reusable UI components using standard HTML, CSS, and vanilla JavaScript.
+PHP UI gives your application ready-made styles and interactive behaviors for common interface elements such as buttons, forms, cards, alerts, modals, dropdowns, and toasts.
+
+**You do not need to learn a new PHP API.** You write normal HTML, add PHP UI classes or data attributes, and PHP UI handles the presentation.
 
 See the [Changelog](CHANGELOG.md) for a record of changes in every version, and browse the [GitHub Releases](https://github.com/MuradCade/php-ui/releases) to explore published versions and their release notes.
+
+## Start here
+
+New to PHP UI? Follow these steps in order. You can get your first component on the page in a few minutes.
+
+### 1. Check the requirements
+
+- PHP 8.1 or newer
+- [Composer](https://getcomposer.org/) installed
+- A PHP project (plain PHP or a supported framework)
+
+You do not need Laravel, Livewire, Tailwind CSS, Flux UI, Node.js, or a JavaScript framework to use the core package.
+
+### 2. Install the package
+
+Open a terminal in your PHP project's main directory and run:
+
+```bash
+composer require muradcade/php-ui
+```
+
+Composer downloads PHP UI into your project's `vendor` directory.
+
+### 3. Add the PHP UI files to your page
+
+Add the stylesheet link inside your page's `<head>`. Add the JavaScript file near the end of your page, before `</body>`.
+
+```html
+<link rel="stylesheet" href="vendor/muradcade/php-ui/assets/css/ui.css">
+<script type="module" src="vendor/muradcade/php-ui/assets/js/ui.js"></script>
+```
+
+- **CSS is required** to display PHP UI's design.
+- **JavaScript is optional** for components that only need styling.
+- Include `ui.js` if you use interactive components such as modals, dropdowns, tabs, navbar, sidebar, toasts, or the theme controller.
+- Include each file only once in your shared page layout.
+
+### 4. Create your first component
+
+Try this button in any HTML or PHP page:
+
+```html
+<button type="button" class="ui-button ui-button-primary">
+    Create exam
+</button>
+```
+
+That's it. The `class` attribute tells PHP UI which styles to apply. The button remains a normal HTML button, so your existing forms, links, and application logic continue to work as usual.
+
+### 5. Try a few more components
+
+You can combine PHP UI classes with normal HTML:
+
+```html
+<div class="ui-card">
+    <div class="ui-card-header">
+        <h2 class="ui-card-title">Exam details</h2>
+        <p class="ui-card-description">Manage your upcoming exam.</p>
+    </div>
+
+    <div class="ui-card-body">
+        <label class="ui-label" for="exam-name">Exam name</label>
+        <input
+            id="exam-name"
+            type="text"
+            class="ui-input"
+            placeholder="Enter exam name"
+        >
+
+        <button type="button" class="ui-button ui-button-primary">
+            Save exam
+        </button>
+    </div>
+</div>
+```
+
+### 6. Open the live showcase
+
+Visit the [PHP UI showcase](https://muradcade.github.io/php-ui/) to preview components, switch between light and dark themes, and explore the utility classes.
+
+## Choose your PHP setup
+
+<details>
+<summary><strong>Plain PHP</strong></summary>
+
+Use the Composer installation and asset paths shown above. For example, save your page as `index.php` in your project root and reference the files from the `vendor` directory.
+
+Start PHP's local development server from that project directory:
+
+```bash
+php -S localhost:8000
+```
+
+Then open `http://localhost:8000` in your browser.
+
+</details>
+
+<details>
+<summary><strong>Laravel and Livewire</strong></summary>
+
+Install the package and publish its public assets:
+
+```bash
+composer require muradcade/php-ui
+php artisan vendor:publish --tag=php-ui-assets
+```
+
+Add these lines once to your main Blade layout, for example `resources/views/layouts/app.blade.php`:
+
+```blade
+<link rel="stylesheet" href="{{ asset('vendor/php-ui/css/ui.css') }}">
+<script type="module" src="{{ asset('vendor/php-ui/js/ui.js') }}"></script>
+```
+
+Then use the same HTML classes in Blade or Livewire views:
+
+```blade
+<div class="ui-card">
+    <h2 class="ui-card-title">Create exam</h2>
+
+    <input
+        type="text"
+        wire:model="title"
+        class="ui-input"
+        placeholder="Exam title"
+    >
+
+    <button
+        type="button"
+        class="ui-button ui-button-primary"
+        wire:click="save"
+    >
+        Save exam
+    </button>
+</div>
+```
+
+PHP UI handles the appearance. Laravel and Livewire continue to handle routing, validation, database operations, and server-side behavior. PHP UI does not add custom Blade tags such as `<x-php-ui::button>`.
+
+See the complete [Laravel and Livewire guide](docs/laravel.md) for more details.
+
+</details>
+
+## A few important concepts
+
+| If you see... | It means... |
+| --- | --- |
+| `ui-button`, `ui-card`, `ui-input` | CSS classes that style ordinary HTML elements. |
+| `data-ui-...` | An HTML attribute used to connect an element to an interactive PHP UI behavior. |
+| `ui.js` | The JavaScript entry file that enables PHP UI's interactive components. |
+| `ui.css` | The main stylesheet that loads the component styles. |
+
+**PHP UI does not replace your application logic.** For example, a styled submit button does not save data by itself. Your PHP code, Laravel controller, or Livewire component still handles the form submission.
+
+## If something does not work
+
+- **The component looks unstyled:** check that the `ui.css` URL is correct and that the browser can load it.
+- **A modal, dropdown, tab, toast, or navigation toggle does nothing:** check that `ui.js` is included and that the browser console has no JavaScript errors.
+- **Laravel cannot find the asset files:** run `php artisan vendor:publish --tag=php-ui-assets` and check the `public/vendor/php-ui` directory.
+- **You updated the Composer package but still see old styles:** republish Laravel assets with `php artisan vendor:publish --tag=php-ui-assets --force`, or clear your browser cache for a plain PHP project.
+
+## What to read next
+
+- [Interactive component showcase](https://muradcade.github.io/php-ui/) — preview the components.
+- [Laravel and Livewire guide](docs/laravel.md) — framework-specific installation and examples.
+- [Component examples](examples/index.php) — see the components together in one page.
+- [Changelog](CHANGELOG.md) — review changes in each version.
+- [GitHub Releases](https://github.com/MuradCade/php-ui/releases) — see published versions and release notes.
 
 ## Features
 
@@ -18,54 +188,6 @@ See the [Changelog](CHANGELOG.md) for a record of changes in every version, and 
 * CSS design tokens
 * No JavaScript framework required
 * Works in Laravel Blade and Livewire using ordinary HTML
-
-## Installation
-
-Install PHP UI using Composer:
-
-```bash
-composer require muradcade/php-ui
-```
-
-Include the main stylesheet:
-
-```html
-<link rel="stylesheet" href="vendor/muradcade/php-ui/assets/css/ui.css">
-```
-
-Include the main JavaScript file:
-
-```html
-<script type="module" src="vendor/muradcade/php-ui/assets/js/ui.js"></script>
-```
-
-The `ui.css` file loads all PHP UI component styles.
-
-The `ui.js` file loads all PHP UI JavaScript components.
-
-You only need to include these two files.
-
-## Usage
-
-PHP UI uses simple HTML classes, so you can use it with vanilla PHP or any PHP framework.
-
-Example:
-
-```html
-<button class="ui-button ui-button-primary">
-    Create Exam
-</button>
-```
-
-The library does not require a PHP rendering API.
-
-You write normal HTML and apply PHP UI classes.
-
-Explore the [interactive component showcase](https://muradcade.github.io/php-ui/) to preview the design system and try the components.
-
-In Laravel and Livewire projects, use the same HTML markup and `ui-*` classes. PHP UI does not provide Blade component tags or framework-specific rendering wrappers. See [Laravel and Livewire usage](docs/laravel.md).
-
----
 
 # Themes
 
@@ -1685,6 +1807,7 @@ import "./navbar.js";
 import "./sidebar.js";
 import "./tabs.js";
 import "./toast.js";
+import "./theme.js";
 ```
 
 Applications only need to include:
@@ -1697,23 +1820,15 @@ This provides a single JavaScript entry point for the entire library.
 
 ---
 
-# Framework Support
+# Using PHP UI with other frameworks
 
-PHP UI is framework independent.
+PHP UI is framework independent because its components are ordinary HTML, CSS, and JavaScript.
 
-It can be used with:
+- **Laravel and Livewire:** use the included asset-publishing service provider. Follow the [Laravel and Livewire guide](docs/laravel.md).
+- **Plain PHP:** load the files directly from Composer's `vendor` directory, as shown in [Start here](#start-here).
+- **Symfony, CodeIgniter, Slim, and other PHP applications:** include the same CSS and JavaScript files using the public-asset or static-file approach supported by your application.
 
-* Vanilla PHP
-* Laravel
-* Symfony
-* CodeIgniter
-* Slim
-* Custom PHP applications
-* Other PHP frameworks
-
-The core library does not depend on a specific PHP framework.
-
-Laravel integration is planned as a separate package.
+PHP UI provides the visual layer. Your framework remains responsible for routing, requests, validation, authentication, and database operations.
 
 ---
 
