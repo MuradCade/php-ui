@@ -1066,3 +1066,13 @@ html, body { font-family: var(--ui-font-family); }
 :is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-danger { border-left-color: #f87171; }
 :is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-warning { border-left-color: #fbbf24; }
 :is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-info { border-left-color: #7dd3fc; }
+
+
+/* Toast intent icons keep their meaning in dark mode without bright surfaces. */
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-success .ui-toast-icon { color:#86efac; background:#142f22; }
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-danger .ui-toast-icon { color:#fca5a5; background:#3b1b1b; }
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-warning .ui-toast-icon { color:#fcd34d; background:#35270f; }
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-info .ui-toast-icon { color:#7dd3fc; background:#102b3a; }
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast { border-color:#3f3f46; background:#202023; box-shadow:0 12px 32px rgb(0 0 0 / .35); }
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-title { color:#fafafa; }
+:is([data-ui-theme="dark"], .ui-theme-dark) .ui-toast-message { color:#a1a1aa; }
