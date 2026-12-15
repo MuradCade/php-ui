@@ -804,6 +804,17 @@
             }
         }
 
+        .toast-demo-actions { margin-top: 12px; }
+        .toast-demo-button { border: 1px solid var(--ui-color-border); background: var(--ui-color-background); color: var(--ui-color-text); }
+        .toast-demo-button--danger { border-color: #fca5a5; color: #b91c1c; }
+        .toast-demo-button--warning { border-color: #fcd34d; color: #92400e; }
+        .toast-demo-button--info { border-color: #93c5fd; color: #1d4ed8; }
+        :root[data-ui-theme="dark"] .toast-demo-button--danger,
+        :root.ui-theme-dark .toast-demo-button--danger { border-color: #7f1d1d; color: #fca5a5; }
+        :root[data-ui-theme="dark"] .toast-demo-button--warning,
+        :root.ui-theme-dark .toast-demo-button--warning { border-color: #78350f; color: #fcd34d; }
+        :root[data-ui-theme="dark"] .toast-demo-button--info,
+        :root.ui-theme-dark .toast-demo-button--info { border-color: #1e40af; color: #93c5fd; }
     </style>
 </head>
 
@@ -1618,13 +1629,22 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
         <!-- Toast -->
         <section class="ui-example-section">
             <h2 class="ui-example-section-title" id="feedback">Toast</h2>
+            <p class="ui-example-description">Choose a notification type to see its matching visual style and title.</p>
 
-            <button
-                type="button"
-                class="ui-button ui-button-primary"
-                onclick="uiToast('Your changes have been saved.', 'success', 'Success')">
-                Show Toast
-            </button>
+            <div class="ui-example-row toast-demo-actions">
+                <button type="button" class="ui-button ui-button-primary" onclick="uiToast('Your changes have been saved successfully.', 'success', 'Success')">
+                    Success
+                </button>
+                <button type="button" class="ui-button toast-demo-button toast-demo-button--danger" onclick="uiToast('Something went wrong. Please try again.', 'danger', 'Error')">
+                    Error
+                </button>
+                <button type="button" class="ui-button toast-demo-button toast-demo-button--warning" onclick="uiToast('Please review the information before continuing.', 'warning', 'Warning')">
+                    Warning
+                </button>
+                <button type="button" class="ui-button toast-demo-button toast-demo-button--info" onclick="uiToast('Your profile information has been updated.', 'info', 'Information')">
+                    Info
+                </button>
+            </div>
         </section>
 
 
