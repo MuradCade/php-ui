@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Improved
+- Added clearly labeled Success, Error, Warning, and Info toast examples to the showcase so each notification type is identifiable before interaction.
+
 ### Fixed
 - Prevented long utility names, descriptions, previews, and code examples from overflowing or breaking the Utilities showcase layout across desktop and mobile widths.
 
