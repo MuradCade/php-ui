@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261215-flux-toast-1">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261215-flux-toast-showcase-2">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -804,7 +804,7 @@
             }
         }
 
-        .toast-demo-actions { margin-top: 12px; }
+        .toast-demo-actions { margin-top: 16px; }
         .toast-demo-button { border: 1px solid var(--ui-color-border); background: var(--ui-color-background); color: var(--ui-color-text); }
         .toast-demo-button--danger { border-color: #fca5a5; color: #b91c1c; }
         .toast-demo-button--warning { border-color: #fcd34d; color: #92400e; }
@@ -815,6 +815,26 @@
         :root.ui-theme-dark .toast-demo-button--warning { border-color: #78350f; color: #fcd34d; }
         :root[data-ui-theme="dark"] .toast-demo-button--info,
         :root.ui-theme-dark .toast-demo-button--info { border-color: #1e40af; color: #93c5fd; }
+        .toast-showcase-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
+        .toast-showcase-card { min-width:0; display:flex; align-items:flex-start; gap:12px; padding:14px; border:1px solid var(--ui-color-border); border-radius:10px; background:var(--ui-color-background); box-shadow:0 1px 2px rgb(0 0 0 / .04); }
+        .toast-showcase-icon { display:grid; place-items:center; flex:0 0 30px; width:30px; height:30px; border-radius:999px; }
+        .toast-showcase-icon svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+        .toast-showcase-card .ui-toast-content { flex:1; min-width:0; }
+        .toast-showcase-card .ui-toast-title { margin:0 0 3px; font-size:.8125rem; font-weight:650; line-height:1.4; color:var(--ui-color-text); }
+        .toast-showcase-card .ui-toast-message { margin:0; font-size:.8125rem; line-height:1.5; color:var(--ui-color-text-muted); }
+        .toast-showcase-close { flex:0 0 auto; margin:-4px -5px 0 0; color:var(--ui-color-text-muted); font-size:1.15rem; line-height:1; }
+        .toast-showcase-success .toast-showcase-icon { color:#15803d; background:#f0fdf4; }
+        .toast-showcase-danger .toast-showcase-icon { color:#b91c1c; background:#fef2f2; }
+        .toast-showcase-warning .toast-showcase-icon { color:#a16207; background:#fffbeb; }
+        .toast-showcase-info .toast-showcase-icon { color:#0369a1; background:#f0f9ff; }
+        :root[data-ui-theme="dark"] .toast-showcase-card,:root.ui-theme-dark .toast-showcase-card { background:#202023; border-color:#3f3f46; box-shadow:none; }
+        :root[data-ui-theme="dark"] .toast-showcase-card .ui-toast-title,:root.ui-theme-dark .toast-showcase-card .ui-toast-title { color:#fafafa; }
+        :root[data-ui-theme="dark"] .toast-showcase-card .ui-toast-message,:root.ui-theme-dark .toast-showcase-card .ui-toast-message { color:#a1a1aa; }
+        :root[data-ui-theme="dark"] .toast-showcase-success .toast-showcase-icon,:root.ui-theme-dark .toast-showcase-success .toast-showcase-icon { color:#86efac; background:#142f22; }
+        :root[data-ui-theme="dark"] .toast-showcase-danger .toast-showcase-icon,:root.ui-theme-dark .toast-showcase-danger .toast-showcase-icon { color:#fca5a5; background:#3b1b1b; }
+        :root[data-ui-theme="dark"] .toast-showcase-warning .toast-showcase-icon,:root.ui-theme-dark .toast-showcase-warning .toast-showcase-icon { color:#fcd34d; background:#35270f; }
+        :root[data-ui-theme="dark"] .toast-showcase-info .toast-showcase-icon,:root.ui-theme-dark .toast-showcase-info .toast-showcase-icon { color:#7dd3fc; background:#102b3a; }
+        @media(max-width:640px) { .toast-showcase-grid { grid-template-columns:1fr; } }
     </style>
 </head>
 
@@ -1629,7 +1649,30 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
         <!-- Toast -->
         <section class="ui-example-section">
             <h2 class="ui-example-section-title" id="feedback">Toast</h2>
-            <p class="ui-example-description">Choose a notification type to see its matching visual style and title.</p>
+            <p class="ui-example-description">Preview each notification style, then trigger a live toast to see it appear on screen.</p>
+
+            <div class="toast-showcase-grid" aria-label="Toast notification style previews">
+                <article class="toast-showcase-card toast-showcase-success">
+                    <span class="toast-showcase-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25"></circle><path d="m6.5 10.2 2.3 2.3 4.8-5"></path></svg></span>
+                    <div class="ui-toast-content"><p class="ui-toast-title">Success</p><p class="ui-toast-message">Your changes have been saved successfully.</p></div>
+                    <span class="toast-showcase-close" aria-hidden="true">×</span>
+                </article>
+                <article class="toast-showcase-card toast-showcase-danger">
+                    <span class="toast-showcase-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25"></circle><path d="m7.2 7.2 5.6 5.6m0-5.6-5.6 5.6"></path></svg></span>
+                    <div class="ui-toast-content"><p class="ui-toast-title">Error</p><p class="ui-toast-message">Something went wrong. Please try again.</p></div>
+                    <span class="toast-showcase-close" aria-hidden="true">×</span>
+                </article>
+                <article class="toast-showcase-card toast-showcase-warning">
+                    <span class="toast-showcase-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M8.55 3.15a1.67 1.67 0 0 1 2.9 0l6.4 11.1A1.67 1.67 0 0 1 16.4 16.75H3.6a1.67 1.67 0 0 1-1.45-2.5l6.4-11.1Z"></path><path d="M10 7v4m0 2.5v.01"></path></svg></span>
+                    <div class="ui-toast-content"><p class="ui-toast-title">Warning</p><p class="ui-toast-message">Please review the information before continuing.</p></div>
+                    <span class="toast-showcase-close" aria-hidden="true">×</span>
+                </article>
+                <article class="toast-showcase-card toast-showcase-info">
+                    <span class="toast-showcase-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v4m0-7v.01"></path></svg></span>
+                    <div class="ui-toast-content"><p class="ui-toast-title">Information</p><p class="ui-toast-message">Your profile information has been updated.</p></div>
+                    <span class="toast-showcase-close" aria-hidden="true">×</span>
+                </article>
+            </div>
 
             <div class="ui-example-row toast-demo-actions">
                 <button type="button" class="ui-button ui-button-primary" onclick="uiToast('Your changes have been saved successfully.', 'success', 'Success')">
