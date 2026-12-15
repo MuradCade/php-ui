@@ -7,7 +7,7 @@
 
     <title>PHP UI — Component Examples</title>
 
-    <link rel="stylesheet" href="assets/css/ui.css?v=20261215-flux-toast-1">
+    <link rel="stylesheet" href="assets/css/ui.css?v=20261215-toast-preview-live-1">
 
     <style>
         .ui-example { max-width: 1120px; margin: 0 auto; padding: 24px; }
@@ -804,6 +804,7 @@
             }
         }
 
+        .toast-static-previews { display:grid; gap:.5rem; width:min(100%,24rem); margin-top:1rem; }
         .toast-demo-actions { margin-top: 12px; }
         .toast-demo-button { border: 1px solid var(--ui-color-border); background: var(--ui-color-background); color: var(--ui-color-text); }
         .toast-demo-button--danger { border-color: #fca5a5; color: #b91c1c; }
@@ -1629,7 +1630,30 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
         <!-- Toast -->
         <section class="ui-example-section">
             <h2 class="ui-example-section-title" id="feedback">Toast</h2>
-            <p class="ui-example-description">Choose a notification type to see its matching visual style and title.</p>
+            <p class="ui-example-description">These previews use the same toast classes and styling as the notifications triggered by the buttons.</p>
+
+            <div class="toast-static-previews" aria-label="Toast notification previews">
+                <div class="ui-toast ui-toast-success" role="status">
+                    <span class="ui-toast-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><circle cx="10" cy="10" r="8.25"></circle><path d="m6.5 10.2 2.3 2.3 4.8-5"></path></svg></span>
+                    <div class="ui-toast-content"><p class="ui-toast-title">Success</p><p class="ui-toast-message">Your changes have been saved successfully.</p></div>
+                    <button class="ui-toast-close" type="button" aria-hidden="true" tabindex="-1">×</button>
+                </div>
+                <div class="ui-toast ui-toast-danger" role="alert">
+                    <span class="ui-toast-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><circle cx="10" cy="10" r="8.25"></circle><path d="m7.2 7.2 5.6 5.6m0-5.6-5.6 5.6"></path></svg></span>
+                    <div class="ui-toast-content"><p class="ui-toast-title">Error</p><p class="ui-toast-message">Something went wrong. Please try again.</p></div>
+                    <button class="ui-toast-close" type="button" aria-hidden="true" tabindex="-1">×</button>
+                </div>
+                <div class="ui-toast ui-toast-warning" role="status">
+                    <span class="ui-toast-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M8.55 3.15a1.67 1.67 0 0 1 2.9 0l6.4 11.1A1.67 1.67 0 0 1 16.4 16.75H3.6a1.67 1.67 0 0 1-1.45-2.5l6.4-11.1Z"></path><path d="M10 7v4m0 2.5v.01"></path></svg></span>
+                    <div class="ui-toast-content"><p class="ui-toast-title">Warning</p><p class="ui-toast-message">Please review the information before continuing.</p></div>
+                    <button class="ui-toast-close" type="button" aria-hidden="true" tabindex="-1">×</button>
+                </div>
+                <div class="ui-toast ui-toast-info" role="status">
+                    <span class="ui-toast-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" focusable="false"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v4m0-7v.01"></path></svg></span>
+                    <div class="ui-toast-content"><p class="ui-toast-title">Information</p><p class="ui-toast-message">Your profile information has been updated.</p></div>
+                    <button class="ui-toast-close" type="button" aria-hidden="true" tabindex="-1">×</button>
+                </div>
+            </div>
 
             <div class="ui-example-row toast-demo-actions">
                 <button type="button" class="ui-button ui-button-primary" onclick="uiToast('Your changes have been saved successfully.', 'success', 'Success')">
