@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 ### Improved
+- Refined toast notifications with accessible semantic icons, restrained type-specific colors, cleaner spacing, and consistent light/dark mode styling.
+
+### Improved
 - Added clearly labeled Success, Error, Warning, and Info toast examples to the showcase so each notification type is identifiable before interaction.
 
 ### Fixed
