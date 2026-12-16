@@ -718,36 +718,86 @@ The action area is optional. For a title and subtitle without actions, omit `ui-
 
 ---
 
+
 ## Toast
+
+PHP UI provides toast notifications with distinct visual indicators for each notification type. Every toast includes a matching icon and color treatment, a message, and a close control.
+
+### Basic usage
+
+Call `uiToast(message, type, title, options)`:
 
 ```html
 <button
     type="button"
     class="ui-button ui-button-primary"
-    onclick="uiToast(
-        'Your changes have been saved.',
-        'success',
-        'Success'
-    )"
+    onclick="uiToast('Your changes have been saved.', 'success', 'Success')"
 >
     Show Toast
 </button>
 ```
 
-The JavaScript is already loaded through `ui.js`.
+### Notification types
+
+Use one of the four supported types:
+
+| Type | Purpose |
+| --- | --- |
+| `success` | Confirms that an action completed successfully. |
+| `danger` | Error or failure notification. |
+| `warning` | Highlights something that needs attention. |
+| `info` | Displays general information. |
+
+Examples:
+
+```javascript
+uiToast('Your changes have been saved.', 'success', 'Success');
+uiToast('The request could not be completed.', 'danger', 'Error');
+uiToast('Please review the information entered.', 'warning', 'Warning');
+uiToast('A new update is available.', 'info', 'Information');
+```
+
+### Configure the duration
+
+To change how long a toast remains visible, pass an options object as the fourth argument. The default duration is 4000 milliseconds (4 seconds).
+
+```javascript
+// Keep the toast visible for 6 seconds.
+uiToast('Your profile has been updated.', 'success', 'Saved', {
+    duration: 6000
+});
+
+// Set duration to 0 to keep it visible until the user closes it.
+uiToast('Please review this notice.', 'warning', 'Important', {
+    duration: 0
+});
+```
+
+The close button remains available regardless of the duration.
+
+### Load the JavaScript
+
+The toast component is included in the main `ui.js` entry point. Load it once on pages that use toast notifications:
 
 ```html
 <script type="module" src="vendor/muradcade/php-ui/assets/js/ui.js"></script>
 ```
 
-Available types:
+### Trigger a toast with a custom event
 
-```text
-success
-danger
-warning
-info
+You can also dispatch the `php-ui:toast` event. The event detail accepts the same message, type, title, and duration options:
+
+```javascript
+document.dispatchEvent(new CustomEvent('php-ui:toast', {
+    detail: {
+        message: 'Your changes have been saved.',
+        type: 'success',
+        title: 'Success',
+        duration: 5000
+    }
+}));
 ```
+
 
 ---
 
