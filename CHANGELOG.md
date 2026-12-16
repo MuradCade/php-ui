@@ -4,39 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ## [1.3.1] - 2026-12-16
 
-### Improved
-- Refined toast notifications with accessible semantic icons, restrained type-specific colors, cleaner spacing, and consistent light/dark mode styling.
-
-### Improved
-- Added clearly labeled Success, Error, Warning, and Info toast examples to the showcase so each notification type is identifiable before interaction.
-
-### Fixed
-- Prevented long utility names, descriptions, previews, and code examples from overflowing or breaking the Utilities showcase layout across desktop and mobile widths.
-
-### Improved
-- Expanded the Utilities showcase to cover every utility class with a plain-HTML preview, a practical explanation, searchable categories, and an individual copyable HTML example.
-
-### Improved
-- Reworked the utility showcase into focused, individual examples with a live preview and a separate copyable HTML snippet for each example.
-
-### Improved
-- Rebuilt the GitHub Pages showcase as a searchable, categorized component documentation experience with a responsive sidebar, live previews, HTML code panels, and copy controls.
-
 ### Added
-- GitHub Actions checks for Composer metadata, PHP syntax across supported PHP versions, and JavaScript syntax.
-- Additional Blade wrappers for forms, navigation, data display, loading, progress, and feedback components.
-- Optional Laravel service provider with Composer package auto-discovery.
-- Namespaced anonymous Blade components for common UI elements.
-- Layout, spacing, typography, sizing, and screen-reader utility classes.
-- Laravel and Livewire integration guide.
+- Added semantic icons and intent-specific visual treatments for Success, Error, Warning, and Info toast notifications.
+- Added GitHub Actions checks for Composer metadata, PHP syntax, and JavaScript syntax.
+- Added additional Blade wrappers and an optional Laravel service provider with Composer auto-discovery.
+- Added layout, spacing, typography, sizing, and screen-reader utility classes.
 
 ### Improved
-- Toast notifications now use readable foreground, close-control, and intent-accent colors in dark mode.
-- Toast notifications insert user-provided content with `textContent` instead of `innerHTML`.
-- Toasts support configurable duration, an accessible live region, and a `php-ui:toast` custom event.
-- Dropdowns support keyboard navigation, Escape-to-close, and focus restoration.
-- Tabs support arrow-key, Home, and End navigation with roving tab focus.
-- Modal interactions emit `php-ui:modal-open` and `php-ui:modal-close` events.
+- Refined toast layout, typography, borders, shadows, close controls, responsive sizing, and light/dark theme styling without changing the existing toast API.
+- Improved toast accessibility with a live region, configurable duration, safe text rendering, and a custom event.
+- Improved keyboard accessibility for dropdowns and tabs, including Escape, arrow-key, Home, and End navigation.
+- Added modal lifecycle events for opening and closing.
+- Rebuilt the showcase as searchable, categorized component documentation with responsive navigation, live previews, and copyable HTML examples.
+- Expanded the Utilities showcase with practical previews, explanations, search, and individual copyable examples.
+- Improved showcase layout on desktop and mobile to prevent long content from overflowing.
+
+### Documentation
+- Expanded Laravel and Livewire integration guidance and updated package usage examples.
+
+### Compatibility
+- Preserves PHP UI's HTML-first, framework-independent architecture.
+- No Tailwind CSS or Flux UI dependency.
+- No intentional breaking API changes.
 
 ## [1.3.0] - 2026-12-12
 
