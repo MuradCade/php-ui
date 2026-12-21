@@ -1919,124 +1919,80 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
         <!-- Images and avatars -->
         <section class="ui-example-section">
             <h2 class="ui-example-section-title" id="images">Images &amp; Avatars</h2>
-            <p class="showcase-note">PHP UI styles regular HTML elements. Images are for content such as articles, products, and banners; avatars represent people or teams. These styles do not upload, store, or retrieve files, and they do not require JavaScript.</p>
+            <p class="showcase-note">Responsive image and avatar styles for common interface layouts. Use images for content and avatars for people or teams.</p>
 
-            <h3 class="ui-example-subtitle">1. Content images</h3>
-            <p class="showcase-note">Add <code>ui-image</code> to a normal <code>&lt;img&gt;</code>. It keeps the image responsive so it does not grow wider than its container. The aspect-ratio classes define the shape of the image area; rounded classes control its corners.</p>
-            <div class="ui-example-row" style="align-items:flex-start;flex-wrap:wrap;gap:18px">
-                <figure style="width:220px;max-width:100%;margin:0">
-                    <img class="ui-image ui-image-video ui-image-cover ui-image-rounded-lg" src="assets/images/showcase-landscape.svg" alt="Illustrated landscape example">
-                    <figcaption class="showcase-note" style="margin-top:8px"><strong>16:9 landscape</strong><br><code>ui-image-video</code> sets the ratio; <code>ui-image-cover</code> fills the frame and crops overflow.</figcaption>
-                </figure>
-                <figure style="width:150px;max-width:100%;margin:0">
-                    <img class="ui-image ui-image-square ui-image-cover ui-image-rounded" src="assets/images/showcase-square.svg" alt="Illustrated square image example">
-                    <figcaption class="showcase-note" style="margin-top:8px"><strong>1:1 square</strong><br><code>ui-image-square</code> is useful for product thumbnails and tiles.</figcaption>
-                </figure>
-                <figure style="width:120px;max-width:100%;margin:0">
-                    <img class="ui-image ui-image-portrait ui-image-cover ui-image-rounded-xl" src="assets/images/showcase-portrait.svg" alt="Illustrated portrait image example">
-                    <figcaption class="showcase-note" style="margin-top:8px"><strong>3:4 portrait</strong><br><code>ui-image-portrait</code> suits portrait cards and profile content.</figcaption>
-                </figure>
-            </div>
-
-            <div class="ui-example-box" style="margin-top:16px">
-                <strong>Cover or contain?</strong>
-                <p class="showcase-note" style="margin-top:8px"><code>ui-image-cover</code> fills the available frame. It may crop the edges, but avoids empty space. <code>ui-image-contain</code> shows the complete image; it may leave empty space inside the frame. Both need a constrained width and height to create a fixed frame.</p>
-                <div class="ui-example-row" style="align-items:flex-start;gap:18px">
-                    <div style="width:180px;max-width:100%">
-                        <div style="height:110px;background:var(--ui-color-background-muted);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md);overflow:hidden">
-                            <img class="ui-image ui-image-cover" src="assets/images/showcase-landscape.svg" alt="Landscape shown using cover fitting">
-                        </div>
-                        <p class="showcase-note" style="margin:6px 0 0"><strong>Cover</strong> — fills the frame.</p>
-                    </div>
-                    <div style="width:180px;max-width:100%">
-                        <div style="height:110px;background:var(--ui-color-background-muted);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md);overflow:hidden">
-                            <img class="ui-image ui-image-contain" src="assets/images/showcase-landscape.svg" alt="Landscape shown using contain fitting">
-                        </div>
-                        <p class="showcase-note" style="margin:6px 0 0"><strong>Contain</strong> — keeps the whole image visible.</p>
-                    </div>
+            <div class="ui-example-row" style="align-items:flex-start;gap:16px">
+                <div style="width:220px;max-width:100%">
+                    <img class="ui-image ui-image-video ui-image-cover ui-image-rounded-lg" src="assets/images/showcase-landscape.svg" alt="Landscape image example">
+                    <p class="showcase-note" style="margin-top:8px">Landscape · <code>ui-image-video</code></p>
+                </div>
+                <div style="width:150px;max-width:100%">
+                    <img class="ui-image ui-image-square ui-image-cover ui-image-rounded" src="assets/images/showcase-square.svg" alt="Square image example">
+                    <p class="showcase-note" style="margin-top:8px">Square · <code>ui-image-square</code></p>
+                </div>
+                <div style="width:120px;max-width:100%">
+                    <img class="ui-image ui-image-portrait ui-image-cover ui-image-rounded-xl" src="assets/images/showcase-portrait.svg" alt="Portrait image example">
+                    <p class="showcase-note" style="margin-top:8px">Portrait · <code>ui-image-portrait</code></p>
                 </div>
             </div>
 
-            <h3 class="ui-example-subtitle" style="margin-top:22px">2. Images inside cards</h3>
-            <p class="showcase-note">Place the image directly inside an existing <code>ui-card</code>. Use a consistent aspect ratio for a tidy card grid. The card clips its content to its rounded corners, so the image follows the card shape.</p>
-            <div style="max-width:340px">
+            <div style="max-width:340px;margin-top:18px">
                 <article class="ui-card">
-                    <img class="ui-image ui-image-video ui-image-cover" src="assets/images/showcase-landscape.svg" alt="Landscape used as a card cover">
+                    <img class="ui-image ui-image-video ui-image-cover" src="assets/images/showcase-landscape.svg" alt="Image displayed inside a card">
                     <div class="ui-card-body">
-                        <h4 class="ui-card-title">Article or product title</h4>
-                        <p class="ui-card-description">A short description can sit below the image using the existing card body styles.</p>
+                        <h4 class="ui-card-title">Image inside a card</h4>
+                        <p class="ui-card-description">Use the image as the first element in an existing card.</p>
                     </div>
                 </article>
             </div>
 
-            <h3 class="ui-example-subtitle" style="margin-top:22px">3. Avatar sizes and shapes</h3>
-            <p class="showcase-note">Avatars are compact identity markers, not general-purpose content images. Use initials as a fallback when a person has no profile photo. The default shape is circular; add <code>ui-avatar-square</code> for a rounded-square avatar.</p>
-            <div class="ui-example-row" style="align-items:flex-end;flex-wrap:wrap;gap:14px">
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-xs" aria-label="Alex Morgan">AM</span><p class="showcase-note">XS<br><code>1.5rem</code></p></div>
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-sm" aria-label="Jamie Lee">JL</span><p class="showcase-note">SM<br><code>2rem</code></p></div>
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-md" aria-label="Sam Taylor">ST</span><p class="showcase-note">MD<br><code>2.5rem</code></p></div>
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-lg" aria-label="Riley Chen">RC</span><p class="showcase-note">LG<br><code>3rem</code></p></div>
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-xl" aria-label="Jordan Kim">JK</span><p class="showcase-note">XL<br><code>4rem</code></p></div>
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-2xl" aria-label="Casey Reed">CR</span><p class="showcase-note">2XL<br><code>5rem</code></p></div>
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-square ui-avatar-lg" aria-label="Square avatar">UI</span><p class="showcase-note">Square<br><code>ui-avatar-square</code></p></div>
-            </div>
-
-            <h3 class="ui-example-subtitle" style="margin-top:22px">4. Profile photos and status</h3>
-            <p class="showcase-note">Put an ordinary <code>&lt;img&gt;</code> inside the avatar wrapper. The wrapper clips the photo to the avatar shape and uses <code>object-fit: cover</code>. Status dots are optional: green is the default online state, amber indicates away, and red indicates busy. The dot is decorative, so communicate the status in the accessible label or nearby text too.</p>
-            <div class="ui-example-row" style="align-items:center;flex-wrap:wrap;gap:20px">
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-xl" role="img" aria-label="Alex Morgan, online"><img src="assets/images/showcase-avatar.svg" alt=""><span class="ui-avatar-status" aria-hidden="true"></span></span><p class="showcase-note">Online<br><code>ui-avatar-status</code></p></div>
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-xl" role="img" aria-label="Jamie Lee, away"><img src="assets/images/showcase-avatar.svg" alt=""><span class="ui-avatar-status ui-avatar-status-away" aria-hidden="true"></span></span><p class="showcase-note">Away<br><code>ui-avatar-status-away</code></p></div>
-                <div style="text-align:center"><span class="ui-avatar ui-avatar-xl" role="img" aria-label="Sam Taylor, busy"><img src="assets/images/showcase-avatar.svg" alt=""><span class="ui-avatar-status ui-avatar-status-busy" aria-hidden="true"></span></span><p class="showcase-note">Busy<br><code>ui-avatar-status-busy</code></p></div>
-            </div>
-
-            <h3 class="ui-example-subtitle" style="margin-top:22px">5. Avatar groups</h3>
-            <p class="showcase-note">Use <code>ui-avatar-group</code> to display a related set of people, such as project members or participants. Avatars overlap automatically and the overlap works in either text direction. A final <code>+N</code> avatar can represent additional people who are not shown.</p>
-            <div class="ui-example-row" style="align-items:center;gap:20px;flex-wrap:wrap">
-                <div>
-                    <div class="ui-avatar-group" role="group" aria-label="Project team: Alex Morgan, Jamie Lee, Sam Taylor, and four more">
-                        <span class="ui-avatar" aria-label="Alex Morgan">AM</span>
-                        <span class="ui-avatar" aria-label="Jamie Lee">JL</span>
-                        <span class="ui-avatar" aria-label="Sam Taylor">ST</span>
-                        <span class="ui-avatar" aria-label="Four additional team members">+4</span>
-                    </div>
-                    <p class="showcase-note" style="margin-top:8px">Compact team group</p>
+            <h3 class="ui-example-subtitle" style="margin-top:22px">Avatars</h3>
+                <p class="showcase-note">Use initials as a fallback, or place a profile image inside the avatar. Size and shape are controlled with modifier classes.</p>
+                <div class="ui-example-row" style="align-items:flex-end;gap:14px">
+                    <div style="text-align:center"><span class="ui-avatar ui-avatar-xs" aria-label="Alex Morgan">AM</span><p class="showcase-note" style="margin-top:6px">XS</p></div>
+                    <div style="text-align:center"><span class="ui-avatar ui-avatar-sm" aria-label="Jamie Lee">JL</span><p class="showcase-note" style="margin-top:6px">SM</p></div>
+                    <div style="text-align:center"><span class="ui-avatar ui-avatar-md" aria-label="Sam Taylor">ST</span><p class="showcase-note" style="margin-top:6px">MD</p></div>
+                    <div style="text-align:center"><span class="ui-avatar ui-avatar-lg" aria-label="Riley Chen">RC</span><p class="showcase-note" style="margin-top:6px">LG</p></div>
+                    <div style="text-align:center"><span class="ui-avatar ui-avatar-xl" aria-label="Jordan Kim">JK</span><p class="showcase-note" style="margin-top:6px">XL</p></div>
+                    <div style="text-align:center"><span class="ui-avatar ui-avatar-square ui-avatar-lg" aria-label="Square avatar">UI</span><p class="showcase-note" style="margin-top:6px">Square</p></div>
                 </div>
-                <div>
-                    <div class="ui-avatar-group" role="group" aria-label="Three project members">
-                        <span class="ui-avatar ui-avatar-lg" aria-label="Alex Morgan">AM</span>
-                        <span class="ui-avatar ui-avatar-lg" aria-label="Jamie Lee">JL</span>
-                        <span class="ui-avatar ui-avatar-lg" aria-label="Sam Taylor">ST</span>
-                    </div>
-                    <p class="showcase-note" style="margin-top:8px">Larger avatars</p>
-                </div>
-            </div>
 
-            <div class="ui-example-box" style="margin-top:20px">
-                <strong>Copy-ready HTML</strong>
-                <p class="showcase-note" style="margin-top:8px">Replace the example paths with image URLs or paths served by your own application. Keep meaningful <code>alt</code> text on content images. For a profile photo, the wrapper supplies the accessible name, so the nested image can use <code>alt=""</code>.</p>
-                <pre class="utility-code"><code>&lt;!-- Responsive content image --&gt;
+                <div class="ui-example-row" style="align-items:center;gap:20px;margin-top:20px">
+                    <span class="ui-avatar ui-avatar-xl" role="img" aria-label="Alex Morgan, online"><img src="assets/images/showcase-avatar.svg" alt=""><span class="ui-avatar-status" aria-hidden="true"></span></span>
+                    <span class="ui-avatar ui-avatar-xl" role="img" aria-label="Jamie Lee, away"><img src="assets/images/showcase-avatar.svg" alt=""><span class="ui-avatar-status ui-avatar-status-away" aria-hidden="true"></span></span>
+                    <span class="ui-avatar ui-avatar-xl" role="img" aria-label="Sam Taylor, busy"><img src="assets/images/showcase-avatar.svg" alt=""><span class="ui-avatar-status ui-avatar-status-busy" aria-hidden="true"></span></span>
+                    <div>
+                        <div class="ui-avatar-group" role="group" aria-label="Project team">
+                            <span class="ui-avatar" aria-label="Alex Morgan">AM</span>
+                            <span class="ui-avatar" aria-label="Jamie Lee">JL</span>
+                            <span class="ui-avatar" aria-label="Sam Taylor">ST</span>
+                            <span class="ui-avatar" aria-label="Four more team members">+4</span>
+                        </div>
+                        <p class="showcase-note" style="margin-top:8px">Avatar group</p>
+                    </div>
+                </div>
+
+            <div class="utility-code-source" hidden><pre class="utility-code"><code>&lt;!-- Responsive content image --&gt;
 &lt;img class="ui-image ui-image-video ui-image-cover ui-image-rounded-lg"
      src="/images/cover.jpg" alt="Mountain landscape"&gt;
 
 &lt;!-- Avatar with initials --&gt;
-&lt;span class="ui-avatar ui-avatar-lg" aria-label="Alex Morgan"&gt;
-    AM
-&lt;/span&gt;
+&lt;span class="ui-avatar ui-avatar-lg" aria-label="Alex Morgan"&gt;AM&lt;/span&gt;
 
-&lt;!-- Avatar with a profile photo and online status --&gt;
-&lt;span class="ui-avatar ui-avatar-lg" role="img"
-      aria-label="Alex Morgan, online"&gt;
+&lt;!-- Avatar with photo and status --&gt;
+&lt;span class="ui-avatar ui-avatar-lg" role="img" aria-label="Alex Morgan, online"&gt;
     &lt;img src="/images/alex.jpg" alt=""&gt;
     &lt;span class="ui-avatar-status" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;/span&gt;
 
-&lt;!-- A small team --&gt;
+&lt;!-- Avatar group --&gt;
 &lt;div class="ui-avatar-group" role="group" aria-label="Project team"&gt;
     &lt;span class="ui-avatar" aria-label="Alex Morgan"&gt;AM&lt;/span&gt;
     &lt;span class="ui-avatar" aria-label="Jamie Lee"&gt;JL&lt;/span&gt;
     &lt;span class="ui-avatar" aria-label="Sam Taylor"&gt;ST&lt;/span&gt;
-&lt;/div&gt;</code></pre>
-            </div>
+&lt;/div&gt;</code></pre></div>
+            <div class="utility-copy-row"><button class="ui-button ui-button-secondary ui-button-sm utility-copy-button" type="button" data-utility-copy>Copy code</button><span class="utility-copy-status" aria-live="polite"></span></div>
+            <p class="showcase-note" style="margin-top:8px">PHP UI styles the markup; your application remains responsible for providing image files and URLs.</p>
         </section>
 
 
