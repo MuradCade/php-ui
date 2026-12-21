@@ -823,6 +823,54 @@ document.dispatchEvent(new CustomEvent('php-ui:toast', {
 
 ---
 
+## Images and Avatars
+
+PHP UI styles ordinary HTML images; it does not require a special image PHP component. Use the image classes for sizing and cropping, or use the avatar classes for profile photos and initials.
+
+### Images
+
+```html
+<img
+    class="ui-image ui-image-video ui-image-cover ui-image-rounded-lg"
+    src="/images/cover.jpg"
+    alt="Mountain landscape"
+>
+```
+
+- `ui-image` — responsive image with a maximum width of 100%.
+- `ui-image-cover` / `ui-image-contain` — control how an image fills its box.
+- `ui-image-square`, `ui-image-video`, `ui-image-portrait` — common aspect ratios.
+- `ui-image-rounded`, `ui-image-rounded-lg`, `ui-image-rounded-xl`, `ui-image-rounded-full` — corner treatments.
+
+### Avatars
+
+Use initials as a no-image fallback, or place a normal `<img>` inside the avatar.
+
+```html
+<!-- Initials -->
+<span class="ui-avatar ui-avatar-lg" aria-label="Alex Morgan">
+    AM
+</span>
+
+<!-- Profile photo -->
+<span class="ui-avatar ui-avatar-lg" aria-label="Profile photo">
+    <img src="/images/profile.jpg" alt="">
+</span>
+
+<!-- Group -->
+<div class="ui-avatar-group" aria-label="Project team">
+    <span class="ui-avatar">AM</span>
+    <span class="ui-avatar">JL</span>
+    <span class="ui-avatar">ST</span>
+</div>
+```
+
+Avatar sizes: `ui-avatar-xs`, `ui-avatar-sm`, `ui-avatar-md` (default), `ui-avatar-lg`, `ui-avatar-xl`, and `ui-avatar-2xl`. Add `ui-avatar-square` for a rounded-square shape. Status indicators use `ui-avatar-status`, with `ui-avatar-status-away` or `ui-avatar-status-busy` variants.
+
+These are CSS-only styles. Supply your own image URL, meaningful alternative text where the image conveys information, and fallback content where appropriate.
+
+---
+
 ## Skeleton
 
 ```html
