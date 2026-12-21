@@ -1002,6 +1002,64 @@
         </section>
 
 
+        <!-- Images and Avatars -->
+        <section class="ui-example-section" id="images">
+            <h2 class="ui-example-section-title">Images &amp; Avatars</h2>
+            <p class="showcase-note">Responsive image helpers and reusable avatar styles. These examples use standard HTML with PHP UI classes.</p>
+
+            <h3>Responsive images</h3>
+            <div class="ui-example-row" style="align-items:flex-start">
+                <div style="width:min(100%,320px)">
+                    <img class="ui-image ui-image-video ui-image-cover ui-image-rounded-lg" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800&amp;auto=format&amp;fit=crop" alt="Mountain lake landscape">
+                    <p class="showcase-note ui-mt-2">16:9 landscape · ui-image-video</p>
+                </div>
+                <div style="width:min(100%,180px)">
+                    <img class="ui-image ui-image-square ui-image-cover ui-image-rounded-lg" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500&amp;auto=format&amp;fit=crop" alt="Sunlit mountain landscape">
+                    <p class="showcase-note ui-mt-2">Square crop · ui-image-square</p>
+                </div>
+                <div style="width:min(100%,140px)">
+                    <img class="ui-image ui-image-portrait ui-image-cover ui-image-rounded-lg" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=400&amp;auto=format&amp;fit=crop" alt="Person looking across a landscape">
+                    <p class="showcase-note ui-mt-2">Portrait crop · ui-image-portrait</p>
+                </div>
+            </div>
+
+            <h3>Avatar sizes</h3>
+            <div class="ui-example-row">
+                <span class="ui-avatar ui-avatar-xs">MC</span>
+                <span class="ui-avatar ui-avatar-sm">MC</span>
+                <span class="ui-avatar ui-avatar-md">MC</span>
+                <span class="ui-avatar ui-avatar-lg">MC</span>
+                <span class="ui-avatar ui-avatar-xl">MC</span>
+                <span class="ui-avatar ui-avatar-2xl">MC</span>
+            </div>
+
+            <h3>Photo avatars and status</h3>
+            <div class="ui-example-row">
+                <span class="ui-avatar ui-avatar-lg"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&amp;h=160&amp;fit=crop&amp;crop=faces" alt="Profile portrait"></span>
+                <span class="ui-avatar ui-avatar-lg">AM<span class="ui-avatar-status" aria-label="Online"></span></span>
+                <span class="ui-avatar ui-avatar-lg">JS<span class="ui-avatar-status ui-avatar-status-away" aria-label="Away"></span></span>
+                <span class="ui-avatar ui-avatar-lg">RK<span class="ui-avatar-status ui-avatar-status-busy" aria-label="Busy"></span></span>
+            </div>
+
+            <h3>Avatar group</h3>
+            <div class="ui-avatar-group" aria-label="Four team members">
+                <span class="ui-avatar ui-avatar-lg">AM</span>
+                <span class="ui-avatar ui-avatar-lg">JS</span>
+                <span class="ui-avatar ui-avatar-lg">RK</span>
+                <span class="ui-avatar ui-avatar-lg">+3</span>
+            </div>
+
+            <h3>HTML example</h3>
+            <pre class="ui-example-box"><code>&lt;img class="ui-image ui-image-video ui-image-cover ui-image-rounded-lg"
+     src="photo.jpg" alt="Landscape"&gt;
+
+&lt;span class="ui-avatar ui-avatar-lg"&gt;
+    MC
+    &lt;span class="ui-avatar-status" aria-label="Online"&gt;&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+        </section>
+
+
         <!-- Skeleton -->
         <section class="ui-example-section">
             <h2 class="ui-example-section-title" id="loaders">Skeleton</h2>
