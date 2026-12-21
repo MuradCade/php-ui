@@ -2,10 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.4.0] - 2026-12-22
 
 ### Added
-- Added responsive image styling and reusable CSS avatar patterns, including sizes, initials, photo support, status indicators, and avatar groups.
+- Added reusable image styling with responsive sizing, aspect ratios, cover/contain fitting, and rounded variants.
+- Added avatar styling with size variants, initials and photo support, status indicators, square avatars, and overlapping avatar groups.
+- Added local SVG image assets for reliable showcase examples.
+
+### Improved
+- Expanded the Images & Avatars showcase with practical explanations, accessibility guidance, card examples, and copy-ready HTML.
+- Improved image and avatar presentation, including photo positioning, avatar group overlap, and RTL-aware status indicators.
+- Improved GitHub Pages deployment reliability by separating the build and deploy jobs.
+
+### Documentation
+- Expanded README guidance for image and avatar usage, including examples and limitations.
+
+### Compatibility
+- Preserves PHP UI's HTML-first, framework-independent architecture.
+- No Tailwind CSS or Flux UI dependency.
+- No intentional breaking API changes.
 
 ## [1.3.1] - 2026-12-16
 
