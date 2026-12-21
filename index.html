@@ -1054,18 +1054,34 @@
 
             <h3>Photo avatars and status</h3>
             <div class="ui-example-row">
-                <span class="ui-avatar ui-avatar-lg"><img src="assets/images/showcase-avatar.svg" width="160" height="160" alt="Profile portrait"></span>
-                <span class="ui-avatar ui-avatar-lg">AM<span class="ui-avatar-status" aria-label="Online"></span></span>
-                <span class="ui-avatar ui-avatar-lg">JS<span class="ui-avatar-status ui-avatar-status-away" aria-label="Away"></span></span>
-                <span class="ui-avatar ui-avatar-lg">RK<span class="ui-avatar-status ui-avatar-status-busy" aria-label="Busy"></span></span>
+                <span class="ui-avatar ui-avatar-lg" role="img" aria-label="Alex Morgan">
+                    <img src="assets/images/showcase-avatar.svg" width="160" height="160" alt="">
+                </span>
+                <span class="ui-avatar ui-avatar-lg" aria-label="Alex Morgan, online">AM<span class="ui-avatar-status" aria-hidden="true"></span></span>
+                <span class="ui-avatar ui-avatar-lg" aria-label="Jamie Lee, away">JL<span class="ui-avatar-status ui-avatar-status-away" aria-hidden="true"></span></span>
+                <span class="ui-avatar ui-avatar-lg" aria-label="Riley Kim, busy">RK<span class="ui-avatar-status ui-avatar-status-busy" aria-hidden="true"></span></span>
             </div>
 
             <h3>Avatar group</h3>
-            <div class="ui-avatar-group" aria-label="Four team members">
-                <span class="ui-avatar ui-avatar-lg">AM</span>
-                <span class="ui-avatar ui-avatar-lg">JS</span>
-                <span class="ui-avatar ui-avatar-lg">RK</span>
-                <span class="ui-avatar ui-avatar-lg">+3</span>
+            <div class="ui-avatar-group" role="group" aria-label="Project team">
+                <span class="ui-avatar ui-avatar-lg" aria-label="Alex Morgan">AM</span>
+                <span class="ui-avatar ui-avatar-lg" aria-label="Jamie Lee">JL</span>
+                <span class="ui-avatar ui-avatar-lg" aria-label="Riley Kim">RK</span>
+                <span class="ui-avatar ui-avatar-lg" aria-label="Three more team members">+3</span>
+            </div>
+
+            <h3>Avatar in a user row</h3>
+            <div class="ui-card" style="width:min(100%,360px)">
+                <div class="ui-card-body ui-flex ui-items-center ui-gap-3">
+                    <span class="ui-avatar ui-avatar-lg" role="img" aria-label="Alex Morgan">
+                        <img src="assets/images/showcase-avatar.svg" width="160" height="160" alt="">
+                    </span>
+                    <div class="ui-flex-1">
+                        <div class="ui-font-medium">Alex Morgan</div>
+                        <div class="ui-text-sm ui-text-muted">Product designer</div>
+                    </div>
+                    <span class="ui-badge ui-badge-success">Online</span>
+                </div>
             </div>
 
             <h3>HTML example</h3>
