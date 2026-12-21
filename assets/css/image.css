@@ -60,7 +60,6 @@
     border: 2px solid var(--ui-color-background, #fff);
 }
 .ui-avatar-group > .ui-avatar:first-child { margin-inline-start: 0; }
-.ui-avatar-group > .ui-avatar:first-child { margin-inline-start: 0; }
 .ui-avatar-status {
     position: absolute;
     inset-inline-end: 0;
