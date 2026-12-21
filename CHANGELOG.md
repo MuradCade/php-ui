@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file.
 - Added local SVG image assets for reliable showcase examples.
 
 ### Improved
-- Expanded the Images & Avatars showcase with practical explanations, accessibility guidance, card examples, and copy-ready HTML.
+- Streamlined the Images & Avatars showcase to match the presentation style of other components, with focused image, card, avatar size, status, and group examples plus a single copy-code action.
 - Improved image and avatar presentation, including photo positioning, avatar group overlap, and RTL-aware status indicators.
 - Improved GitHub Pages deployment reliability by separating the build and deploy jobs.
 
