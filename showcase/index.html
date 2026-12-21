@@ -1916,6 +1916,67 @@ document.documentElement.setAttribute('data-ui-theme', 'dark');</code></pre></di
         </section>
 
 
+        <!-- Images and avatars -->
+        <section class="ui-example-section">
+            <h2 class="ui-example-section-title" id="images">Images &amp; Avatars</h2>
+            <p class="showcase-note">Style ordinary HTML images with responsive sizing, cropping, aspect ratios, and rounded corners. Use the avatar classes for profile photos, initials, and grouped people. No JavaScript or special PHP component is required.</p>
+
+            <h3 class="ui-example-subtitle">Image sizing and cropping</h3>
+            <div class="ui-example-row" style="align-items:flex-start;flex-wrap:wrap;gap:18px">
+                <figure style="width:180px;margin:0">
+                    <img class="ui-image ui-image-video ui-image-cover ui-image-rounded-lg" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=480&amp;h=270&amp;fit=crop" alt="Mountain landscape">
+                    <figcaption class="showcase-note" style="margin-top:8px">16:9 cover</figcaption>
+                </figure>
+                <figure style="width:120px;margin:0">
+                    <img class="ui-image ui-image-square ui-image-cover ui-image-rounded" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=320&amp;h=320&amp;fit=crop" alt="Mountain lake">
+                    <figcaption class="showcase-note" style="margin-top:8px">Square crop</figcaption>
+                </figure>
+                <figure style="width:100px;margin:0">
+                    <img class="ui-image ui-image-portrait ui-image-cover ui-image-rounded-xl" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=300&amp;h=400&amp;fit=crop" alt="Scenic nature">
+                    <figcaption class="showcase-note" style="margin-top:8px">Portrait crop</figcaption>
+                </figure>
+            </div>
+
+            <h3 class="ui-example-subtitle">Avatar sizes and fallbacks</h3>
+            <div class="ui-example-row" style="align-items:center;flex-wrap:wrap;gap:12px">
+                <span class="ui-avatar ui-avatar-xs" aria-label="Alex Morgan">AM</span>
+                <span class="ui-avatar ui-avatar-sm" aria-label="Jamie Lee">JL</span>
+                <span class="ui-avatar ui-avatar-md" aria-label="Sam Taylor">ST</span>
+                <span class="ui-avatar ui-avatar-lg" aria-label="Riley Chen">RC</span>
+                <span class="ui-avatar ui-avatar-xl" aria-label="Jordan Kim">JK</span>
+                <span class="ui-avatar ui-avatar-2xl" aria-label="Casey Reed">CR</span>
+                <span class="ui-avatar ui-avatar-square ui-avatar-lg" aria-label="Square avatar">UI</span>
+            </div>
+
+            <h3 class="ui-example-subtitle">Photo avatars, status, and groups</h3>
+            <div class="ui-example-row" style="align-items:center;flex-wrap:wrap;gap:18px">
+                <span class="ui-avatar ui-avatar-lg" aria-label="Profile photo"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=160&amp;h=160&amp;fit=crop&amp;crop=faces" alt=""></span>
+                <span class="ui-avatar ui-avatar-lg" aria-label="Online profile"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&amp;h=160&amp;fit=crop&amp;crop=faces" alt=""><span class="ui-avatar-status" aria-hidden="true"></span></span>
+                <span class="ui-avatar ui-avatar-lg" aria-label="Away profile"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&amp;h=160&amp;fit=crop&amp;crop=faces" alt=""><span class="ui-avatar-status ui-avatar-status-away" aria-hidden="true"></span></span>
+                <span class="ui-avatar-group" aria-label="Three team members">
+                    <span class="ui-avatar" aria-hidden="true">AM</span>
+                    <span class="ui-avatar" aria-hidden="true">JL</span>
+                    <span class="ui-avatar" aria-hidden="true">ST</span>
+                    <span class="ui-avatar" aria-hidden="true">+4</span>
+                </span>
+            </div>
+
+            <div class="ui-example-column" style="gap:8px;margin-top:18px">
+                <strong>Example HTML</strong>
+                <pre class="utility-code"><code>&lt;img class="ui-image ui-image-video ui-image-cover ui-image-rounded-lg"
+     src="/images/cover.jpg" alt="Mountain landscape"&gt;
+
+&lt;span class="ui-avatar ui-avatar-lg" aria-label="Alex Morgan"&gt;
+    AM
+&lt;/span&gt;
+
+&lt;span class="ui-avatar ui-avatar-lg" aria-label="Profile photo"&gt;
+    &lt;img src="/images/profile.jpg" alt=""&gt;
+&lt;/span&gt;</code></pre>
+            </div>
+        </section>
+
+
         <!-- Skeleton -->
         <section class="ui-example-section">
             <h2 class="ui-example-section-title" id="loaders">Skeleton</h2>

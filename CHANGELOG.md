@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Added responsive image styling and reusable CSS avatar patterns, including sizes, initials, photo support, status indicators, and avatar groups.
+
 ## [1.3.1] - 2026-12-16
 
 ### Added
