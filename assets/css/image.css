@@ -14,6 +14,14 @@
 .ui-image-rounded-xl { border-radius: var(--ui-radius-xl, .75rem); }
 .ui-image-rounded-full { border-radius: 9999px; }
 
+/* Keep images predictable when composed with cards and layout utilities. */
+.ui-image-cover,
+.ui-image-contain {
+    display: block;
+    max-width: 100%;
+    object-position: center;
+}
+
 /* Avatar */
 .ui-avatar {
     position: relative;
@@ -37,6 +45,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 .ui-avatar-square { border-radius: var(--ui-radius-md, .5rem); }
 .ui-avatar-xs { width: 1.5rem; height: 1.5rem; font-size: .5625rem; }
@@ -46,18 +55,25 @@
 .ui-avatar-xl { width: 4rem; height: 4rem; font-size: 1rem; }
 .ui-avatar-2xl { width: 5rem; height: 5rem; font-size: 1.125rem; }
 .ui-avatar-group { display: inline-flex; align-items: center; padding-inline-start: .25rem; }
-.ui-avatar-group > .ui-avatar { margin-inline-start: -.375rem; border: 2px solid var(--ui-color-background, #fff); }
+.ui-avatar-group > .ui-avatar {
+    margin-inline-start: -.5rem;
+    border: 2px solid var(--ui-color-background, #fff);
+}
+.ui-avatar-group > .ui-avatar:first-child { margin-inline-start: 0; }
 .ui-avatar-group > .ui-avatar:first-child { margin-inline-start: 0; }
 .ui-avatar-status {
     position: absolute;
-    right: 0;
-    bottom: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
     width: .625rem;
     height: .625rem;
     border: 2px solid var(--ui-color-background, #fff);
     border-radius: 9999px;
     background: #16a34a;
+    pointer-events: none;
 }
+.ui-avatar-xs .ui-avatar-status { width: .375rem; height: .375rem; }
+.ui-avatar-sm .ui-avatar-status { width: .5rem; height: .5rem; }
 .ui-avatar-status-away { background: #d97706; }
 .ui-avatar-status-busy { background: #dc2626; }
 
