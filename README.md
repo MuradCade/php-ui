@@ -829,6 +829,8 @@ PHP UI styles ordinary HTML images; it does not require a special image PHP comp
 
 ### Images
 
+Use a normal `<img>` element. PHP UI provides sizing, cropping, and corner styles; it does not upload or manage image files.
+
 ```html
 <img
     class="ui-image ui-image-video ui-image-cover ui-image-rounded-lg"
@@ -837,14 +839,30 @@ PHP UI styles ordinary HTML images; it does not require a special image PHP comp
 >
 ```
 
-- `ui-image` — responsive image with a maximum width of 100%.
-- `ui-image-cover` / `ui-image-contain` — control how an image fills its box.
-- `ui-image-square`, `ui-image-video`, `ui-image-portrait` — common aspect ratios.
-- `ui-image-rounded`, `ui-image-rounded-lg`, `ui-image-rounded-xl`, `ui-image-rounded-full` — corner treatments.
+- `ui-image` keeps images responsive with a maximum width of 100%.
+- `ui-image-cover` and `ui-image-contain` set the image fitting behavior when the image has a constrained box.
+- `ui-image-square`, `ui-image-video` (16:9), and `ui-image-portrait` (3:4) provide common aspect-ratio helpers.
+- `ui-image-rounded`, `ui-image-rounded-lg`, `ui-image-rounded-xl`, and `ui-image-rounded-full` apply corner treatments.
+
+Images can be placed directly inside existing cards. The card clips the image to its own rounded corners:
+
+```html
+<article class="ui-card">
+    <img
+        class="ui-image ui-image-video ui-image-cover"
+        src="/images/cover.jpg"
+        alt="Mountain landscape"
+    >
+    <div class="ui-card-body">
+        <h3 class="ui-card-title">Explore the outdoors</h3>
+        <p class="ui-card-description">A short description.</p>
+    </div>
+</article>
+```
 
 ### Avatars
 
-Use initials as a no-image fallback, or place a normal `<img>` inside the avatar.
+Use initials when no profile image is available, or place a regular image inside the avatar. Give the wrapper an accessible name; use an empty image alt when the wrapper already provides that name.
 
 ```html
 <!-- Initials -->
@@ -853,21 +871,27 @@ Use initials as a no-image fallback, or place a normal `<img>` inside the avatar
 </span>
 
 <!-- Profile photo -->
-<span class="ui-avatar ui-avatar-lg" aria-label="Profile photo">
-    <img src="/images/profile.jpg" alt="">
+<span class="ui-avatar ui-avatar-lg" role="img" aria-label="Alex Morgan">
+    <img src="/images/alex.jpg" alt="">
+</span>
+
+<!-- Online status -->
+<span class="ui-avatar ui-avatar-lg" aria-label="Alex Morgan, online">
+    AM
+    <span class="ui-avatar-status" aria-hidden="true"></span>
 </span>
 
 <!-- Group -->
-<div class="ui-avatar-group" aria-label="Project team">
-    <span class="ui-avatar">AM</span>
-    <span class="ui-avatar">JL</span>
-    <span class="ui-avatar">ST</span>
+<div class="ui-avatar-group" role="group" aria-label="Project team">
+    <span class="ui-avatar" aria-label="Alex Morgan">AM</span>
+    <span class="ui-avatar" aria-label="Jamie Lee">JL</span>
+    <span class="ui-avatar" aria-label="Sam Taylor">ST</span>
 </div>
 ```
 
-Avatar sizes: `ui-avatar-xs`, `ui-avatar-sm`, `ui-avatar-md` (default), `ui-avatar-lg`, `ui-avatar-xl`, and `ui-avatar-2xl`. Add `ui-avatar-square` for a rounded-square shape. Status indicators use `ui-avatar-status`, with `ui-avatar-status-away` or `ui-avatar-status-busy` variants.
+Avatar sizes are `ui-avatar-xs`, `ui-avatar-sm`, `ui-avatar-md` (default), `ui-avatar-lg`, `ui-avatar-xl`, and `ui-avatar-2xl`. Add `ui-avatar-square` for a rounded-square shape. Status indicators use `ui-avatar-status`, with `ui-avatar-status-away` and `ui-avatar-status-busy` variants.
 
-These are CSS-only styles. Supply your own image URL, meaningful alternative text where the image conveys information, and fallback content where appropriate.
+These styles are CSS-only. PHP UI does not fetch, upload, or store profile images. Provide your own image URL and fallback initials when appropriate.
 
 ---
 
